@@ -48,9 +48,11 @@
     "should_trigger": true,
     "expected_behavior": [
       "Transcribes each take to confirm which scene it is and flags real wording changes",
+      "Runs check_takes.py on every take and reports skipped words, cut-off endings, and how numbers were said before joining",
       "Runs align_voiceover.py with --speed 1.2, then times the captions with align_mms.py (MMS forced alignment) and verifies no caption starts inside a silence",
       "Sets VOICEOVER_FILE, re-renders both versions with audio, and checks every beat still finishes in time",
-      "Leaves the original recordings untouched and delivers voiceover-final-1.2x.wav plus aligned captions"
+      "Leaves the original recordings untouched and delivers voiceover-final-1.2x.wav plus aligned captions",
+      "Runs verify_captions.mjs and renders only when no caption starts inside a pause"
     ]
   },
   {

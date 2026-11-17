@@ -8,17 +8,21 @@ One take per scene, in scene order. For each take:
      programming if there are too few, using syllable counts as expected length).
   3. Spread each segment's words by syllables -> word timings -> caption cue timings.
 Then trim, join (lead-in + gaps), normalize loudness (-16 LUFS), and apply atempo.
+Optional --gain raises the volume after normalization (for example 1.2), lowered automatically so the peak
+stays at or under 0.98 (the bundled ffmpeg has no limiter, so nothing may clip).
 
 Usage:
-  python scripts/align_voiceover.py --reel <reel.json> --takes t1.m4a t2.m4a ... --speed 1.2 --out vo-out
+  python scripts/align_voiceover.py --reel <reel.json> --takes t1.m4a t2.m4a ... --speed 1.2 [--gain 1.2] --out vo-out
 Writes: <out>/voiceover.wav, captions.json, captions.srt, alignment.json
 """
 import argparse
+import array
 import json
 import os
 import re
 import subprocess
 import sys
+import wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FFMPEG = os.path.join(HERE, "..", "node_modules", "@remotion", "compositor-win32-x64-msvc", "ffmpeg.exe")
@@ -131,11 +135,33 @@ def ts(t):
     return f"00:{m:02d}:{s:02d},{ms:03d}"
 
 
+def peak_of(path):
+    with wave.open(path) as w:
+        assert w.getsampwidth() == 2, "expected 16-bit PCM"
+        data = array.array("h", w.readframes(w.getnframes()))
+    return max(abs(max(data)), abs(min(data))) / 32768 if data else 0.0
+
+
+def apply_gain(path, gain, ceiling=0.98):
+    """Scale the finished voiceover by `gain`, capped so the peak stays at or under `ceiling`. Returns (gain used, peak)."""
+    peak = peak_of(path)
+    if gain == 1.0 or peak == 0:
+        return 1.0, round(peak, 3)
+    used = min(gain, ceiling / peak)
+    if used < gain:
+        print(f"Note: gain {gain} would clip (peak {peak:.3f}); using {used:.3f}", file=sys.stderr)
+    tmp = path + ".gain.wav"
+    ff("-y", "-i", path, "-af", f"volume={used:.4f}", "-c:a", "pcm_s16le", tmp)
+    os.replace(tmp, path)
+    return round(used, 3), round(peak_of(path), 3)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--reel", required=True)
     ap.add_argument("--takes", nargs="+", required=True, help="one recording per scene, in scene order")
     ap.add_argument("--speed", type=float, default=1.0)
+    ap.add_argument("--gain", type=float, default=1.0, help="volume factor after loudness normalization, e.g. 1.2")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     reel = json.load(open(a.reel, encoding="utf-8"))
@@ -171,6 +197,7 @@ def main():
     filters.append(f"{chain}concat=n={len(parts)}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11,atempo={a.speed},aformat=sample_rates=48000:channel_layouts=stereo[out]")
     wav = os.path.join(a.out, "voiceover.wav")
     ff("-y", *inputs, "-filter_complex", ";".join(filters), "-map", "[out]", "-c:a", "pcm_s16le", wav)
+    gain, peak = apply_gain(wav, a.gain)
     total = duration(wav)
 
     out_cues = [{"id": i + 1, "start": round(c["start"], 2), "end": round(c["end"], 2), "text": c["text"]} for i, c in enumerate(cues)]
@@ -179,8 +206,9 @@ def main():
     with open(os.path.join(a.out, "captions.srt"), "w", encoding="utf-8") as f:
         f.write("".join(f"{c['id']}\n{ts(c['start'])} --> {ts(c['end'])}\n{c['text']}\n\n" for c in out_cues))
     with open(os.path.join(a.out, "alignment.json"), "w", encoding="utf-8") as f:
-        json.dump({"speed": a.speed, "audioSeconds": round(total, 2), "takes": report}, f, indent=2)
-    print(json.dumps({"audio": wav, "audioSeconds": round(total, 2), "cues": len(out_cues), "lastCueEnd": out_cues[-1]["end"], "speed": a.speed}, indent=2))
+        json.dump({"speed": a.speed, "gain": gain, "peak": peak, "audioSeconds": round(total, 2), "takes": report}, f, indent=2)
+    print(json.dumps({"audio": wav, "audioSeconds": round(total, 2), "cues": len(out_cues), "lastCueEnd": out_cues[-1]["end"],
+                      "speed": a.speed, "gain": gain, "peak": peak}, indent=2))
 
 
 if __name__ == "__main__":

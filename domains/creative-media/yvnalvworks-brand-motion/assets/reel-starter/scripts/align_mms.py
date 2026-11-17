@@ -28,10 +28,48 @@ SR = 16000
 SPOKEN = {"gpt4o": "g p t four o", "3000": "three thousand"}  # how written forms are said
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number_words(num: str) -> str:
+    """Say a written number the way it is read aloud.
+
+    66 -> sixty six, 0.25 -> zero point two five, .5 -> point five, 2026 -> twenty twenty six,
+    2005 -> two thousand five. Five digits or more are read digit by digit.
+    """
+    whole, _, frac = num.partition(".")
+    n = int(whole) if whole else 0
+    if n < 20:
+        said = ONES[n]
+    elif n < 100:
+        said = TENS[n // 10] + ("" if n % 10 == 0 else " " + ONES[n % 10])
+    elif n < 1000:
+        rest = n % 100
+        said = ONES[n // 100] + " hundred" + ("" if rest == 0 else " " + number_words(str(rest)))
+    elif n < 10000:  # years and other four-digit numbers
+        hi, lo = divmod(n, 100)
+        if n % 1000 == 0:
+            said = ONES[n // 1000] + " thousand"
+        elif 2000 <= n < 2010:
+            said = "two thousand " + ONES[n % 10]
+        elif lo == 0:
+            said = number_words(str(hi)) + " hundred"
+        else:
+            said = number_words(str(hi)) + " " + ("oh " + ONES[lo] if lo < 10 else number_words(str(lo)))
+    else:
+        said = " ".join(ONES[int(d)] for d in whole)
+    if not whole:
+        said = ""
+    return (said + ("" if not frac else " point " + " ".join(ONES[int(d)] for d in frac))).strip()
+
+
 def romanize(word: str) -> str:
-    core = re.sub(r"[^0-9A-Za-z']", "", word).lower()
-    core = SPOKEN.get(core, core)
-    return re.sub(r"[^a-z']", "", core)
+    raw = re.sub(r"[^0-9A-Za-z'.]", "", word).rstrip(".").lower()
+    key = raw.replace(".", "")
+    if key not in SPOKEN and re.fullmatch(r"\d*\.?\d+", raw):
+        return re.sub(r"[^a-z']", "", number_words(raw))
+    return re.sub(r"[^a-z']", "", SPOKEN.get(key, key))
 
 
 def ts(t: float) -> str:

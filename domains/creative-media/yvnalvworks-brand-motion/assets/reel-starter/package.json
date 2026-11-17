@@ -9,6 +9,7 @@
     "transcribe": "node scripts/transcribe.mjs",
     "align": "python scripts/align_voiceover.py",
     "refine": "python scripts/refine_captions.py",
+    "verify": "node scripts/verify_captions.mjs",
     "typecheck": "tsc --noEmit",
     "render": "remotion render src/index.ts YvnalvworksReel out/reel-captions.mp4 --codec=h264 --pixel-format=yuv420p --crf=18",
     "render:clean": "remotion render src/index.ts YvnalvworksReelClean out/reel-clean.mp4 --codec=h264 --pixel-format=yuv420p --crf=18"

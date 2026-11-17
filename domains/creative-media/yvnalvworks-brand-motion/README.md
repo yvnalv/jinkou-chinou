@@ -35,7 +35,7 @@ yvnalvworks-brand-motion/
     │   ├── package.json                     # Pinned Remotion + lucide-react
     │   ├── tsconfig.json
     │   ├── remotion.config.ts
-    │   ├── scripts/                         # transcribe.mjs, align_voiceover.py, align_mms.py, refine_captions.py
+    │   ├── scripts/                         # transcribe.mjs, check_takes.py, align_voiceover.py, align_mms.py, refine_captions.py, verify_captions.mjs
     │   └── src/
     │       ├── index.ts, Root.tsx, Reel.tsx # Entry, two compositions, example reel
     │       ├── theme.ts, timing.ts          # Tokens + centered layout, caption-keyed timing
@@ -58,6 +58,13 @@ yvnalvworks-brand-motion/
 ```
 
 ## Changelog
+
+### 0.10.0 — 2026-11-17
+* New `check_takes.py`: forced-aligns each recorded take to its scene line before joining and reports skipped words, cut-off endings, and what MMS heard. Whisper had invented a repeated phrase at the end of one take and garbled spoken numbers; this check caught every real difference on PPE Safety Tracker Parts 5 to 7 (a skipped "on", "a" said for "the", "141" said as "one forty one") and flags a take cut mid-sentence.
+* New `verify_captions.mjs` (`npm run verify`): runs its own pause detection on the final voiceover and fails when a cue is out of order or starts inside a pause.
+* `align_voiceover.py --gain`: raises the volume after loudness normalization, lowered automatically so the peak stays at or under 0.98 (the bundled ffmpeg has no limiter).
+* `align_mms.py` spells written numbers out the way they are read (`66` to "sixty six", `0.25` to "zero point two five", `.5` to "point five", `2026` to "twenty twenty six") before forced alignment. Before, a digit became an empty word and the alignment crashed on any script with a number in it. `SPOKEN` entries still win over the automatic form.
+* `references/voiceover-sync.md`: the take check, volume, verification, speed range 1.1x to 1.2x, machine-neutral paths, and more missing ffmpeg features.
 
 ### 0.9.0 — 2026-11-15
 * Series covers: `render_carousel.py` cover slides take an optional one-line `subtitle` (`Part N of M · Subject`, Poppins 500 36px, Warm Ivory, 40px under the headline). It rejects line breaks, highlights, dashes, and more than 44 characters, and warns when the subtitle renders wider than 860px.
