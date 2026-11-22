@@ -1,7 +1,7 @@
 name: databro-content-ideas
-version: 0.5.0
+version: 0.7.0
 description: >
-  Researches, validates, and structures evidence-backed Databro content ideas (carousels, short-form video scripts with a cover plan, articles, threads) as stories with a 2 to 3 second hook, in casual Bahasa Indonesia with mandatory source citations and content planner sync.
+  Researches, validates, and structures evidence-backed Databro content ideas (carousels and short-form video scripts with an Ink & Fill cover plan, articles, threads) as stories with a 2 to 3 second hook, in casual Bahasa Indonesia with mandatory source citations and content planner sync.
 domain: creative-media
 type: specialized
 requires:

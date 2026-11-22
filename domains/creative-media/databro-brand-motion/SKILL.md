@@ -1,8 +1,8 @@
 ---
 name: databro-brand-motion
-description: "Databro Studio (@databroid / @databro.id) specialized brand motion skill extending the-motion-designer. Applies Databro's isolated visual identity and Standard Base Content Canvas (DatabroBaseCanvas) for Remotion videos across 9:16, 4:5, 1:1, and 16:9: #121212 matte charcoal canvas, white body text, #BB86FC lavender question headlines, #03DAC6 teal and #C1FF72 lime accents, left-aligned slide layouts, React Icons (react-icons/lu) as strict vector source of truth, persistent top-left Databro avatar lockup and top-right @databro.id, fixed Closed Captions locked at Y=1480px, absolute ban on em-dashes, CapCut smooth transitions with 10-frame settle delay, and calibrated baritone voiceover with synced caption timings. Every Reels or video deliverable also ships a matching cover image (cover.png thumbnail). Use when the user selects the Databro brand in the-motion-designer or invokes /databro-brand-motion. Never mix with GLM or other brands."
+description: "Databro Studio (@databroid / @databro.id) brand motion skill extending the-motion-designer. Applies Databro's visual identity to Remotion videos, 4:5 carousels, and covers: #121212 canvas, white body, #BB86FC lavender headlines, #03DAC6 teal and #C1FF72 lime accents, the Ink & Fill illustration standard for every visual (filled shapes with thick ink edges and a hand-drawn wobble, icons inside shapes, the hand-made teal scribble backdrop, never outline-only shapes), two rotating cover options (scene, board) for carousels and reels, a fixed asset-based CTA end slide, a tested carousel starter, React Icons, the top-left Databro lockup and @databro.id, captions locked at Y=1480px, zero em-dashes, CapCut transitions, and a calibrated voiceover with synced captions. Every video ships a matching cover. Use when the user selects the Databro brand in the-motion-designer or invokes /databro-brand-motion. Never mix with GLM or other brands."
 metadata:
-  version: 0.7.0
+  version: 0.9.0
 ---
 
 # Databro Brand Motion : `@databroid` Visual Identity and Base Content Canvas
@@ -17,7 +17,7 @@ This skill isolates all Databro brand guidelines, colors, typography, logo locku
 > Selalu susun konsep, storyboard, atau script teks terlebih dahulu dan konfirmasikan ke user sebelum merender slide image, Canva design, atau video Remotion.
 
 ```text
-Confirm Topic & Archetype -> Plan Storyboard/Script + Cover -> Review with User -> Mount <DatabroBaseCanvas> -> Render Video + Cover
+Confirm Topic & Archetype -> Plan Storyboard/Script + Cover (Ink & Fill, rotated option) -> Review with User -> Build (carousel-starter / DatabroBaseCanvas) -> Render + Inspect -> Deliver
 ```
 
 ---
@@ -44,6 +44,7 @@ Setiap video atau slide Databro dikonsumsi bersamaan oleh pemula dan engineer se
 ## When to Use
 
 * Generating TikTok, Instagram Reels, YouTube Shorts, `4:5` Feed, or `16:9` educational data science / AI motion videos for **Databro Studio (`@databroid`)**.
+* Designing Databro `4:5` carousels (covers, inner slides, CTA end slide) and reel / video covers in the **Ink & Fill** style.
 * When the user selects **Databro** during Step 1 of `the-motion-designer`'s Pre-Generation Option Wizard or invokes `/databro-brand-motion`.
 
 Do not use it for: any non-Databro brand (such as GLM or neutral client projects), or generating designs without user request.
@@ -59,7 +60,6 @@ Paths are relative to this skill's base directory.
 | `assets/DatabroBaseCanvas.starter.tsx` | Standard 5-layer Base Content Canvas preset component across aspect ratios. |
 | `assets/DatabroCaptions.starter.tsx` | Cardless ALL-CAPS Closed Captions locked at Y = 1480px on 9:16. |
 | `assets/DatabroLogoLockup.starter.tsx` | Persistent top-left Databro avatar lockup animating only on frame 0..12. |
-| `assets/DatabroVideoCover.starter.tsx` | Cover composition for every video: lockup + handle, lavender headline with one lime keyword, white hook, one key visual. Render frame 30 to `cover.png`. |
 | `assets/brand-kit/README.md` | Directory overview for the standardized Databro brand kit assets. |
 | `assets/brand-kit/audio/bgm/bgm-ambient.wav` | Warm ambient synth pad background music loop. |
 | `assets/brand-kit/audio/sfx/callout-ding.wav` | Subtle harmonic chime SFX for red callout borders. |
@@ -80,16 +80,10 @@ Paths are relative to this skill's base directory.
 | `assets/brand-kit/audio/voiceover/talent-samples/databro-talent-master-calibration.mp3` | Merged 192kbps MP3 calibration audio for cloud voice cloning. |
 | `assets/brand-kit/audio/voiceover/talent-samples/databro-talent-master-calibration.wav` | Master uncompressed 48kHz mono PCM talent reference audio (03:18.45). |
 | `assets/brand-kit/fonts/README.md` | Directory for custom brand typography files (.ttf, .otf, .woff2). |
-| `assets/brand-kit/graphics/(Reels) Computer Vision (3).png` | Reference graphic slide for Computer Vision topics. |
 | `assets/brand-kit/graphics/1.png` | Numbered step 1 badge icon graphic. |
 | `assets/brand-kit/graphics/2.png` | Numbered step 2 badge icon graphic. |
 | `assets/brand-kit/graphics/3.png` | Numbered step 3 badge icon graphic. |
 | `assets/brand-kit/graphics/README.md` | Storage directory for emblems, step badges, and frame overlays. |
-| `assets/brand-kit/graphics/Screenshot 2026-04-25 135828.png` | Slide reference screenshot 1. |
-| `assets/brand-kit/graphics/Screenshot 2026-04-25 135852.png` | Slide reference screenshot 2. |
-| `assets/brand-kit/graphics/Screenshot 2026-04-25 135944.png` | Slide reference screenshot 3. |
-| `assets/brand-kit/graphics/Screenshot 2026-04-25 140023.png` | Slide reference screenshot 4. |
-| `assets/brand-kit/graphics/Screenshot 2026-04-25 140040.png` | Slide reference screenshot 5. |
 | `assets/brand-kit/graphics/Table.png` | Reference data table illustration graphic. |
 | `assets/brand-kit/graphics/Untitled design (1).png` | Scatter plot and regression trendline design asset. |
 | `assets/brand-kit/graphics/Untitled design.png` | Slide graphic layout reference asset. |
@@ -105,37 +99,73 @@ Paths are relative to this skill's base directory.
 | `assets/brand-kit/logos/databro-avatar.jpg` | Official circular warm cream illustrated Databro avatar. |
 | `assets/brand-kit/persona/README.md` | Directory for brand persona and tone documentation. |
 | `assets/brand-kit/persona/databro-persona.md` | Official Databro Studio brand voice, persona, and wording rules. |
-| `assets/brand-kit/references/(Post) Korelasi vs Kasualitas/1.png` | Reference carousel slide 1 for Korelasi vs Kausalitas. |
-| `assets/brand-kit/references/(Post) Korelasi vs Kasualitas/2.png` | Reference carousel slide 2 for Korelasi vs Kausalitas. |
-| `assets/brand-kit/references/(Post) Korelasi vs Kasualitas/3.png` | Reference carousel slide 3 for Korelasi vs Kausalitas. |
-| `assets/brand-kit/references/(Post) Korelasi vs Kasualitas/4.png` | Reference carousel slide 4 for Korelasi vs Kausalitas. |
-| `assets/brand-kit/references/(Post) Korelasi vs Kasualitas/5.png` | Reference carousel slide 5 for Korelasi vs Kausalitas. |
-| `assets/brand-kit/references/(Post) Korelasi vs Kasualitas/6.png` | Reference carousel slide 6 for Korelasi vs Kausalitas. |
-| `assets/brand-kit/references/(Post) Korelasi vs Kasualitas/7.png` | Reference carousel slide 7 for Korelasi vs Kausalitas. |
-| `assets/brand-kit/references/(Post) TrainValidationTest Set/1.png` | Reference carousel slide 1 for Train/Val/Test Split. |
-| `assets/brand-kit/references/(Post) TrainValidationTest Set/2.png` | Reference carousel slide 2 for Train/Val/Test Split. |
-| `assets/brand-kit/references/(Post) TrainValidationTest Set/3.png` | Reference carousel slide 3 for Train/Val/Test Split. |
-| `assets/brand-kit/references/(Post) TrainValidationTest Set/4.png` | Reference carousel slide 4 for Train/Val/Test Split. |
-| `assets/brand-kit/references/(Post) TrainValidationTest Set/5.png` | Reference carousel slide 5 for Train/Val/Test Split. |
-| `assets/brand-kit/references/(Post) TrainValidationTest Set/6.png` | Reference carousel slide 6 for Train/Val/Test Split. |
-| `assets/brand-kit/references/README.md` | Storage directory for reference video and graphic design assets. |
-| `assets/brand-kit/references/Slide1-Cover.png` | Reference slide 1 Cover from authentic Berkson Fallacy carousel. |
-| `assets/brand-kit/references/Slide2-Hook.png` | Reference slide 2 Hook and table comparison. |
-| `assets/brand-kit/references/Slide3-Konsep.png` | Reference slide 3 DAG collider diagram. |
-| `assets/brand-kit/references/Slide4-Bukti.png` | Reference slide 4 Simulation scatter plots. |
-| `assets/brand-kit/references/Slide5-KasusML.png` | Reference slide 5 Machine learning application scatter plot. |
-| `assets/brand-kit/references/Slide6-Kode.png` | Reference slide 6 Clean Python implementation code card. |
-| `assets/brand-kit/references/Slide7-Takeaway.png` | Reference slide 7 3-point checklist and takeaway quote. |
-| `assets/brand-kit/references/Slide8-CTA.png` | Reference slide 8 Closing emblem call to action. |
+| `assets/brand-kit/references/README.md` | Index of the Ink & Fill references (the only visual source of truth). |
+| `assets/brand-kit/references/ink-fill/covers/option-a-scene.jpg` | Approved cover Option A (scene: phone + headphones). Compare every Option A cover with it. |
+| `assets/brand-kit/references/ink-fill/covers/option-b-board.jpg` | Approved cover Option B (board with the core idea). Compare every Option B cover with it. |
+| `assets/brand-kit/references/ink-fill/covers/reel-cover-option-a.jpg` | Approved 9:16 reel cover (Option A). |
+| `assets/brand-kit/references/ink-fill/style/published-heatmap-cover.jpg` | User's published cover: filled heatmap card illustration. |
+| `assets/brand-kit/references/ink-fill/style/published-boxplot-cover.jpg` | User's published cover: filled hand-drawn box plots. |
+| `assets/brand-kit/references/ink-fill/style/published-study-case-cover.jpg` | User's published cover: outlined tag, ink scene on the teal scribble. |
+| `assets/brand-kit/references/ink-fill/inner/02-object-cards-tile-table.jpg` | Inner slide pattern: query card, two cream result cards (objects), Tile table. |
+| `assets/brand-kit/references/ink-fill/inner/03-map-on-canvas.jpg` | Inner slide pattern: map on the canvas (no panel), code window, lime fact card. |
+| `assets/brand-kit/references/ink-fill/inner/04-angle-diagrams-number-cards.jpg` | Inner slide pattern: angle diagrams on the canvas, number cards. |
+| `assets/brand-kit/references/ink-fill/inner/05-layers-on-canvas.jpg` | Inner slide pattern: layers on the canvas with lime path, contrast cards, fact card. |
+| `assets/brand-kit/references/ink-fill/tables/a-grid.jpg` | Table style A (grid): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/tables/b-tile.jpg` | Table style B (tile): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/tables/c-paper.jpg` | Table style C (paper): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/tables/d-dataframe.jpg` | Table style D (dataframe): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/tables/e-metric.jpg` | Table style E (metric): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/tables/f-check-matrix.jpg` | Table style F (check matrix): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/01-line.jpg` | Chart 01 (line): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/02-area.jpg` | Chart 02 (area): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/03-column.jpg` | Chart 03 (column): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/04-ranking.jpg` | Chart 04 (ranking): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/05-grouped-column.jpg` | Chart 05 (grouped column): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/06-segmented-100.jpg` | Chart 06 (segmented 100): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/07-donut.jpg` | Chart 07 (donut): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/08-histogram.jpg` | Chart 08 (histogram): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/09-box-plot.jpg` | Chart 09 (box plot): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/10-scatter-trend.jpg` | Chart 10 (scatter trend): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/11-correlation-heatmap.jpg` | Chart 11 (correlation heatmap): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/12-confusion-matrix.jpg` | Chart 12 (confusion matrix): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/13-distribution-curve.jpg` | Chart 13 (distribution curve): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/14-roc-pr-curve.jpg` | Chart 14 (roc pr curve): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/charts/15-stat-tiles.jpg` | Chart 15 (stat tiles): when to use and spec, see `references/databro-tables-and-charts.md`. |
+| `assets/brand-kit/references/ink-fill/inner/06-code-window.jpg` | Inner slide pattern: code window, explained-token pills, alternative pills. |
+| `assets/brand-kit/references/ink-fill/inner/07-takeaways-quote.jpg` | Inner slide pattern: lime number badges, quote card. |
+| `assets/brand-kit/references/ink-fill/cta/cta-reference.jpg` | The user's CTA end slide reference. |
+| `assets/brand-kit/references/ink-fill/cta/cta-example.jpg` | CTA end slide built with the starter. |
+| `assets/carousel-starter/README.md` | Open before building any carousel or cover: how to copy, write `src/post.tsx`, register, render. |
+| `assets/carousel-starter/package.json` | Pinned Remotion 4.0.542, React 18.3.1, react-icons 5.4.0; `typecheck`, `render`, `studio` scripts. |
+| `assets/carousel-starter/tsconfig.json` | TypeScript config. |
+| `assets/carousel-starter/remotion.config.ts` | PNG stills, overwrite output. |
+| `assets/carousel-starter/scripts/render.mjs` | Bundles once and renders compositions at 2.5x to `out/<id>.png`. |
+| `assets/carousel-starter/src/index.ts` | Entry point. |
+| `assets/carousel-starter/src/Root.tsx` | Registers `Slide01`..`SlideNN` (1080x1350) and `ReelCover` (1080x1920). |
+| `assets/carousel-starter/src/theme.tsx` | Tokens, fonts, `Lockup`, `Slide`, `Headline`, `Body`, `Hi`. |
+| `assets/carousel-starter/src/ink.tsx` | Ink & Fill kit: wobble filters, scribble backdrop, `InkCard`, `InkPill`, `InkDot`, `InkTile`, `InkBadge`, `InkNote`, `InkCodeWindow`. |
+| `assets/carousel-starter/src/scene.tsx` | Cover scene pieces: `InkTable`, `InkPhone`, `InkBoard`, `Headphones`, `FloatNote`, `Sparkle`. |
+| `assets/carousel-starter/src/cover.tsx` | `Cover` template: tag, lavender topic, cream lines, subline, scene; `format` feed or reel. |
+| `assets/carousel-starter/src/cta.tsx` | `CtaSlide`: fixed CTA end slide, headline prop only. |
+| `assets/carousel-starter/src/tables.tsx` | Six table components (Grid, Tile, Paper, DataFrame, Metric, Check matrix). |
+| `assets/carousel-starter/src/charts.tsx` | Chart kit for fifteen chart types with post-scale specs, color jobs, `pearson()`, `rocAuc()`. |
+| `assets/carousel-starter/src/ref-tables.tsx` | Table reference sheets (stills `TableA`..`TableF`). |
+| `assets/carousel-starter/src/ref-charts.tsx` | Chart reference sheets (stills `Chart01`..`Chart15`). |
+| `assets/carousel-starter/src/example-vector-database.tsx` | Approved reference post: cover Options A and B, inner slides 2 to 7, CTA. Copy patterns from it. |
+| `assets/carousel-starter/public/databro-avatar.jpg` | Avatar for the lockup. |
+| `assets/carousel-starter/public/teal-scribble.png` | Hand-made teal scribble backdrop for cover scenes (brand asset, never redrawn). |
+| `assets/carousel-starter/public/cta-chevrons.png` | CTA overlay: glitch chevrons (positioned, transparent). |
+| `assets/carousel-starter/public/cta-avatar-glow.png` | CTA overlay: avatar in the cyan-to-magenta glow ring (positioned, transparent). |
+| `assets/carousel-starter/public/cta-grid.png` | CTA overlay: neon grid floor (positioned, transparent). |
 | `assets/databro-avatar.jpg` | Official circular warm cream illustrated avatar asset. |
 | `assets/databro.brand.starter.ts` | Isolated TypeScript brand tokens, color palette, and canvas presets. |
 | `assets/generate_databro_cloned_vo.starter.py` | Generating each scene voiceover and caption timings. |
 | `references/databro-brand-assets-checklist.md` | Actionable tracking checklist for all Databro brand kit assets. |
 | `references/databro-brand-guidelines.md` | Full brand guidelines, extracted color palette, and React Icons rules. |
+| `references/databro-ink-fill-style.md` | Open before designing anything visual: the Ink & Fill rule, color roles, cover options and rotation, inner-slide patterns, CTA end slide, reel covers, starter usage, gotchas, checklist. |
+| `references/databro-tables-and-charts.md` | Open before putting a table or chart on a slide: placement, 6 table styles by content, 15 chart types by question, specs, color jobs and the palette check, honest numbers, checklist. |
 | `references/databro-content-and-voiceover-guide.md` | Writing or reviewing any voiceover script, or syncing the creator's recorded voiceover: content archetypes, the storytelling script rules (2 to 3 second hook, story arc, spoken rhythm, AI-ish patterns), pacing, Closed Caption chunking at breath groups, and the recorded-voiceover speed (1.2x) and sync workflow. |
-| `references/databro-video-cover-spec.md` | Planning or rendering the cover of any Reels / TikTok / Shorts / YouTube video: sizes, layout, safe area, the four cover types, checklist. |
-| `scripts/render_carousel.py` | Python script for rendering authentic Databro carousels via matplotlib. |
-| `scripts/render_carousel_v2.py` | Updated Python script for rendering authentic Databro carousels. |
+| `references/databro-video-cover-spec.md` | Planning or rendering the cover of any Reels / TikTok / Shorts / YouTube video: Ink & Fill at 9:16, safe area, option rotation, checklist. |
 
 ---
 
@@ -157,7 +187,7 @@ Paths are relative to this skill's base directory.
 ### 3. Always Build on `<DatabroBaseCanvas />`
 * Never place lockups or captions inside individual transitioning scenes.
 * Mount [`DatabroBaseCanvas.starter.tsx`](assets/DatabroBaseCanvas.starter.tsx) at Root level:
-  - **Layer 0 (Canvas)**: Solid `#121212` matte charcoal background stays static (no gradients, no glow).
+  - **Layer 0 (Canvas)**: Solid `#121212` matte charcoal background stays static (no gradients, no glow). Visual elements on the stage follow Ink & Fill (Rule 9).
   - **Layer 1 (Content Stage)**: Hosts `<TransitionSeries>` with CapCut transitions. Left-aligned content: `#BB86FC` question headline, white subline, clean visual.
   - **Layer 2A (Top-Left Lockup)**: Anchored at `top: 108px, left: 100px` (`64x64px` avatar + `Databro / Belajar Data Science` in `#F2EFEB`). Animates once at `frame 0..12`.
   - **Layer 2B (Top-Right Handle)**: Anchored at `top: 108px, right: 100px` (`@databro.id` in `#F2EFEB`, `24px` Regular italic).
@@ -165,8 +195,8 @@ Paths are relative to this skill's base directory.
   - **Layer 4 (Audio & SFX)**: Plays BGM and timed SFX cues.
 
 ### 4. Vector Icons Standard : React Icons Exclusively
-* Strictly ban AI-generated clipart, 3D cartoon emojis, or arbitrary SVG doodles.
-* Exclusively use **React Icons** (`react-icons/lu`, `react-icons/tb`, `react-icons/fi`).
+* Strictly ban AI-generated images, clipart, 3D cartoon emojis, or arbitrary doodles.
+* Icons come exclusively from **React Icons** (`react-icons/lu`, `react-icons/tb`, `react-icons/fi`; `fa6` filled icons in the CTA row). Illustrations are hand-coded Ink & Fill drawings from `assets/carousel-starter/` plus the user's brand assets.
 
 ### 5. Absolute Ban on Em-Dashes
 * Strictly zero em-dashes (`—`) or en-dashes (`–`) anywhere in titles, slides, code comments, Closed Captions, or scripts. Use colons (`:`), arrows (`->`), or hyphens (`-`).
@@ -185,9 +215,23 @@ Paths are relative to this skill's base directory.
 
 ### 8. Every Video Ships a Cover
 * For every Reels, TikTok, Shorts, feed video, or YouTube deliverable, also design and render a dedicated **cover image** (`cover.png`, same size as the video). Never rely on a frame grabbed from the video: mid-animation frames and burned-in captions look unfinished in the profile grid.
-* Build it as its own composition with [`DatabroVideoCover.starter.tsx`](assets/DatabroVideoCover.starter.tsx): `#121212` canvas, lockup + `@databro.id`, **no captions**, lavender headline with exactly one lime keyword, white hook line, and one key visual taken from the video.
-* On `9:16`, keep the headline, hook, and visual inside **Y 380 to 1500** so the 3:4 profile-grid crop and the 4:5 feed preview stay readable. Check both the full frame and the 3:4 crop before delivering.
-* Render frame 30 (`npx remotion still src/index.ts <VideoId>Cover out/cover.png --frame=30`) and deliver it next to the video files. Sizes, cover types, and the checklist are in `references/databro-video-cover-spec.md`.
+* Build it with the Ink & Fill `Cover` template (`assets/carousel-starter/src/cover.tsx`, `format="reel"`): lockup + `@databro.id`, **no captions**, outlined teal tag, lavender topic + cream title, subline, and an Option A scene or Option B board on the teal scribble asset, rotated with the previous post.
+* On `9:16`, keep the title and the hero's key part inside **Y 380 to 1500** so the 3:4 profile-grid crop and the 4:5 feed preview stay readable. Check both the full frame and the 3:4 crop before delivering.
+* Render it as a still and deliver `cover.png` next to the video files with `coverType` in the content spec. Details and checklist: `references/databro-video-cover-spec.md`.
+
+### 9. Ink & Fill for Every Visual
+* Every visual (cover, inner slide, reel scene) is a **filled** shape with a thick black ink edge and a slight hand-drawn wobble: cream objects, brand-color fills, icons inside shapes, filled pills for labels. **Never outline-only shapes on the dark canvas.**
+* Color roles: lime = the hero / "you" / the answer (one focus), teal = similar / good, lavender = headlines, topic term, secondary, grey = far / discarded, coral = failure only.
+* **Panel rule:** covers are always the full ink scene; on inner slides a card (panel) is only for real objects (result lists, code windows, number cards, quotes, fact callouts), while diagrams, tables and charts sit directly on the dark canvas as filled shapes with cream connectors.
+* **Tables and charts:** pick the table style by content (A Grid default, B Tile for a versus with a winner, C Paper as an object, D DataFrame for dataset rows, E Metric for scores, F Check matrix for features) and the chart type by the question, following `references/databro-tables-and-charts.md`. Tables are real grids with a filled header; charts use filled marks, canvas gaps, a legend for 2+ series, one lime callout, and honest, computed numbers.
+* Build from `assets/carousel-starter/` (`ink.tsx`, `scene.tsx`), copy patterns from `src/example-vector-database.tsx`, and compare with `assets/brand-kit/references/ink-fill/`. Full standard and gotchas: `references/databro-ink-fill-style.md`.
+
+### 10. Covers Rotate Between Two Options
+* Carousel slide 1 and every reel / video cover share one layout: outlined teal tag, lavender topic + cream title (3 lines), subline, scene on the hand-made teal scribble asset (never redrawn in code).
+* **Option A, Scene**: an everyday object showing the topic's UI. **Option B, Board**: the core idea drawn on a cream board. Use the option the last delivered post did not use (read `coverType` in the latest `content-spec.json`), record `coverType` on delivery, and ask when unsure. New options from the user join the rotation (`databro-ink-fill-style.md`, section 3).
+
+### 11. Fixed CTA End Slide
+* The last carousel slide is `CtaSlide` built from `cta-chevrons.png`, `cta-avatar-glow.png`, `cta-grid.png` (never redrawn), with the fixed engagement row. Only the headline changes: a topic question or share invitation, at most 2 lines.
 
 ---
 
@@ -197,9 +241,12 @@ Paths are relative to this skill's base directory.
 * Content adheres to the Full Spectrum rule and positive/neutral editorial constraints.
 * Composition wraps scenes in `<DatabroBaseCanvas />` using `databroBrand` tokens (`#121212`, `#FFFFFF`, `#BB86FC`, `#03DAC6`, `#C1FF72`, `#FF5757`, `#24292E`) with zero CSS gradients and zero glows.
 * Left-aligned stage layout, fixed top-left lockup, top-right handle, and fixed Closed Captions at Y=1480px.
-* Vector icons from React Icons only.
+* Vector icons from React Icons only; visuals follow Ink & Fill (filled shapes, ink edges, no outline-only shapes), built from `assets/carousel-starter/`.
+* Covers use the rotated option with `coverType` recorded; carousels end with the asset-based CTA slide.
+* Inner slides follow the panel rule; tables and charts follow `references/databro-tables-and-charts.md`.
+* Every rendered slide or cover was opened and checked against `assets/brand-kit/references/ink-fill/` before delivery.
 * Zero em-dashes across all text.
 * The voiceover script reads as a story: hook within the first 2 to 3 seconds (9 words or fewer), flowing sentences, and caption chunks cut at breath groups.
 * A recorded voiceover is sped up 1.2x (unless the user chose otherwise) with pitch kept, and captions are re-timed to it and checked on the final MP4.
-* A matching `cover.png` was rendered for the video (dedicated cover composition, no captions, safe area checked in the 3:4 crop) and delivered next to the video.
+* A matching `cover.png` was rendered for the video (Ink & Fill `Cover` at the video's size, no captions, safe area checked in the 3:4 crop) and delivered next to the video.
 * The project type-checks (`npx tsc --noEmit`) and still images render accurately.

@@ -54,11 +54,13 @@
 | 5 | takeaway | [One practical action] | [Visual] |
 | 6 | cta | [Save/follow line] | [Avatar end card] |
 
-## Cover (video formats only: Reels / TikTok / Shorts / YouTube)
-- **Headline**: [Lavender question, at most 3 lines, e.g. "Apa itu AI Engineering?"]
-- **Lime keyword**: [The one topic term shown in lime, e.g. "AI Engineering"]
-- **Hook**: [One white line, at most 2 lines, e.g. "AI Engineer jarang ngelatih model. Terus kerjaannya apa?"]
-- **Key visual**: [One visual from the video: diagram, code card, metric, or versus split]
+## Cover (carousels and videos: Ink & Fill)
+- **Option**: [scene (Option A) or board (Option B): the one the last delivered post did not use]
+- **Tag**: [ALL CAPS category, e.g. KONSEP DASAR, STUDI KASUS, TUTORIAL]
+- **Title**: [Topic term in lavender, e.g. "Vector Database"] / [1 or 2 cream lines, e.g. "dan Cara Spotify" / "Nebak Selera Kamu"]
+- **Subline**: [Cream sentence, at most 2 lines]
+- **Scene / board**: [Filled objects with ink edges on the teal scribble and lavender table, e.g. a phone showing a recommendation list + headphones; or the core idea drawn on a cream board]
+- **CTA end slide headline (carousels)**: [Topic question or share invitation, at most 2 lines]
 
 ---
 

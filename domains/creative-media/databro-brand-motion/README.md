@@ -1,6 +1,6 @@
 # databro-brand-motion
 
-Specialized brand motion skill for **Databro Studio (`@databroid` — "Belajar Data Science")**, extending `the-motion-designer`.
+Specialized brand motion skill for **Databro Studio (`@databroid`, "Belajar Data Science")**, extending `the-motion-designer`.
 
 ## Quick Facts
 
@@ -8,7 +8,7 @@ Specialized brand motion skill for **Databro Studio (`@databroid` — "Belajar D
 | --- | --- |
 | Domain | `creative-media` |
 | Type | `specialized` (`extends: the-motion-designer`) |
-| Version | `0.7.0` |
+| Version | `0.9.0` |
 | Owner | `@yvnalv` |
 | Tags | `databro`, `remotion`, `motion-graphics`, `brand-guidelines`, `tiktok`, `reels`, `data-science` |
 
@@ -16,6 +16,7 @@ Specialized brand motion skill for **Databro Studio (`@databroid` — "Belajar D
 
 - Creating TikTok, Instagram Reels, YouTube Shorts, `4:5` Feed, or `16:9` motion videos for **Databro Studio (`@databroid`)**.
 - Applying Databro's isolated visual identity and **Standard Base Content Canvas** (`DatabroBaseCanvas`: `#121212` matte charcoal canvas, white text, `#BB86FC` lavender headlines, `#03DAC6` teal and `#C1FF72` lime accents, `#F0ECE2` cream emblem circles, `#D92D20` terminal callouts, left-aligned slide layouts, persistent top-left `Databro / Belajar Data Science` lockup and top-right `@databro.id`, fixed Closed Captions locked at `Y = 1480px`, CapCut transitions, and TikTok SFX/voiceover brand-kit assets).
+- Designing Databro carousels, covers (feed and reel), and the CTA end slide in the **Ink & Fill** style from `assets/carousel-starter/`.
 - Invoke with `/databro-brand-motion`, or pick Databro in `the-motion-designer`.
 
 ## Structure
@@ -30,7 +31,9 @@ databro-brand-motion/
 │   ├── databro-brand-assets-checklist.md            # Tracking checklist for every brand kit asset
 │   ├── databro-brand-guidelines.md                  # Pixel-sampled palette, slide layout, icons, Base Canvas presets
 │   ├── databro-content-and-voiceover-guide.md       # Archetypes, hooks, voiceover pipeline, fixed CC & SFX choreography
-│   └── databro-video-cover-spec.md                  # Cover for every video: sizes, layout, safe area, cover types, checklist
+│   ├── databro-ink-fill-style.md                    # Ink & Fill standard: look, cover options + rotation, panel rule, inner slides, CTA, reel covers
+│   ├── databro-tables-and-charts.md                 # 6 table styles by content, 15 chart types by question, specs, color jobs
+│   └── databro-video-cover-spec.md                  # Cover for every video: Ink & Fill at 9:16, safe area, rotation, checklist
 ├── assets/
 │   ├── brand-kit/                                   # Standardized brand asset storage folder
 │   │   ├── README.md                                # Inventory of where to drop every brand file
@@ -38,21 +41,37 @@ databro-brand-motion/
 │   │   ├── guidelines/                              # databro.tokens.json & pdfs/
 │   │   ├── fonts/                                   # Drop .ttf / .otf / .woff2 font files here
 │   │   ├── logos/                                   # databro-avatar.jpg & brand logos
-│   │   ├── graphics/                                # Step badges, table/terminal/scatter references, slide screenshots
-│   │   ├── references/                              # Official carousel slides (color and layout source of truth)
+│   │   ├── graphics/                                # Step badges, table/terminal/scatter graphics (pre-Ink & Fill)
+│   │   ├── references/ink-fill/                     # Approved covers, style covers, inner slides, tables/, charts/, CTA
 │   │   └── audio/                                   # sfx/ (6 TikTok .wav files), bgm/, voiceover/talent-samples/ + generated/
 │   ├── databro-avatar.jpg                           # Official Databro Studio circular creator avatar
 │   ├── databro.brand.starter.ts                     # Isolated databroBrand tokens & DATABRO_CANVAS_PRESETS
 │   ├── DatabroBaseCanvas.starter.tsx                # 5-layer reusable Databro Base Content Canvas
 │   ├── DatabroLogoLockup.starter.tsx                # Top-left avatar lockup + top-right @databro.id handle
 │   ├── DatabroCaptions.starter.tsx                  # Cardless 2-to-4 word ALL-CAPS white CC locked at Y=1480px
-│   ├── DatabroVideoCover.starter.tsx                # Video cover composition (headline + hook + key visual, no captions)
+│   ├── carousel-starter/                            # Remotion stills project: Ink & Fill kit, Cover (feed + reel), CtaSlide, reference post
 │   └── generate_databro_cloned_vo.starter.py        # Per-scene voiceover (cloned or Edge-TTS) + caption timings JSON
 └── evals/
     └── evals.json                                   # Trigger & non-trigger evaluation suite
 ```
 
 ## Changelog
+
+### 0.9.0 - 2026-11-22
+
+- **Panel rule** (approved): fill always, panels only for objects. Covers stay the full ink scene; on inner slides cards are only for real objects (result lists, code windows, number cards, quotes, fact callouts) and diagrams sit directly on the dark canvas. Inner references 02 to 05 re-rendered with the rule.
+- **Tables**: six approved styles picked by content (A Grid default, B Tile for a versus with a winner, C Paper as an object, D DataFrame, E Metric, F Check matrix), always a real grid with a filled header. New `src/tables.tsx`, `src/ref-tables.tsx`, references `ink-fill/tables/`.
+- **Charts**: fifteen chart types picked by the question (line, area, column, ranking, grouped, 100% segmented, donut, histogram, box plot, scatter + trend, correlation heatmap, confusion matrix, distribution curve, ROC/PR, stat tiles), built with the dataviz method at post scale; palette validated against `#121212` (teal/lavender CVD dE 15, normal dE 28; brand lightness accepted with secondary encoding). New `src/charts.tsx`, `src/ref-charts.tsx`, references `ink-fill/charts/`, guide `references/databro-tables-and-charts.md`.
+- A clean copy of the starter renders all 32 compositions; the 28 inner, table and chart slides are pixel-identical to the approved renders.
+
+### 0.8.0 - 2026-11-22
+
+- New visual standard **Ink & Fill** (`references/databro-ink-fill-style.md`), approved on "Apa itu Vector Database?": every visual is a filled shape with a thick ink edge and a slight hand-drawn wobble, icons inside shapes, filled pills for labels, never outline-only shapes on black.
+- Cover (carousel slide 1 and every reel / video cover): outlined teal tag, lavender topic + cream title, subline, Ink & Fill scene on the user's hand-made teal scribble asset. Two options rotate: **A Scene** (everyday object showing the topic's UI) and **B Board** (core idea drawn on a cream board); `content-spec.json` records `coverType` so the next post uses the other one.
+- Fixed CTA end slide built from the user's assets (glitch chevrons, glowing avatar ring, neon grid floor); only the headline changes per topic.
+- New `assets/carousel-starter/`: tested Remotion stills project with `theme.tsx`, `ink.tsx`, `scene.tsx`, `cover.tsx` (feed 1080x1350 and reel 1080x1920), `cta.tsx`, the reference post, brand assets, and `scripts/render.mjs`. A clean copy renders the reference post with slides 2 to 8 pixel-identical to the approved renders.
+- References replaced by `assets/brand-kit/references/ink-fill/` (approved covers, the user's published style covers, inner slides, CTA). Removed the outline-style carousel references, slide screenshots, the matplotlib renderers (`scripts/render_carousel*.py`), and `DatabroVideoCover.starter.tsx` (superseded by `Cover format="reel"`).
+- `references/databro-video-cover-spec.md` rewritten for Ink & Fill 9:16 covers; guidelines, checklist, and tokens (`inkFill`) updated.
 
 ### 0.7.0 - 2026-11-13
 

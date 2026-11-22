@@ -9,14 +9,15 @@ This reference provides technical constraints and structural guidelines for tail
 - **Canvas Aspect Ratio**: `4:5` (1080x1350px) for Instagram Feed, `1:1` or `4:5` for LinkedIn.
 - **Slide Count**: Typically 7 to 9 slides (Standard: 8-part arc).
 - **Slide Breakdown**:
-  - Slide 1: Cover / Hook (Punchy Title in white + #BB86FC lavender question header + Databro avatar lockup).
+  - Slide 1: Cover in Ink & Fill: outlined teal tag, lavender topic + cream title, subline, and a scene (Option A) or board (Option B) on the teal scribble, rotated from the last post.
   - Slide 2: Background / Problem setup (Relatable tension).
   - Slide 3: The Big Shift / Core Definition (Comparison table or diagram).
   - Slide 4: Deep Dive / How it works under the hood.
   - Slide 5: Real-World Case Study (Numbers and real application).
   - Slide 6: Actionable Takeaway / Code snippet or 3-step solution.
   - Slide 7: Summary Pull-Quote.
-  - Slide 8: Engagement CTA ("Save & Share ya bro!").
+  - Slide 8: CTA end slide (fixed layout from brand assets; only the headline changes per topic).
+- **Visuals**: Every slide visual is described as filled ink illustration (filled shapes with ink edges, icons inside shapes, filled pills), never outline diagrams; cards only for objects, diagrams on the canvas. Tables and charts are named by style or type (Table A to F, the 15 chart types) with real or illustrative numbers stated; `/databro-brand-motion` renders them.
 
 ---
 
@@ -25,12 +26,13 @@ This reference provides technical constraints and structural guidelines for tail
 - **Canvas Aspect Ratio**: `9:16` (1080x1920px).
 - **Target Duration**: 45 to 90 seconds (1,350 to 2,700 frames @ 30 FPS). Size the script for the final reel: the creator records at about 123 to 125 words per minute including natural pauses, and the recording is sped up **1.2x** (range 1.1x to 1.2x, pitch kept), so the reel runs at about 148 words per minute: roughly 110 to 220 spoken words.
 - **Integration**: Hand off to the `/databro-brand-motion` skill for Remotion production on `DatabroBaseCanvas`.
-- **Cover (required)**: Every video ships with a dedicated cover image, never a grabbed frame. Plan it with the script in a `cover` object:
-  - `headline`: lavender question, at most 3 lines (about 11 to 12 characters per line on a 1080x1920 cover).
-  - `limeKeyword`: the single topic term shown in lime; it must appear inside the headline.
-  - `hook`: one white line, at most 2 lines, usually the video's opening question.
-  - `visual`: one key visual taken from the video (diagram, code card, metric, or versus split).
-  - The rendered cover keeps headline, hook, and visual inside Y 380 to 1500 so the Instagram 3:4 profile grid and the 4:5 feed preview stay readable.
+- **Cover (required)**: Every video ships with a dedicated cover image, never a grabbed frame: the same Ink & Fill cover as carousels at 9:16. Plan it with the script in a `cover` object:
+  - `coverType`: `scene` (Option A) or `board` (Option B), the one the last delivered post did not use.
+  - `tag`: ALL CAPS category pill text.
+  - `topic`: the lavender first title line; `titleLines`: 1 or 2 cream lines (about 18 characters each).
+  - `subline`: cream sentence, at most 2 lines.
+  - `visual`: the scene or board as filled objects with ink edges.
+  - The rendered cover keeps the title and the hero's key part inside Y 380 to 1500 so the Instagram 3:4 profile grid and the 4:5 feed preview stay readable.
 - **Script Structure (a story, not a list)**:
   - Hook (0 to 3 s): one line of 9 words or fewer that opens a question or surprise, with a visual pattern interrupt.
   - Setup (3 to 12 s): the everyday moment where the topic shows up.

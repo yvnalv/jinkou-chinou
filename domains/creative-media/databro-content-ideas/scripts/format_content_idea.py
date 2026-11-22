@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Format and validate a Databro content idea into the standard 8-part markdown schema.
-Enforces technical completeness, valid citations, and zero em-dashes. Video ideas
-(Reels / TikTok / Shorts / YouTube) must also carry a `cover` plan
-{"headline", "limeKeyword", "hook", "visual"} and a storytelling `script`
+Enforces technical completeness, valid citations, and zero em-dashes. Carousel and video ideas
+must carry an Ink & Fill `cover` plan {"coverType" (scene|board), "tag", "topic", "titleLines",
+"subline", "visual"}; video ideas also need a storytelling `script`
 [{"beat", "voiceover", "visual"}] whose first sentence (the hook) is at most 9 words.
 Every idea is also linted for AI-ish writing (stacked short sentences, colon reveals,
 stock phrases); findings are reported as `styleWarnings` and should be zero before handover.
@@ -17,7 +17,10 @@ import sys
 from datetime import datetime
 
 VIDEO_PATTERN = re.compile(r"\b(video|reels?|tiktok|shorts|youtube)\b", re.IGNORECASE)
-COVER_FIELDS = ("headline", "limeKeyword", "hook", "visual")
+CAROUSEL_PATTERN = re.compile(r"\bcarousel\b", re.IGNORECASE)
+COVER_FIELDS = ("coverType", "tag", "topic", "titleLines", "subline", "visual")
+COVER_TYPES = ("scene", "board")
+TITLE_LINE_MAX = 20  # characters per title line at 80 px on the Ink & Fill cover
 
 
 def is_video_idea(data: dict) -> bool:
@@ -25,18 +28,37 @@ def is_video_idea(data: dict) -> bool:
     return bool(VIDEO_PATTERN.search(text))
 
 
+def needs_cover(data: dict) -> bool:
+    text = f"{data.get('platform', '')} {data.get('formatType', '')}"
+    return is_video_idea(data) or bool(CAROUSEL_PATTERN.search(text))
+
+
 def validate_cover(data: dict) -> list[str]:
-    """A video idea needs a complete cover plan; the lime keyword must sit inside the headline."""
-    if not is_video_idea(data):
+    """Carousel and video ideas need a complete Ink & Fill cover plan."""
+    if not needs_cover(data):
         return []
     cover = data.get("cover")
     if not isinstance(cover, dict):
-        return ["Missing 'cover': every Reels / TikTok / Shorts / YouTube idea needs a cover plan "
-                "{headline, limeKeyword, hook, visual}."]
-    errors = [f"Missing cover field: 'cover.{f}'" for f in COVER_FIELDS if not str(cover.get(f, "")).strip()]
-    kw, headline = str(cover.get("limeKeyword", "")), str(cover.get("headline", ""))
-    if kw and headline and kw.lower() not in headline.lower():
-        errors.append(f"cover.limeKeyword '{kw}' must appear inside cover.headline '{headline}'.")
+        return ["Missing 'cover': every carousel and video idea needs an Ink & Fill cover plan "
+                "{coverType, tag, topic, titleLines, subline, visual}."]
+    if "limeKeyword" in cover or "headline" in cover:
+        return ["cover uses the old schema (headline, limeKeyword, hook). Since 0.6.0 use "
+                "{coverType, tag, topic, titleLines, subline, visual}: topic is the lavender first title line, "
+                "titleLines the 1 or 2 cream lines, subline replaces hook."]
+    errors = [f"Missing cover field: 'cover.{f}'" for f in COVER_FIELDS if not cover.get(f)]
+    ctype = str(cover.get("coverType", "")).lower()
+    if ctype and ctype not in COVER_TYPES:
+        errors.append(f"cover.coverType '{ctype}' must be one of {COVER_TYPES} (Option A scene, Option B board).")
+    lines = cover.get("titleLines", [])
+    if lines and (not isinstance(lines, list) or not 1 <= len(lines) <= 2):
+        errors.append("cover.titleLines must be a list of 1 or 2 cream lines.")
+    tag = str(cover.get("tag", ""))
+    if tag and tag != tag.upper():
+        errors.append(f"cover.tag '{tag}' must be ALL CAPS (for example KONSEP DASAR, STUDI KASUS).")
+    for line in [cover.get("topic", "")] + (lines if isinstance(lines, list) else []):
+        if len(str(line)) > TITLE_LINE_MAX:
+            errors.append(f"cover title line '{line}' is {len(str(line))} characters; keep each line at most "
+                          f"{TITLE_LINE_MAX} so it fits at 80 px.")
     return errors
 
 
@@ -232,15 +254,20 @@ def validate_and_format(data: dict) -> tuple[str, list[str]]:
             sources_md += f"- {s}\n"
 
     cover_md = ""
-    if is_video_idea(data):
+    if needs_cover(data):
         c = data["cover"]
+        option = "Option A, scene" if str(c["coverType"]).lower() == "scene" else "Option B, board"
         cover_md = (
-            "## Cover (video)\n"
-            f"- **Headline**: {c['headline']}\n"
-            f"- **Lime keyword**: {c['limeKeyword']}\n"
-            f"- **Hook**: {c['hook']}\n"
-            f"- **Key visual**: {c['visual']}\n\n---\n\n"
+            f"## Cover (Ink & Fill, {option})\n"
+            f"- **Tag**: {c['tag']}\n"
+            f"- **Title**: {c['topic']} (lavender) / {' / '.join(c['titleLines'])} (cream)\n"
+            f"- **Subline**: {c['subline']}\n"
+            f"- **Scene / board**: {c['visual']}\n"
         )
+        if c.get("ctaHeadline"):
+            cover_md += f"- **CTA end slide headline**: {c['ctaHeadline']}\n"
+        cover_md += "\n---\n\n"
+    if is_video_idea(data):
         rows = "\n".join(
             f"| {i} | {s.get('beat', '')} | {s.get('voiceover', '')} | {s.get('visual', '')} |"
             for i, s in enumerate(data["script"], 1)
@@ -355,7 +382,7 @@ def main():
         "platform": data["platform"],
         "word_count": len(md_output.split()),
         "sources_count": len(data.get("evidenceSources", [])),
-        "has_cover": "cover" in data and is_video_idea(data),
+        "has_cover": "cover" in data and needs_cover(data),
         "script_seconds": script_seconds(data),
         "recording_seconds": recording_seconds(data),
         "styleWarnings": style_warnings(data),

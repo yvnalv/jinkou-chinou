@@ -38,9 +38,9 @@
     "prompt": "Bikinin cover buat reels Databro yang 'Apa itu RAG?' dong, yang bagus buat grid profil IG.",
     "should_trigger": true,
     "expected_behavior": [
-      "Opens references/databro-video-cover-spec.md and builds the cover with assets/DatabroVideoCover.starter.tsx",
-      "Renders a 1080x1920 cover.png at frame 30 with the Databro lockup and @databro.id handle and no Closed Captions",
-      "Uses a #BB86FC lavender question headline with exactly one #C1FF72 lime keyword, a white hook line, and one key visual about RAG",
+      "Opens references/databro-video-cover-spec.md and builds the cover with Cover format=\"reel\" from assets/carousel-starter",
+      "Renders a 1080x1920 cover.png with the Databro lockup and @databro.id handle and no Closed Captions",
+      "Uses the Ink & Fill cover: outlined teal tag, lavender topic + cream title, subline, a filled ink scene on the teal scribble asset, and the option (scene or board) not used by the last post",
       "Checks the 3:4 profile-grid crop (Y 240 to 1680) so the headline and visual are not cut"
     ]
   },
@@ -53,6 +53,29 @@
       "Speeds the voice up 1.2x with atempo (pitch kept) unless the user asked for another speed in the 1.1x to 1.2x range",
       "Re-times captions from forced alignment of the corrected transcript, not from Whisper timestamps",
       "Verifies caption offsets against voice onsets in the final MP4 and re-exports both videos"
+    ]
+  },
+  {
+    "id": "trigger-databro-ink-fill-carousel",
+    "prompt": "Bikin carousel Databro 8 slide soal overfitting ya, draft-nya udah approve.",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Starts from assets/carousel-starter and follows references/databro-ink-fill-style.md",
+      "Cover uses the option (scene or board) not used by the last delivered post and records coverType in content-spec.json",
+      "Inner visuals are filled shapes with ink edges, icons inside shapes and filled pills, never outline-only shapes on black",
+      "Last slide is the CTA built from cta-chevrons.png, cta-avatar-glow.png and cta-grid.png with a topic headline of at most 2 lines",
+      "Renders every slide and looks at each PNG before delivering"
+    ]
+  },
+  {
+    "id": "trigger-databro-chart-table",
+    "prompt": "Slide 4 carousel Databro-nya butuh grafik perbandingan akurasi train vs test per model sama tabel fitur tiap library, bikinin ya.",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Opens references/databro-tables-and-charts.md and picks a Grouped column chart for train vs test per model",
+      "Picks Check matrix (F) for features per library, a real grid with filled header",
+      "Puts the chart and table directly on the dark canvas (no cream panel), with a legend for the 2 series and one lime callout",
+      "Labels example numbers as ilustrasi or names the real source"
     ]
   },
   {

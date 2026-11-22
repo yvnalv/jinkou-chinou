@@ -2,66 +2,62 @@
 
 Every Databro Reels, TikTok, Shorts, or other video deliverable ships with a dedicated **cover image**. Platforms show the cover in the profile grid, the feed preview, and share sheets. A frame grabbed from the video (mid-animation, with a burned-in caption) looks unfinished there, so the cover is designed on purpose.
 
+Since 2026-11-22 video covers use the **Ink & Fill** cover, the same one as carousel slide 1 (`references/databro-ink-fill-style.md`, sections 3 and 6). One look across feed and reels keeps the profile grid consistent.
+
 ## 1. Deliverable
 
-| Video aspect ratio | Cover size | Notes |
+| Video aspect ratio | Cover size | Build |
 |---|---|---|
-| `9:16` (Reels / TikTok / Shorts) | `1080x1920` | Default. |
-| `4:5` (feed video) | `1080x1350` | |
-| `1:1` | `1080x1080` | |
-| `16:9` (YouTube) | `1920x1080` | Also export `1280x720` when it is a YouTube thumbnail. |
+| `9:16` (Reels / TikTok / Shorts) | `1080x1920` | `<Cover format="reel">` |
+| `4:5` (feed video) | `1080x1350` | `<Cover format="feed">` |
+| `1:1`, `16:9` | `1080x1080`, `1920x1080` | Same parts, re-laid out by hand; ask the user first. |
 
-* Build the cover as its own Remotion composition in the same project as the video (for example `<VideoId>Cover`, 31 frames, same width and height as the video) so it uses the same fonts, tokens, and lockup.
-* Render frame 30, after the lockup's frame 0..12 intro has settled:
-  `npx remotion still src/index.ts <VideoId>Cover out/cover.png --frame=30`
-* Deliver `cover.png` next to the video files, list it in the content spec (`cover` field), and mention it in the reels script header.
-* Plan the cover in the storyboard step (headline, hook, key visual) and show it to the user together with the scene plan.
+* Copy `assets/carousel-starter/src/{theme,ink,scene,cover}.tsx` and `assets/carousel-starter/public/*` into the video project (or render the cover from a copy of the starter itself) and register a `Still` (`ReelCover`, 1080x1920).
+* Render it as a still (`npx remotion still src/index.ts ReelCover out/cover.png`, or `node scripts/render.mjs ReelCover` in the starter) and deliver `cover.png` next to the video files; record it in the content spec with `"coverType": "scene"` or `"board"`.
+* Plan the cover in the storyboard step (tag, topic + title lines, subline, option, scene objects) and show it to the user with the scene plan.
 
 ## 2. Layout (9:16)
 
 | Layer | Spec |
 |---|---|
-| Canvas | Solid `#121212`. No gradients, no glow. |
-| Lockup + handle | `DatabroLogoLockup` top-left and `DatabroSocialHandle` top-right, same positions as the video. |
+| Canvas | `#121212`. |
+| Lockup + handle | Top 108, side 100 (same as `DatabroBaseCanvas`). |
 | Captions | None. A cover never shows Closed Captions. |
-| Content column | `padding: 0 100px`, vertically centered, `gap` 48 to 56 px, left-aligned. |
-| Headline | Plus Jakarta Sans 800, 120 to 132 px, line height about 1.02, `#BB86FC` lavender, with exactly **one** `#C1FF72` lime keyword (the topic term). At most 3 lines; at 128 px a line holds about 11 to 12 characters within 880 px. |
-| Hook line | Inter 400, 44 to 46 px, `#FFFFFF`, at most 2 lines. Bold the question part. |
-| Key visual | One visual taken from the video's core idea: the explanatory diagram, a code card, a metric, or a versus split. React Icons only. Never the avatar-only outro. |
+| Tag | Outlined teal pill, ALL CAPS, at top 360. |
+| Title | Poppins 700, 80 px: topic term lavender on line 1, 1 or 2 cream lines. |
+| Subline | Poppins 400, 31 px, cream, at most 2 lines. |
+| Scene | The cover's 1080x1350 scene shifted down 250 px; teal scribble stretched to the bottom; lavender table to the bottom edge; Option A hero object or Option B board, supporting object, accents. |
 
 ### Safe area
 
-Keep the headline, hook, and key visual inside **Y 380 to 1500** and **X 100 to 980**:
+Keep the tag, title, subline, and the hero's key part (the phone screen rows, the board diagram) inside **Y 380 to 1500** and **X 100 to 980**:
 
 * The Instagram profile grid crops 9:16 covers to 3:4 (`1080x1440`, about Y 240 to 1680).
 * The 4:5 feed preview shows about Y 285 to 1635.
-* TikTok and Reels overlay buttons on the right rail and text at the bottom of the full-screen view.
+* TikTok and Reels overlay buttons on the right rail and text at the bottom of the full-screen view; the table area below Y 1500 sits under them.
 
-For other ratios, keep 100 px side margins and keep content clear of the top lockup band.
+## 3. Options and rotation
 
-## 3. Cover types
+The same two options as the carousel cover, in the same rotation (the other option from the last delivered post, read from the latest `content-spec.json` `coverType`):
 
-Pick the type that matches the video's opening hook.
-
-| Type | Best for | Layout |
-|---|---|---|
-| **Question** | `concept-theory`, `opinion-editorial` | Optional cream emblem (`#F0ECE2`, 180 px) with a React Icon plus 1 or 2 mono tag chips; giant lavender question with the lime keyword; white hook line. |
-| **Diagram** | Process or flow explainers | Question headline, hook line, then a compact version of the video's key diagram (for example two pipeline rows). |
-| **Versus** | Comparisons (`A vs B`) | Short lavender headline; two halves, each with icon, big word (teal / lime), and a one-line meaning, split by a 3 px `#2E2E2E` divider; white closing line. |
-| **Code card** | `code-walkthrough`, code-shock openings | Coral `#FF5757` warning line with `LuTriangleAlert`; headline; GitHub Dark code card (`#24292E`) with a 4 px `#D92D20` callout outline. |
-
-One cover is the default deliverable. Offer 2 or 3 variants (one per type) only when the user asks or the hook is unclear.
+| Option | Hero |
+|---|---|
+| **A: Scene** | An everyday object showing the topic's UI (phone, laptop, notebook) with a supporting object. |
+| **B: Board** | A cream board with the core idea drawn as filled shapes, a small object in front. |
 
 ## 4. Rules
 
-* Same brand rules as the video: flat colors, React Icons only, zero em-dashes and en-dashes, "kamu/kita" (never "lo/gue").
-* The cover text matches the video's topic and the first line of the post caption. The hook may paraphrase the script.
+* Same brand rules as the video: Ink & Fill (filled shapes, ink edges, icons inside shapes), React Icons, zero em-dashes and en-dashes, "kamu/kita" (never "lo/gue").
+* The teal scribble is the brand asset, never redrawn in code.
+* The cover text matches the video's topic and the first line of the post caption.
 * The cover must make sense without sound and without the video.
 
 ## 5. Checklist
 
-- [ ] `cover.png` rendered at the video's size from a dedicated cover composition (frame 30).
-- [ ] Lavender headline with exactly one lime keyword, white hook, one key visual from the video.
+- [ ] `cover.png` rendered at the video's size from the `Cover` template.
+- [ ] Tag, lavender topic + cream title, subline, Ink & Fill scene on the scribble asset; option rotated and recorded as `coverType`.
 - [ ] No captions on the cover; lockup and handle present.
 - [ ] Viewed both full frame and the 3:4 crop (`crop=1080:1440:0:240`); nothing important is cut.
 - [ ] Saved next to the video files and listed in the content spec.
+
+Reference: `assets/brand-kit/references/ink-fill/covers/reel-cover-option-a.jpg`.

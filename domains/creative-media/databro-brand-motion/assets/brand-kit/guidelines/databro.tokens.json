@@ -218,7 +218,15 @@
       "callout-ding": "brand-kit/audio/sfx/callout-ding.wav"
     }
   },
-  "colorSource": "Pixel-sampled from brand-kit/references/ carousel slides (Train/Val/Test Split, Korelasi vs Kausalitas).",
+  "inkFill": {
+    "ink": "#111111",
+    "objectCream": "#F2EFEB",
+    "objectCreamDim": "#D9D5CF",
+    "inkEdgePx": [3, 6],
+    "layerLavenders": ["#E4D2FF", "#D1B0FF", "#B98AF5"],
+    "spec": "references/databro-ink-fill-style.md"
+  },
+  "colorSource": "Pixel-sampled from the early Databro carousels; visual standard since 0.8.0 is Ink & Fill (references/ink-fill/).",
   "timing": {
     "transitionDurationFrames": 12,
     "headDelayFrames": 10,

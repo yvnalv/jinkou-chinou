@@ -34,6 +34,17 @@
       "title": "Anthropic: Building Effective Agents Research Report",
       "url": "https://www.anthropic.com/research/building-effective-agents"
     }
-  ]
+  ],
+  "cover": {
+    "coverType": "board",
+    "tag": "KONSEP DASAR",
+    "topic": "Agentic AI",
+    "titleLines": [
+      "dan Cara AI",
+      "Ngerjain Tugasnya"
+    ],
+    "subline": "Dari cuma ngobrol jadi bisa beneran bertindak, ini loop yang bikin bedanya.",
+    "visual": "Option B board: the perceive, reason, act, evaluate loop drawn as filled cream nodes with ink edges and lime arrows; a laptop in front on the lavender table",
+    "ctaHeadline": "Kamu udah pernah coba bikin agent sendiri, bro?"
+  }
 }
-

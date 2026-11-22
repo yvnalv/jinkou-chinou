@@ -62,17 +62,14 @@ Use this interactive checklist to audit, track, and update all Databro brand ass
 | Status | Asset / File | Description & Required Specs | Action When Updating |
 | :---: | :--- | :--- | :--- |
 | [x] | [`1.png`](../assets/brand-kit/graphics/1.png), [`2.png`](../assets/brand-kit/graphics/2.png), [`3.png`](../assets/brand-kit/graphics/3.png) | **Numbered Step Badges**: Graphic assets for tutorial steps. | Replace with custom illustrated badges. |
-| [x] | [`(Reels) Computer Vision (3).png`](../assets/brand-kit/graphics/%28Reels%29%20Computer%20Vision%20%283%29.png) | **Reels CV Graphic Reference**: Layout benchmark for visual AI posts. | Reference slide for computer vision tutorials. |
 | [x] | [`Table.png`](../assets/brand-kit/graphics/Table.png) | **Data Table Graphic**: Reference graphic for database/table scenes. | Replace with brand-styled table illustrations. |
 | [x] | [`output.png`](../assets/brand-kit/graphics/output.png), [`output 2.png`](../assets/brand-kit/graphics/output%202.png) | **Terminal Output Graphics**: Reference graphics for terminal output scenes. | Replace with real CLI screenshots or terminal frames. |
-| [x] | [`Screenshot 2026-04-25 135828.png`](../assets/brand-kit/graphics/Screenshot%202026-04-25%20135828.png) | **UI Reference Screenshot 1**: Benchmark slide layout. | Visual reference for cards and badges. |
-| [x] | [`Screenshot 2026-04-25 135852.png`](../assets/brand-kit/graphics/Screenshot%202026-04-25%20135852.png) | **UI Reference Screenshot 2**: Benchmark slide layout. | Visual reference for cards and badges. |
-| [x] | [`Screenshot 2026-04-25 135944.png`](../assets/brand-kit/graphics/Screenshot%202026-04-25%20135944.png) | **UI Reference Screenshot 3**: Benchmark slide layout. | Visual reference for cards and badges. |
-| [x] | [`Screenshot 2026-04-25 140023.png`](../assets/brand-kit/graphics/Screenshot%202026-04-25%20140023.png) | **UI Reference Screenshot 4**: Benchmark slide layout. | Visual reference for cards and badges. |
-| [x] | [`Screenshot 2026-04-25 140040.png`](../assets/brand-kit/graphics/Screenshot%202026-04-25%20140040.png) | **UI Reference Screenshot 5**: Benchmark slide layout. | Visual reference for cards and badges. |
 | [x] | [`Untitled design.png`](../assets/brand-kit/graphics/Untitled%20design.png), [`Untitled design (1).png`](../assets/brand-kit/graphics/Untitled%20design%20%281%29.png) | **Slide Design Assets**: Canvas reference templates. | Background and layout references. |
 | [ ] | [`assets/brand-kit/graphics/`](../assets/brand-kit/graphics/) | **Graphics Directory**: Storage for reusable icons, badges, stickers, and mascots. | Drop new SVG/PNG graphic elements here. |
-| [ ] | [`assets/brand-kit/references/`](../assets/brand-kit/references/) | **References Directory**: Storage for benchmark `.mp4` videos and layout screenshots. | Drop past TikTok videos or Figma layout screenshots here. |
+| [x] | [`assets/brand-kit/references/ink-fill/`](../assets/brand-kit/references/ink-fill/) | **Ink & Fill references (source of truth)**: approved covers (Option A scene, Option B board, 9:16), the user's published style covers, inner slides 02 to 07, CTA reference and example. | Add newly approved posts; remove anything that drifts from the style. |
+| [x] | [`carousel-starter/public/teal-scribble.png`](../assets/carousel-starter/public/teal-scribble.png) | **Teal scribble backdrop**: hand-made, transparent 1080x1350, brand teal `#03DAC6`, teal from y 880. | Never redraw in code. |
+| [x] | [`carousel-starter/public/cta-chevrons.png`](../assets/carousel-starter/public/cta-chevrons.png), [`cta-avatar-glow.png`](../assets/carousel-starter/public/cta-avatar-glow.png), [`cta-grid.png`](../assets/carousel-starter/public/cta-grid.png) | **CTA end slide overlays**: full-canvas transparent 1080x1350, already positioned. | Never redraw in code. |
+| [x] | [`carousel-starter/`](../assets/carousel-starter/) | **Carousel and cover starter**: Ink & Fill kit, scene pieces, `Cover` (feed and reel), `CtaSlide`, reference post. | Start every carousel and cover here. |
 
 ---
 
@@ -122,7 +119,7 @@ Use this interactive checklist to audit, track, and update all Databro brand ass
 | **Pitfall Coral** | `#FF5757` | Train/Val/Test slide 2 | Bad metrics (`62%`), warnings |
 | **Warm Cream Emblem** | `#F0ECE2` | Slide header avatar, `Untitled design (1).png` | Circular emblem pop, step badges |
 | **Code Card (GitHub Dark)** | `#24292E` | Train/Val/Test slide 5 | Code surface; syntax `#F97583` / `#FFAB70` / `#79B8FF` / `#6A737D` / `#E1E4E8` |
-| **IDE Screenshot Surface** | `#191A1B` | `Screenshot 2026-04-25 135828.png` | Only that editor screenshot; not the code card token |
+| **IDE Screenshot Surface** | `#191A1B` | An early editor screenshot (removed in 0.8.0) | Only real editor screenshots; not the code card token |
 | **Dataframe Table Body** | `#1F1F1E` | `Table.png` | Tabular data preview background |
 | **Dataframe Table Header** | `#262624` | `Table.png` | Tabular data column header row |
 | **Dataframe Row Divider** | `#3B3B39` | `Table.png` | Subtle horizontal lines separating records |

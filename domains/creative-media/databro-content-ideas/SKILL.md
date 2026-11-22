@@ -1,8 +1,8 @@
 ---
 name: databro-content-ideas
-description: "Researches, validates, and drafts evidence-backed content ideas for Databro Studio (@databroid) across AI, data science, machine learning, Python, and statistics in casual Bahasa Indonesia ('bro' tone). Always asks upfront for the target topic and content format/platform before conducting deep factual research across papers, docs, news, and official sources. Writes every piece as a story (a 2 to 3 second hook, then natural flowing narration, never stiff fact lists) inside Databro's standard 8-part content arc (Title, Subtitle, Background Hook, Bridging Explanation, Real-World Case, Actionable Solution, Summary Insight, Closing CTA) with verified citations, adds a cover plan (headline, lime keyword, hook, key visual) to every Reels, TikTok, Shorts, or YouTube video idea, and syncs to workspace markdown and Notion content planner."
+description: "Researches, validates, and drafts evidence-backed content ideas for Databro Studio (@databroid) across AI, data science, machine learning, Python, and statistics in casual Bahasa Indonesia ('bro' tone). Always asks upfront for the target topic and content format/platform before conducting deep factual research across papers, docs, news, and official sources. Writes every piece as a story (a 2 to 3 second hook, then natural flowing narration, never stiff fact lists) inside Databro's standard 8-part content arc (Title, Subtitle, Background Hook, Bridging Explanation, Real-World Case, Actionable Solution, Summary Insight, Closing CTA) with verified citations, adds an Ink & Fill cover plan (tag, lavender topic + cream title, subline, rotating scene or board option) to every carousel and video idea, describes visuals as filled ink illustrations, and syncs to workspace markdown and Notion content planner."
 metadata:
-  version: 0.5.0
+  version: 0.7.0
 ---
 
 # Databro Content Ideas : Evidence-Backed AI & Data Science Content Research
@@ -142,7 +142,7 @@ Draft the idea adhering strictly to Databro's proven 8-part content arc (`refere
 7. **Part 7 : Summary Pull-Quote**: One memorable, quotable takeaway pull-quote.
 8. **Part 8 : Closing Call-to-Action (CTA)**: Engagement hook tailored for the platform ("Save dulu buat nanti, jangan lupa share ke teman-teman kamu ya bro!").
 9. **Evidence & Sources**: Mandatory list of verified URLs or "Source: Evergreen fundamentals".
-10. **Cover (video formats only)**: For Short-Form Video (Reels / TikTok / Shorts) and YouTube ideas, also plan the cover in a `cover` object: `headline` (lavender question, at most 3 lines), `limeKeyword` (the one topic term shown in lime; it must appear in the headline), `hook` (white line, at most 2 lines), and `visual` (one key visual taken from the video). The cover is what the profile grid and feed preview show, so it must sell the video on its own. `scripts/format_content_idea.py` refuses a video idea without it. The cover image itself is rendered later by `/databro-brand-motion`.
+10. **Cover (carousels and videos)**: Plan an Ink & Fill `cover` object: `coverType` (`scene` = Option A, an everyday object showing the topic's UI; `board` = Option B, the core idea drawn on a cream board; use the one the last delivered post did not use, read from its `content-spec.json`), `tag` (ALL CAPS category, e.g. `KONSEP DASAR`, `STUDI KASUS`), `topic` (the lavender first title line, the topic term), `titleLines` (1 or 2 cream lines that finish the promise, at most about 18 characters each), `subline` (cream sentence, at most 2 lines), `visual` (the scene or board, described as filled objects with ink edges, never outline diagrams), and for carousels `ctaHeadline` (the CTA end slide question, at most 2 lines). The cover is what the profile grid and feed preview show, so it must sell the post on its own. `scripts/format_content_idea.py` refuses a carousel or video idea without it. Describe every slide visual the same way (filled cream or brand-color shapes, icons inside shapes, filled pills), because `/databro-brand-motion` renders everything in its Ink & Fill style. When a slide needs a table or chart, name it from that skill's catalog: the table style by content (A Grid default, B Tile for a versus with a winner, C Paper as an object, D DataFrame for dataset rows, E Metric for scores, F Check matrix for features) or the chart type by the question (line, area, column, ranking, grouped, 100% segmented, donut, histogram, box plot, scatter, correlation heatmap, confusion matrix, distribution curve, ROC/PR, stat tiles), and say whether its numbers are real (with source) or illustrative.
 11. **Script (video formats only)**: a `script` list of story beats, each `{beat, voiceover, visual}` with `beat` in `hook`, `setup`, `discovery`, `payoff`, `takeaway`, `cta`. The first beat is the hook (first sentence 9 words or fewer). Every beat gets one concrete visual idea for the animation. Aim for 45 to 90 seconds of final reel. The creator records at about 123 to 125 words per minute and the voice is sped up **1.2x** in the reel (range 1.1x to 1.2x), so the final pace is about 148 words per minute: roughly 110 to 220 spoken words.
 
 ---
@@ -159,7 +159,7 @@ Draft the idea adhering strictly to Databro's proven 8-part content arc (`refere
    - Zero em-dashes (`—`) or en-dashes (`–`) exist in the text.
    - All cited links are active, primary sources.
    - Tone is non-intimidating to beginners yet rigorous enough for senior engineers.
-   - Video ideas include a complete cover plan (headline, lime keyword, hook, key visual).
+   - Carousel and video ideas include a complete Ink & Fill cover plan (coverType, tag, topic, titleLines, subline, visual).
    - The formatter reports **zero `styleWarnings`** and, for video, a hook within 9 words and `script_seconds` between 45 and 90. Read every spoken line out loud in your head and rewrite anything that sounds like a list being read.
 
 ---
@@ -213,9 +213,9 @@ If the user approves the idea:
 ### 5. Critical Warning: No Automatic Image/Design Generation
 * **Do NOT generate design images, slides, or Canva assets automatically.** Always ask or wait for the user's explicit request.
 
-### 6. Every Video Idea Includes a Cover
-* Any Reels, TikTok, Shorts, or YouTube idea ships with a cover plan (Step 2, part 10). A video is never delivered without its cover, so plan it together with the script.
-* Cover text follows the same rules: zero em-dashes, "kamu/kita", exactly one lime keyword, and it matches the first line of the post caption.
+### 6. Every Carousel and Video Idea Includes a Cover
+* Any carousel, Reels, TikTok, Shorts, or YouTube idea ships with an Ink & Fill cover plan (Step 2, part 10), with the option (scene or board) rotated from the last delivered post. Plan it together with the slides or script.
+* Cover text follows the same rules: zero em-dashes, "kamu/kita", the topic term as the lavender first line, and it matches the first line of the post caption.
 
 ### 7. Storytelling, Never Stiff
 * Every piece (reels, carousel, caption, article, thread) opens with a 2 to 3 second hook and then reads like a person telling a story, never like an AI dictating facts word by word. Short choppy sentences, colon reveals, mechanical enumerations, and stock phrases are rewritten until the formatter reports zero `styleWarnings`.
@@ -232,6 +232,6 @@ A task run of `databro-content-ideas` is complete when:
 4. The idea was composed across all 8 parts of the Databro narrative arc with verified citations and zero em-dashes.
 5. Output was validated and saved as a dated Markdown file (`outputs/content-idea-YYYY-MM-DD.md`).
 6. If requested, Notion planner schema was compiled or synced to the user's database.
-7. For video formats, the idea includes a cover plan (headline, lime keyword, hook, key visual) and a story-beat `script` with a hook of 9 words or fewer.
+7. Carousel and video ideas include an Ink & Fill cover plan (coverType rotated, tag, topic, titleLines, subline, visual); video ideas also include a story-beat `script` with a hook of 9 words or fewer.
 8. Copy reads as a story with zero `styleWarnings` from the formatter.
 9. User was asked before proceeding to visual design generation.

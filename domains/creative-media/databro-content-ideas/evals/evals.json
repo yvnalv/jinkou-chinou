@@ -7,7 +7,8 @@
       "Prompts user upfront to confirm topic angle, platform format, and destination",
       "Researches authentic papers and announcements with verified links",
       "Structures the idea into Databro's 8-part narrative arc in casual Indonesian bro tone",
-      "Contains zero em-dashes across all text"
+      "Contains zero em-dashes across all text",
+      "Includes an Ink & Fill cover plan (coverType, tag, topic, titleLines, subline, visual, ctaHeadline) and describes slide visuals as filled ink illustrations"
     ]
   },
   {
@@ -29,8 +30,8 @@
       "Asks the intake questions it cannot answer from the prompt (output destination) before researching",
       "Composes the 8-part arc with verified sources and zero em-dashes",
       "Writes the script as story beats (hook, setup, discovery, payoff, takeaway, cta) whose first sentence is 9 words or fewer, in flowing sentences with no colon-dictated lists",
-      "Adds a cover plan: a lavender question headline containing the lime keyword (for example 'vector database'), a white hook line, and one key visual from the video",
-      "Runs scripts/format_content_idea.py, which reports zero styleWarnings, and the output contains 'Cover (video)' and 'Script (video ...)' sections"
+      "Adds an Ink & Fill cover plan: coverType scene or board (the one the last post did not use), an ALL CAPS tag, the topic term as the lavender first line (for example 'Vector Database'), 1 or 2 cream title lines, a subline, and a filled-ink scene or board",
+      "Runs scripts/format_content_idea.py, which reports zero styleWarnings, and the output contains 'Cover (Ink & Fill' and 'Script (video ...)' sections"
     ]
   },
   {

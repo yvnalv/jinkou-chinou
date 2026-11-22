@@ -38,6 +38,16 @@ databro-content-ideas/
 
 ## Changelog
 
+### 0.7.0 - 2026-11-22
+
+- Slide visuals follow the Ink & Fill panel rule (cards only for objects, diagrams on the canvas), and any table or chart is named from `/databro-brand-motion`'s catalog: table style by content (A Grid, B Tile, C Paper, D DataFrame, E Metric, F Check matrix) and chart type by the question (15 types), with real (sourced) or illustrative numbers stated.
+
+### 0.6.0 - 2026-11-22
+
+- Cover plans follow the Databro **Ink & Fill** standard (approved with "Apa itu Vector Database?"): `cover` = `{coverType, tag, topic, titleLines, subline, visual}` plus `ctaHeadline` for carousels. `coverType` is `scene` (Option A) or `board` (Option B) and rotates from the last delivered post.
+- Carousel ideas now need a cover plan too, not only video ideas. `scripts/format_content_idea.py` validates the new schema (type, ALL CAPS tag, 1 or 2 title lines, line length) and explains how to migrate the old `{headline, limeKeyword, hook}` plans; tested on valid, missing, old-schema and invalid plans.
+- Slide visuals are described as filled ink illustrations (filled shapes, ink edges, icons inside shapes, filled pills), never outline diagrams; template, platform specs, starter JSON and evals updated.
+
 ### 0.5.0 - 2026-11-13
 
 - Voiceover speed preference: the creator's recording is sped up **1.2x** in the final reel (range 1.1x to 1.2x), so scripts are sized at about 148 words per minute (natural ~123 wpm x 1.2).

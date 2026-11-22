@@ -1,7 +1,7 @@
 # Databro Studio (@databroid / @databro.id) : Brand Motion Guidelines and Base Canvas Spec
 
 > **Source References**: 
-> 1. Extracted from official Databro Studio TikTok carousel slides (Train, Validation, Test Split series).
+> 1. Colors first pixel-sampled from the early Databro carousels; the current visual standard is **Ink & Fill** (`references/databro-ink-fill-style.md`, references in `assets/brand-kit/references/ink-fill/`).
 > 2. Official TikTok video reels: "Databro / Belajar Data Science".
 > 3. Talent Master Calibration Audio: `databro-talent-master-calibration.wav` (measured F0 = 86 Hz).
 > 
@@ -11,11 +11,11 @@
 
 ## 1. Full Color Palette (100% Solid Flat Colors : Zero Gradients)
 
-Pixel-sampled (most frequent exact pixel values) from the 13 official carousel slides in `assets/brand-kit/references/` (`Train/Val/Test Split`, `Korelasi vs Kausalitas`). These are the canonical values in `databro.tokens.json` and `databroBrand.colors`.
+Pixel-sampled (most frequent exact pixel values) from the early official carousel slides. These are the canonical values in `databro.tokens.json` and `databroBrand.colors`. Ink & Fill adds ink `#111111`, cream objects `#F2EFEB`, and dim cream `#D9D5CF` (see `databro-ink-fill-style.md`, section 2).
 
 | Token Name | Hex Code | Visual Role and Usage in Databro Assets |
 | :--- | :--- | :--- |
-| **`backgroundPrimary`** | `#121212` | Full-bleed solid matte charcoal canvas. Zero gradients, zero noise, zero ambient glow orbs. |
+| **`backgroundPrimary`** | `#121212` | Full-bleed solid matte charcoal canvas. Zero gradients and glow orbs. Cover scenes add the hand-made teal scribble asset and a slight hand-drawn wobble on ink edges; the CTA end slide uses its glow assets. |
 | **`backgroundElevated`** | `#1E1E1E` | Card surface (not present in the slides; use sparingly). |
 | **`backgroundCodeCard`** | `#24292E` | GitHub Dark code card surface (`borderRadius: 16px to 20px`). |
 | **`textPrimary`** | `#FFFFFF` | Body text, sublines (*"model kamu akurasinya 98%..."*), table cells, and Closed Captions. |
@@ -45,21 +45,22 @@ A notebook-style dataframe preview, separate from the teal-header carousel table
 
 ### Slide Layout (from the carousels)
 - Content is **left-aligned** on a shared left edge: lavender headline (about 56px ExtraBold), white subline directly under it (about 32px Regular), then the visual block, then lime subheads with white body text.
-- Generous empty space; no boxes behind headlines; flat fills only.
+- No boxes behind headlines; flat fills only. The visual under the copy follows **Ink & Fill**: filled cream or brand-color shapes with thick black ink edges, icons inside shapes, filled pills for labels, never outline-only shapes on black (`databro-ink-fill-style.md`, section 4).
 - In video, keep this left alignment inside `contentStage`. Center only hero moments (emblem pop, giant lime keyword, final CTA).
 
 ---
 
 ## 2. Vector Icons Standard : React Icons as Single Source of Truth
 
-* **Strict Prohibition**: Never use AI-generated emojis, generic flat AI clipart, or arbitrary raster doodles.
+* **Strict Prohibition**: Never use AI-generated images, emojis, generic flat AI clipart, or arbitrary raster doodles.
+* **Illustrations**: Scenes and diagrams are hand-coded Ink & Fill drawings built from `assets/carousel-starter/` (`ink.tsx`, `scene.tsx`) plus the user's brand assets (teal scribble, CTA overlays). Icons from React Icons sit **inside** filled shapes in ink color.
 * **Source of Truth**: Use [React Icons](https://react-icons.github.io/react-icons/) exclusively for all UI and vector icons across Remotion compositions:
   - **`react-icons/lu` (Lucide Icons, Primary Standard)**: `LuBrain`, `LuDatabase`, `LuCodeXml`, `LuTerminal`, `LuCheck`, `LuTriangleAlert`, `LuCircleAlert`, `LuSplit`, `LuSparkles`, `LuBookOpen`, `LuLayers`, `LuWorkflow`, `LuServer`, `LuGauge`.
   - **`react-icons/tb` (Tabler Icons)**: `TbBrain`, `TbCode`, `TbArrowsSplit`, `TbRobot`, `TbDatabase`.
   - **`react-icons/fi` (Feather Icons)**: `FiDatabase`, `FiTerminal`, `FiCheckCircle`.
   - **`react-icons/fa6` (FontAwesome 6)**: `FaBrain`, `FaPython`.
 * **Version check**: Names verified against `react-icons@5.7.0`. Lucide renames icons between releases (`LuCode2`, `LuAlertTriangle`, `LuAlertCircle` no longer exist), so confirm any other name with `grep "const LuName:" node_modules/react-icons/lu/index.d.ts`.
-* **Styling**: Always render icons using crisp vector strokes, sized proportionally (`size={48}` to `size={64}`), colored in Databro brand tokens (`#C1FF72`, `#03DAC6`, `#BB86FC`, `#FFFFFF`).
+* **Styling**: Crisp vector strokes, sized to their container. On Ink & Fill visuals draw them in ink `#111111` inside a filled shape; free-floating icons on the dark canvas only as small accents (cream, lavender, or a lime sparkle). Filled `react-icons/fa6` icons (`FaComment`, `FaHeart`, `FaUser`) are used in the CTA engagement row.
 
 ---
 
