@@ -15,7 +15,7 @@
     "should_trigger": true,
     "expected_behavior": [
       "Maps the topic onto the five story beats: moment, problem, turn, lesson, next step",
-      "Writes a coverHeadline in 3 to 4 lines with exactly one [[highlight]] phrase",
+      "Writes a coverHeadline in 2 to 4 lines with exactly one [[highlight]] phrase",
       "Slide copy is full connected sentences, not fragment stacks or Step one / Step two labels",
       "Recommends Lucide 2px monoline SVG vector icons and uses zero em-dashes"
     ]
@@ -36,8 +36,8 @@
     "prompt": "Give me cover title options for a yvnalvworks carousel about the new Hailo-10 NPU.",
     "should_trigger": true,
     "expected_behavior": [
-      "Offers headlines in the house formulas, e.g. What CV Engineers Should Know About [[Hailo-10]]",
-      "Breaks each option into 3 to 4 lines of at most 18 characters",
+      "Offers 2 to 3 professional yet casual headlines from different formulas; a named release may use What CV Engineers Should Know About [[Hailo-10]]",
+      "Breaks each option into 2 to 4 lines of at most 18 characters",
       "Marks exactly one lime highlight phrase per option (the promise or the subject)"
     ]
   },
@@ -69,6 +69,16 @@
       "Uses one shared coverHeadline for all parts and a coverSubtitle 'Part N of 7 · Subject' per part",
       "Saves under Contents\\Instagram\\[MM. Month YYYY]\\Series\\[YYMMDD] Title\\ with _Plan, _Assets, _Code, _Cover and Part N folders",
       "Writes Notion handoff Markdown files with sync_notion_planner.py --markdown instead of calling Notion"
+    ]
+  },
+  {
+    "id": "eval-cover-not-stiff",
+    "prompt": "Draft a yvnalvworks carousel explaining how a RAG ingestion pipeline and retrieval pipeline flow.",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Recommends a short topic title cover such as [[RAG Workflow]] / End to End, plus natural alternatives",
+      "Does not offer syllabus-style titles such as What AI Engineers Should Know About Ingestion and Retrieval",
+      "format_content_idea.py reports no stiff-cover warnings for the recommended headline"
     ]
   },
   {

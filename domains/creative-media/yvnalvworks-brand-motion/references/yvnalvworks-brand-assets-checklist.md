@@ -16,5 +16,5 @@
 | Automated Slide Renderer | `scripts/render_carousel.py` | Verified |
 
 ## External Storage References
-- OneDrive Contents: `D:\yvnalv\Onedrive\04. yvnalvworks\Contents\`
+- OneDrive Contents: `C:\Users\yvnal\OneDrive\04. yvnalvworks\Contents\`
 - Notion Planner: `https://app.notion.com/p/41515afdb3c181a696f5ecb90e812c07`

@@ -37,6 +37,15 @@ yvnalvworks-content-ideas/
 
 ## Changelog
 
+### 0.10.0 — 2026-11-19
+* Short topic title cover (for example `[[RAG Workflow]] / End to End`) is the preferred cover for explainers, flows, and how-it-works posts. Covers may now be 2 to 4 lines and 2 to 10 words; `format_content_idea.py` accepts 2-line headlines.
+* Output root is `C:\Users\yvnal\OneDrive\04. yvnalvworks\Contents\Instagram\` (was `D:\yvnalv\Onedrive\04. yvnalvworks\...`).
+
+### 0.9.0 — 2026-11-19
+* Cover headlines are professional yet casual: `references/cover-headline-patterns.md` now opens with the voice, an out-loud test, a stiff-vs-natural table, and stiff and natural signs. New formulas for flows, hidden mechanisms, and concepts shown through examples; the "Should Know" frame is kept only for named releases and dated roundups.
+* `format_content_idea.py` and `build_reel_package.py` warn on stiff covers ("Should Know About" frames, textbook words such as Overview or Explained).
+* Carousel and reel cover options now come from 2 to 3 different formulas with one recommended. Template example and evals updated.
+
 ### 0.8.0 — 2026-11-15
 * Series covers: optional `coverSubtitle` (`Part N of M · Subject`, one line, max 44 characters, middle dot, no highlight) under one shared series headline. `format_content_idea.py` and `build_reel_package.py` validate it, and `cover-spec.json` carries it as the cover `subtitle` for `/yvnalvworks-brand-motion`. Documented in `references/cover-headline-patterns.md` section 6.
 * Output folders are grouped by month: `Contents\Instagram\[MM. Month YYYY]\{Feed|Reels|Series}\[YYMMDD] Title\`, with a documented series layout (`_Plan`, `_Assets`, `_Code`, `_Cover`, `Part N - Subject`).

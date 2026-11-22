@@ -2,7 +2,7 @@
 name: yvnalvworks-brand-motion
 description: "yvnalvworks (@yvnalvworks / yvnalvworks.com) specialized brand motion skill extending the-motion-designer. Applies yvnalvworks' signature technical aesthetic: matte charcoal grain background image (never a flat fill), Poppins Bold headlines with Warm Ivory #F0ECE2 and white text, one Electric Lime #C1FF72 punchline phrase, the avatar plus name and handle lockup above the headline on covers, Lucide 2px monoline SVG icons, and locked Y=1480px captions. Renders 4:5 carousel covers and slides that match the published reference covers, a 9:16 cover for every reel or video, and caption-timed 9:16 Remotion reels where every story beat gets an animated visual (product mockups, charts, step rails, app-style icon tiles, loops) built from the bundled reel starter, then synced to Yovan's recorded voiceover (takes joined, sped up, captions re-timed). Use when creating carousels, covers, slides, or videos for yvnalvworks or invoking /yvnalvworks-brand-motion."
 metadata:
-  version: 0.10.0
+  version: 0.11.0
 ---
 
 # yvnalvworks Brand Motion: Visual Identity and Canvas Engine
@@ -23,7 +23,7 @@ This skill isolates all yvnalvworks visual guidelines, typography, color tokens,
 * When designing or rendering 4:5 Instagram carousel slides and covers for `@yvnalvworks`.
 * When producing 9:16 Remotion reels from a reel script and `captions.json`, starting from `assets/reel-starter/`.
 * When formatting Lucide 2px monoline SVG vectors and high-contrast technical diagrams.
-* When exporting video subtitles or slide decks to `D:\yvnalv\Onedrive\04. yvnalvworks\Contents\`.
+* When exporting video subtitles or slide decks to `C:\Users\yvnal\OneDrive\04. yvnalvworks\Contents\`.
 * Invoke via slash command: `/yvnalvworks-brand-motion`.
 
 ## When NOT to Use
@@ -82,7 +82,7 @@ This skill isolates all yvnalvworks visual guidelines, typography, color tokens,
    - `JetBrains Mono` or `Geist Mono` (500) for slide counters (`01 / 05`), code blocks, and metrics.
 3. **Color**: headlines `#FFFFFF`, handle and body `#F0ECE2` Warm Ivory, secondary `#8E8E93`, muted `#71717A`.
 4. **Accent Highlight**: `Electric Lime` (`#C1FF72`) on exactly one punchline phrase per slide, and as solid backgrounds for framework cards.
-5. **Cover (slide 1, and every reel or video)**: color avatar + `yvnalvworks` / `@yvnalvworks` lockup above a 96px Poppins Bold headline of 3 to 4 hand-broken lines, left-aligned text in an optically centered block, nothing else on the slide. Reels and videos always get the same cover at 9:16 (`reel-cover.png`). A multi-part series shares one cover and adds a single Warm Ivory subtitle line (`Part 3 of 7 · Teach It PPE`) under the headline. Full spec: `references/cover-slide-spec.md`.
+5. **Cover (slide 1, and every reel or video)**: color avatar + `yvnalvworks` / `@yvnalvworks` lockup above a 96px Poppins Bold headline of 2 to 4 hand-broken lines, left-aligned text in an optically centered block, nothing else on the slide. Reels and videos always get the same cover at 9:16 (`reel-cover.png`). A multi-part series shares one cover and adds a single Warm Ivory subtitle line (`Part 3 of 7 · Teach It PPE`) under the headline. Full spec: `references/cover-slide-spec.md`.
 6. **Copy on slides**: Render copy as the flowing sentences delivered by `/yvnalvworks-content-ideas`. Never chop body copy into fragment bullets or ALL CAPS labels; give sentences room to breathe (body 28 to 32px, line height 1.45).
 7. **Lucide Monoline Icons**: strict 2px stroke width, rounded caps, rounded joins, zero fills, 24x24 viewBox.
 8. **Reels Safe Zones (9:16)**:
@@ -99,7 +99,7 @@ This skill isolates all yvnalvworks visual guidelines, typography, color tokens,
 
 1. **Confirm copy.** Get the approved slide copy or script (usually from `/yvnalvworks-content-ideas`). For the cover, confirm the headline line breaks and the single lime phrase.
 2. **Build the spec.** Slide 1 is a `cover` slide. Body slides are `html` fragments that use Poppins, Lucide icons, and the lime accent; the renderer puts them on the grain background.
-3. **Render** with `scripts/render_carousel.py` to the agreed folder under `D:\yvnalv\Onedrive\04. yvnalvworks\Contents\Instagram\[MM. Month YYYY]\` (for example `11. November 2026\Feed\[261112] Title\`, or a series part's `Render\` folder). If the JSON reports a Poppins warning, fix connectivity and re-render; do not ship fallback fonts. If it reports a cover overflow warning, re-break the headline (for example "Should Know / About [[Subject]]") and re-render.
+3. **Render** with `scripts/render_carousel.py` to the agreed folder under `C:\Users\yvnal\OneDrive\04. yvnalvworks\Contents\Instagram\[MM. Month YYYY]\` (for example `11. November 2026\Feed\[261112] Title\`, or a series part's `Render\` folder). If the JSON reports a Poppins warning, fix connectivity and re-render; do not ship fallback fonts. If it reports a cover overflow warning, re-break the headline (for example "Should Know / About [[Subject]]") and re-render.
 4. **Compare.** View the rendered cover next to a file in `assets/reference-covers/` and walk the checklist in `references/cover-slide-spec.md`. Fix any drift in scale, position, background, or highlight before handing over.
 5. **Reels.** Open `references/reels-motion-system.md`. Copy `assets/reel-starter/` to `D:\yvnalv\AI Skills\remotion-demos\<reel-name>\` (see its README), put the reel's `captions.json` in `src/data/`, and plan one animated visual per story beat keyed to its caption cue with `at(id)`. Keep content centered on x 540, typecheck, render both versions (captions and clean), render the 9:16 cover from the reel's `cover-spec.json` (`reel-cover.png`), sample a frame from every scene and check centering, safe zones, and overlaps, then copy both MP4s next to the cover in the reel's OneDrive folder.
 6. **Voiceover.** When the recording arrives, follow `references/voiceover-sync.md`: confirm each take's scene with Whisper, check every take with `check_takes.py` (skipped words, cut-off endings, how numbers were said), apply the speed (ask; 1.1x to 1.2x so far) and a volume gain only if asked, join the takes, time the captions with MMS forced alignment, run `verify_captions.mjs` (no caption may start inside a pause), set `VOICEOVER_FILE`, re-render both versions with voice, check every beat still finishes in time, and deliver the final audio and aligned captions.

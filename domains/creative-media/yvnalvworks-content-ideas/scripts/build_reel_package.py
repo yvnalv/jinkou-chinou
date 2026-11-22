@@ -6,7 +6,7 @@ Writes, into --out (default: the JSON file's folder):
   cover-spec.json (render the reel cover with /yvnalvworks-brand-motion render_carousel.py)
 
 Every reel needs a cover: `coverHeadline` follows the same rules as carousel covers
-(3 to 4 lines, max 18 characters per line, exactly one [[highlight]]). A part of a series
+(2 to 4 lines, max 18 characters per line, exactly one [[highlight]]). A part of a series
 adds `coverSubtitle` ("Part 3 of 7 · Teach It PPE") under the shared series headline.
 
 Every caption cue is checked against the spoken words (same words, same order), the
@@ -28,7 +28,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from format_content_idea import validate_cover_headline, validate_cover_subtitle  # noqa: E402  (same skill)
+from format_content_idea import cover_headline_warnings, validate_cover_headline, validate_cover_subtitle  # noqa: E402  (same skill)
 
 MIN_WORDS, MAX_WORDS, MAX_CHARS = 3, 9, 48
 HOOK_MAX_WORDS = 8  # about 3 s at the 1.2x delivery
@@ -59,8 +59,8 @@ def sentences(text):
 
 
 def style_warnings(reel):
-    """Warnings (not errors) for AI-ish writing: stacked short sentences and stock phrases."""
-    warns = []
+    """Warnings (not errors) for AI-ish writing: stiff cover headline, stacked short sentences, stock phrases."""
+    warns = list(cover_headline_warnings(reel.get("coverHeadline", "")))
     allsent = []
     for sc in reel.get("scenes", []):
         sents = sentences(sc.get("spoken", ""))

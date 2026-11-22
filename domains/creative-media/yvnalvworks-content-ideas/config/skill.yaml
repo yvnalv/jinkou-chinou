@@ -1,5 +1,5 @@
 name: yvnalvworks-content-ideas
-version: 0.8.0
+version: 0.10.0
 description: >
   Researches, validates, and structures evidence-backed technical content ideas (carousels, reels video scripts, articles, engineering breakdowns) for yvnalvworks as friendly, easy-to-follow technical stories, with source citations and Notion content planner sync.
 domain: creative-media
@@ -65,7 +65,10 @@ notion_sync:
 
 cover_headline:
   reference: references/cover-headline-patterns.md
-  lines: 3-4
+  preferred_explainer_cover: short_topic_title  # e.g. [[RAG Workflow]] / End to End
+  voice: professional_yet_casual  # out-loud test; "Should Know" only for named releases and dated roundups
+  stiff_cover_warnings: zero
+  lines: 2-4
   max_chars_per_line: 18
   highlight_phrases: 1
   highlight_markup: "[[...]]"

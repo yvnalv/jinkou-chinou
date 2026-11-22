@@ -59,6 +59,10 @@ yvnalvworks-brand-motion/
 
 ## Changelog
 
+### 0.11.0 — 2026-11-19
+* Covers may be 2 to 4 hand-broken lines, so a short topic title such as `[[RAG Workflow]] / End to End` renders as designed (`cover-slide-spec.md`, brand tokens).
+* Output root is `C:\Users\yvnal\OneDrive\04. yvnalvworks\Contents\` (was `D:\yvnalv\Onedrive\04. yvnalvworks\...`).
+
 ### 0.10.0 — 2026-11-17
 * New `check_takes.py`: forced-aligns each recorded take to its scene line before joining and reports skipped words, cut-off endings, and what MMS heard. Whisper had invented a repeated phrase at the end of one take and garbled spoken numbers; this check caught every real difference on PPE Safety Tracker Parts 5 to 7 (a skipped "on", "a" said for "the", "141" said as "one forty one") and flags a take cut mid-sentence.
 * New `verify_captions.mjs` (`npm run verify`): runs its own pause detection on the final voiceover and fails when a cue is out of order or starts inside a pause.

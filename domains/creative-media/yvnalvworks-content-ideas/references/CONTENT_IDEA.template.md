@@ -9,7 +9,7 @@ Write every line in the storytelling voice from `references/yvnalvworks-voice-an
 - **Author**: Yovan Alvianto (@yvnalvworks)
 - **Status**: Idea 💡
 - **Target Date**: YYYY-MM-DD
-- **Target Destination**: `D:\yvnalv\Onedrive\04. yvnalvworks\Contents\Instagram\[MM. Month YYYY]\{Feed|Reels|Series}\[YYMMDD] [Topic]\`
+- **Target Destination**: `C:\Users\yvnal\OneDrive\04. yvnalvworks\Contents\Instagram\[MM. Month YYYY]\{Feed|Reels|Series}\[YYMMDD] [Topic]\`
 - **Series Subtitle** (series only): `Part N of M · Subject`
 
 ---
@@ -33,10 +33,10 @@ Write every line in the storytelling voice from `references/yvnalvworks-voice-an
 ## Carousel (4:5, 5 to 10 slides)
 
 ### Slide 1: Cover
-- **Cover Headline** (3 to 4 lines, max 18 characters each, one [[highlight]]; see `references/cover-headline-patterns.md`):
-  - Line 1: [What AI Engineers]
-  - Line 2: [Should Know]
-  - Line 3: [About [[Subject]]]
+- **Cover Headline** (professional yet casual, passes the out-loud test; 2 to 4 lines, max 18 characters each, one [[highlight]]; see `references/cover-headline-patterns.md`):
+  - Line 1: [How RAG Turns]
+  - Line 2: [Your Docs Into]
+  - Line 3: [[[Real Answers]]]
 - **Hook** (caption opener and reel opener, not on the slide): [The moment, in one or two flowing sentences]
 
 ### Slide 2: The Moment / The Problem

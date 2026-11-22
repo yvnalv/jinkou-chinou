@@ -28,14 +28,32 @@ def validate_cover_headline(headline: str) -> list[str]:
     lines = [ln.strip() for ln in headline.replace("[[", "").replace("]]", "").split("\n")]
     if any(not ln for ln in lines):
         errors.append("coverHeadline: contains an empty line.")
-    if not 3 <= len(lines) <= 4:
-        errors.append(f"coverHeadline: use 3 to 4 hand-broken lines (\\n), found {len(lines)}.")
+    if not 2 <= len(lines) <= 4:
+        errors.append(f"coverHeadline: use 2 to 4 hand-broken lines (\\n), found {len(lines)}.")
     for ln in lines:
         if len(ln) > MAX_COVER_LINE_CHARS:
             errors.append(f"coverHeadline: line '{ln}' is {len(ln)} characters; max is {MAX_COVER_LINE_CHARS}.")
     if headline.rstrip().endswith((".", "!", "?", ":")):
         errors.append("coverHeadline: no trailing punctuation.")
     return errors
+
+
+STIFF_COVER_WORDS = ("overview", "introduction", "fundamentals", "explained", "understanding", "a guide to", "deep dive")
+SHOULD_KNOW_ABOUT_RE = re.compile(r"should\s+know\s+about", re.IGNORECASE)
+
+
+def cover_headline_warnings(headline: str) -> list[str]:
+    """Warnings (not errors) for stiff, syllabus-style covers (references/cover-headline-patterns.md, section 1)."""
+    warns = []
+    flat = re.sub(r"\s+", " ", headline.replace("[[", "").replace("]]", ""))
+    if SHOULD_KNOW_ABOUT_RE.search(flat):
+        warns.append("coverHeadline: 'Should Know About' reads like a syllabus title; keep it only for a named "
+                     "release, otherwise use a natural formula (section 2)")
+    low = f" {flat.lower()} "
+    for w in STIFF_COVER_WORDS:
+        if re.search(rf"\b{re.escape(w)}\b", low):
+            warns.append(f"coverHeadline: textbook word '{w}' sounds stiff; say what happens instead")
+    return warns
 
 
 MAX_COVER_SUBTITLE_CHARS = 44
@@ -180,6 +198,9 @@ def main():
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         sys.exit(1)
+
+    for warn in cover_headline_warnings(data.get("coverHeadline", "")):
+        print(f"Warning: {warn}", file=sys.stderr)
 
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:

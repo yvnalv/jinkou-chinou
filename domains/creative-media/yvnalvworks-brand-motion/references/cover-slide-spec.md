@@ -45,7 +45,7 @@ The lockup and headline form one block. Text inside the block is **left-aligned*
 | Case | Title Case |
 | Base color | `#FFFFFF` |
 | Highlight | `#C1FF72` Electric Lime on exactly **one** phrase |
-| Lines | 3 to 4, each 2 to 3 words; break lines by hand |
+| Lines | 2 to 4, each 2 to 3 words; break lines by hand (a short topic title such as `[[RAG Workflow]] / End to End` uses 2) |
 
 Line width: about 17 characters of Poppins Bold fill the 860px measure ("What AI Engineers" is 836px), but wide letters overflow sooner: "Should Know About" (17 characters) does not fit. Break as "Should Know / About [[Subject]]", as in the reference. The renderer warns when a hand-broken line wraps.
 
@@ -119,7 +119,7 @@ The owner also shared another creator's listicle cover (blue gradient, 3D clay i
 
 - [ ] Grain background image present (not a flat fill).
 - [ ] Lockup: color avatar, white name, ivory handle, above the headline.
-- [ ] Headline Poppins Bold 96px, -0.04em, left-aligned, 3 to 4 hand-broken lines.
+- [ ] Headline Poppins Bold 96px, -0.04em, left-aligned, 2 to 4 hand-broken lines.
 - [ ] Exactly one lime phrase.
 - [ ] Series only: one Warm Ivory subtitle line `Part N of M · Subject` under the headline; single posts have none.
 - [ ] Block optically centered; nothing else on the slide.
