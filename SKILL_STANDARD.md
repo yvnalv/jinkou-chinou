@@ -11,7 +11,7 @@ To create or change a skill, use `/the-skillsmith` inside this repository. It wa
 1. **One shape, trimmed per skill.** Every skill has the same anatomy (section 5). Optional folders exist only when the skill needs them — never as empty placeholders.
 2. **Self-contained.** An installed skill is copied or linked on its own into `~/.claude/skills/<name>/` or uploaded alone to claude.ai. It must work without reading any other skill or any file outside its own folder.
 3. **Progressive disclosure.** `SKILL.md` holds the workflow and the rules that always apply. Detail lives in `references/` and is opened only when a step needs it. Deterministic work lives in `scripts/`.
-4. **Portable.** Skills must work in Claude Code (CLI), the Claude Code VS Code extension, and claude.ai. Use only portable frontmatter (section 6.1).
+4. **Portable and model agnostic.** Skills must work in Claude Code (CLI), the Claude Code VS Code extension, and claude.ai, and should also work in other agents that read `SKILL.md` folders (for example Google Antigravity with Gemini models). Use only portable frontmatter (section 6.1). Write instructions any capable model can follow: name files by relative path, give exact commands, prefer scripts for anything checkable, and never depend on one agent's tool names or on a specific model.
 5. **Proportional.** A skill is as large as its job. A small specialized skill can be `SKILL.md` + `README.md` + `config/skill.yaml`.
 6. **Personal use.** Skills are written for one owner. Prefer directness over generality, but never hard-code secrets, credentials, or personal data.
 
@@ -249,8 +249,8 @@ All commands run from the repository root and need only Python 3.10+:
 | `python tools/skills.py validate [names…]` | Check skills against this standard (exit code 1 on errors) |
 | `python tools/skills.py new <domain>/<name> --type core\|specialized [--extends X] [--with references,scripts,assets]` | Scaffold a new skill (and the domain folder if needed) |
 | `python tools/skills.py catalog [--check]` | Regenerate the catalog in `README.md` and each domain `README.md` |
-| `python tools/skills.py install [names…\|--all] [--mode link\|copy]` | Install into `~/.claude/skills/` (link = edits in the repo apply immediately) |
-| `python tools/skills.py uninstall <names…>` | Remove skills this tool installed; never touches anything else |
+| `python tools/skills.py install [names…\|--all] [--mode link\|copy] [--agent claude\|antigravity] [--target DIR]` | Install into `~/.claude/skills/` (default), `~/.gemini/config/skills/` (`--agent antigravity`), or any folder (`--target`); link = edits in the repo apply immediately |
+| `python tools/skills.py uninstall <names…> [--agent …] [--target DIR]` | Remove skills this tool installed; never touches anything else |
 | `python tools/skills.py package [names…\|--all]` | Build `dist/<name>.zip` for upload to claude.ai |
 
 Meta skills in `.claude/skills/` are validated and cataloged but never installed or packaged; they only make sense inside this repository.

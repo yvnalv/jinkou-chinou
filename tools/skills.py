@@ -6,7 +6,8 @@ Commands:
   validate    Check skills against SKILL_STANDARD.md (exit code 1 on errors).
   new         Scaffold a new skill (and its domain folder if needed).
   catalog     Regenerate the skill catalog in README.md and domain READMEs.
-  install     Install domain skills into ~/.claude/skills (link or copy).
+  install     Install domain skills for Claude Code (~/.claude/skills) or Google Antigravity
+              (~/.gemini/config/skills), link or copy.
   uninstall   Remove skills that this tool installed.
   package     Build dist/<name>.zip files for upload to claude.ai.
 
@@ -33,6 +34,12 @@ DOMAINS_DIR = ROOT / "domains"
 META_DIR = ROOT / ".claude" / "skills"
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 DEFAULT_TARGET = Path.home() / ".claude" / "skills"
+# Skill folders each agent reads (SKILL.md folder format). Antigravity docs also list a
+# workspace folder <repo>/.agents/skills; pass --target for that or any other location.
+AGENT_TARGETS = {
+    "claude": DEFAULT_TARGET,
+    "antigravity": Path.home() / ".gemini" / "config" / "skills",
+}
 DIST_DIR = ROOT / "dist"
 INSTALL_MARKER = ".installed-by-jinkou-chinou.json"
 
@@ -829,6 +836,11 @@ def copy_ignore(_directory: str, names: list[str]) -> set[str]:
     return {n for n in names if n in IGNORED_NAMES or n.endswith(IGNORED_SUFFIXES)}
 
 
+def resolve_target(args: argparse.Namespace) -> Path:
+    """--target wins; otherwise the skills folder of --agent (default claude)."""
+    return Path(args.target).expanduser() if args.target else AGENT_TARGETS[args.agent]
+
+
 def cmd_install(args: argparse.Namespace) -> int:
     skills = discover()
     if args.all:
@@ -838,7 +850,7 @@ def cmd_install(args: argparse.Namespace) -> int:
     else:
         sys.exit("error: name one or more skills, or pass --all")
     index = {s.name: s for s in skills}
-    target_root = Path(args.target).expanduser()
+    target_root = resolve_target(args)
     backup_root = target_root.parent / "skills-backup"
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     failures = installed = 0
@@ -893,12 +905,12 @@ def cmd_install(args: argparse.Namespace) -> int:
             (dst / INSTALL_MARKER).write_text(json.dumps(marker, indent=2), encoding="utf-8")
         installed += 1
     if installed:
-        print("\nNew skills appear in `/` autocomplete in new Claude Code sessions.")
+        print(f"\nNew skills appear in `/` autocomplete in new sessions of the agent that reads {target_root}.")
     return 1 if failures else 0
 
 
 def cmd_uninstall(args: argparse.Namespace) -> int:
-    target_root = Path(args.target).expanduser()
+    target_root = resolve_target(args)
     failures = 0
     for name in args.names:
         dst = target_root / name
@@ -976,12 +988,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--check", action="store_true", help="only report whether the catalog is out of date")
     p.set_defaults(func=cmd_catalog)
 
-    p = sub.add_parser("install", help=f"install domain skills into {DEFAULT_TARGET}")
+    p = sub.add_parser("install", help="install domain skills for an agent (default: Claude Code)")
     p.add_argument("names", nargs="*")
     p.add_argument("--all", action="store_true", help="install every domain skill")
     p.add_argument("--mode", choices=("link", "copy"), default="link",
                    help="link (default): repo edits apply immediately; copy: snapshot")
-    p.add_argument("--target", default=str(DEFAULT_TARGET), help="skills directory to install into")
+    p.add_argument("--agent", choices=sorted(AGENT_TARGETS), default="claude",
+                   help="agent whose skills folder to use: claude (~/.claude/skills) or antigravity (~/.gemini/config/skills)")
+    p.add_argument("--target", help="skills directory to install into (overrides --agent)")
     p.add_argument("--force", action="store_true",
                    help="replace folders not installed by this tool (they are moved to skills-backup/ first)")
     p.add_argument("--no-validate", action="store_true", help="install even if validation fails")
@@ -990,7 +1004,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("uninstall", help="remove skills installed by this tool")
     p.add_argument("names", nargs="+")
-    p.add_argument("--target", default=str(DEFAULT_TARGET))
+    p.add_argument("--agent", choices=sorted(AGENT_TARGETS), default="claude")
+    p.add_argument("--target", help="skills directory (overrides --agent)")
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(func=cmd_uninstall)
 

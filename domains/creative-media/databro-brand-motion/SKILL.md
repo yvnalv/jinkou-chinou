@@ -1,8 +1,8 @@
 ---
 name: databro-brand-motion
-description: "Databro Studio (@databroid / @databro.id) brand motion skill extending the-motion-designer. Applies Databro's visual identity to Remotion videos, 4:5 carousels, and covers: #121212 canvas, white body, #BB86FC lavender headlines, #03DAC6 teal and #C1FF72 lime accents, the Ink & Fill illustration standard for every visual (filled shapes with thick ink edges and a hand-drawn wobble, icons inside shapes, the hand-made teal scribble backdrop, never outline-only shapes), two rotating cover options (scene, board) for carousels and reels, a fixed asset-based CTA end slide, a tested carousel starter, React Icons, the top-left Databro lockup and @databro.id, captions locked at Y=1480px, zero em-dashes, CapCut transitions, and a calibrated voiceover with synced captions. Every video ships a matching cover. Use when the user selects the Databro brand in the-motion-designer or invokes /databro-brand-motion. Never mix with GLM or other brands."
+description: "Databro Studio (@databroid / @databro.id) brand motion skill extending the-motion-designer. Applies Databro's visual identity to Remotion videos, 4:5 carousels, and covers: #121212 canvas, white body, #BB86FC lavender headlines, #03DAC6 teal and #C1FF72 lime accents, the Ink & Fill illustration standard for every visual (filled shapes with thick ink edges and a hand-drawn wobble, icons inside shapes, the hand-made teal scribble backdrop, never outline-only shapes), two rotating cover options (scene, board) for carousels and reels, a fixed asset-based CTA end slide, tested carousel and reel starters with recorded-voiceover sync, React Icons, the top-left Databro lockup and @databro.id, captions locked at Y=1480px, zero em-dashes, CapCut transitions, and a calibrated voiceover with synced captions. Every video ships a matching cover. Use when the user selects the Databro brand in the-motion-designer or invokes /databro-brand-motion. Never mix with GLM or other brands."
 metadata:
-  version: 0.9.0
+  version: 0.10.0
 ---
 
 # Databro Brand Motion : `@databroid` Visual Identity and Base Content Canvas
@@ -17,8 +17,19 @@ This skill isolates all Databro brand guidelines, colors, typography, logo locku
 > Selalu susun konsep, storyboard, atau script teks terlebih dahulu dan konfirmasikan ke user sebelum merender slide image, Canva design, atau video Remotion.
 
 ```text
-Confirm Topic & Archetype -> Plan Storyboard/Script + Cover (Ink & Fill, rotated option) -> Review with User -> Build (carousel-starter / DatabroBaseCanvas) -> Render + Inspect -> Deliver
+Confirm Topic & Archetype -> Plan Storyboard/Script + Cover (Ink & Fill, rotated option) -> Review with User -> Build (carousel-starter or reel-starter) -> Render + Inspect -> Run checks -> Deliver
 ```
+
+## Operating Contract (any model, any agent)
+
+This skill must give the same result in Claude Code, Google Antigravity, or any other agent, with any capable model. Before anything else, read `references/model-agnostic-operating-guide.md` and follow it literally:
+
+1. Read `SKILL.md` and the references in the guide's read order for your task; do not work from memory.
+2. Stop for the user's approval at every gate (plan, storyboard, review stills) before rendering.
+3. Start from `assets/carousel-starter/` or `assets/reel-starter/` and copy the approved example's patterns; no new libraries, fonts, colors, or layouts.
+4. Run every scripted check (`scripts/check_text.py`, typecheck, `verify_sync.py` for reels) and report the actual output.
+5. Open every rendered image; if your agent cannot view images, ask the user to review before continuing.
+6. Report what passed and what was not checked.
 
 ---
 
@@ -45,6 +56,7 @@ Setiap video atau slide Databro dikonsumsi bersamaan oleh pemula dan engineer se
 
 * Generating TikTok, Instagram Reels, YouTube Shorts, `4:5` Feed, or `16:9` educational data science / AI motion videos for **Databro Studio (`@databroid`)**.
 * Designing Databro `4:5` carousels (covers, inner slides, CTA end slide) and reel / video covers in the **Ink & Fill** style.
+* Building a Databro reel with the creator's recorded voiceover from `assets/reel-starter/` (sync, render, verify, deliver).
 * When the user selects **Databro** during Step 1 of `the-motion-designer`'s Pre-Generation Option Wizard or invokes `/databro-brand-motion`.
 
 Do not use it for: any non-Databro brand (such as GLM or neutral client projects), or generating designs without user request.
@@ -157,9 +169,57 @@ Paths are relative to this skill's base directory.
 | `assets/carousel-starter/public/cta-chevrons.png` | CTA overlay: glitch chevrons (positioned, transparent). |
 | `assets/carousel-starter/public/cta-avatar-glow.png` | CTA overlay: avatar in the cyan-to-magenta glow ring (positioned, transparent). |
 | `assets/carousel-starter/public/cta-grid.png` | CTA overlay: neon grid floor (positioned, transparent). |
+| `assets/reel-starter/README.md` | Open before building any reel: how to copy the project, write `script.json` and `src/post.tsx`, sync the voiceover, render, verify, and deliver. |
+| `assets/reel-starter/package.json` | Pinned Remotion 4.0.542 (with transitions), React 18.3.1, react-icons 5.4.0; `timeline`, `typecheck`, `stills`, `cover`, `render`, `render:nocc` scripts. |
+| `assets/reel-starter/tsconfig.json` | TypeScript config. |
+| `assets/reel-starter/remotion.config.ts` | JPEG frames, overwrite output. |
+| `assets/reel-starter/src/index.ts` | Entry point. |
+| `assets/reel-starter/src/Root.tsx` | Registers `Reel`, `ReelNoCC` (1080x1920) and the `ReelCover` still. |
+| `assets/reel-starter/src/fonts.ts` | Caption and lockup fonts. |
+| `assets/reel-starter/src/Reel.tsx` | Generic reel: base canvas, TransitionSeries of the post's scenes, voiceover clips, SFX, CTA overlay. Not edited per post. |
+| `assets/reel-starter/src/post.tsx` | The reel being built (`SCENES`, `sfx`, `CTA_HEADLINE`, `CTA_DISCLAIMER`, `PostCover`); re-exports the example until replaced. |
+| `assets/reel-starter/src/example-face-recognition.tsx` | Approved reference reel (Studi Kasus, 9 scenes, rail, topic illustration, SFX, Option A reel cover). Copy patterns from it. |
+| `assets/reel-starter/src/kit.tsx` | Reel kit: `Pop`, `SceneTitle`, `Lime`, `Pill`, `Card`, `Arrow`, `FaceIllo` (geometric person), `ScanBrackets`, `PixelGrid`, `Rail`, motion hooks. |
+| `assets/reel-starter/src/cta-reel.tsx` | `CtaCard`: the fixed CTA end card at 9:16 from the three brand assets. |
+| `assets/reel-starter/src/timeline.ts` | Timeline types and `cue(sceneId, key)` for reveals on spoken words. |
+| `assets/reel-starter/src/theme.tsx` | Same tokens, fonts and text components as the carousel starter. |
+| `assets/reel-starter/src/ink.tsx` | Same Ink & Fill kit as the carousel starter. |
+| `assets/reel-starter/src/scene.tsx` | Same cover scene pieces as the carousel starter. |
+| `assets/reel-starter/src/cover.tsx` | Same `Cover` template; reels use `format="reel"`. |
+| `assets/reel-starter/src/brand/DatabroBaseCanvas.tsx` | Base canvas with the full-frame `overlay` slot used by the CTA card. |
+| `assets/reel-starter/src/brand/DatabroCaptions.tsx` | Captions locked at Y 1480. |
+| `assets/reel-starter/src/brand/DatabroLogoLockup.tsx` | Lockup top-left and `@databro.id` top-right. |
+| `assets/reel-starter/src/brand/databro.brand.ts` | `databroBrand` tokens and canvas presets (9:16 stage 900x1180 at x 90 / y 250). |
+| `assets/reel-starter/src/data/script.json` | Example scenes and caption chunks with cue keys. |
+| `assets/reel-starter/src/data/timeline.json` | Example timeline in estimate mode (no voice), so a fresh copy renders. |
+| `assets/reel-starter/src/data/visual.json` | Example data (real PCA eigenfaces, illustration face grid). |
+| `assets/reel-starter/scripts/media.py` | Shared helpers: ffmpeg lookup (Remotion's bundled ffmpeg first), WAV peak and length. |
+| `assets/reel-starter/scripts/prepare_takes.py` | `python scripts/prepare_takes.py "<voiceover folder>"`: orders takes by file number, skips false starts, writes `vo/raw/` and `vo/takes.json`. |
+| `assets/reel-starter/scripts/transcribe.py` | `python scripts/transcribe.py`: whisper.cpp text per take (words only, never timing). |
+| `assets/reel-starter/scripts/indo_text.py` | Spoken spelling of numbers and terms for alignment (`_SAY` map). |
+| `assets/reel-starter/scripts/sync_voiceover.py` | `<venv python> scripts/sync_voiceover.py`: forced alignment, pause trim, 1.2x, -16 LUFS, `alignment.json`. |
+| `assets/reel-starter/scripts/build_timeline.py` | `python scripts/build_timeline.py [--alignment src/data/alignment.json]`: scene, cue and caption frames. |
+| `assets/reel-starter/scripts/verify_sync.py` | `<venv python> scripts/verify_sync.py out/reel.mp4`: caption offsets on the final MP4; exit 0 only on PASS. |
+| `assets/reel-starter/scripts/stills.mjs` | `node scripts/stills.mjs [frames]`: cover plus one review frame per scene into `out/review/`. |
+| `assets/reel-starter/scripts/write_deliverables.py` | Copies renders and writes `caption.txt`, `voiceover-script.md`, `reels-script.txt`, `content-spec.json`, `captions.srt` to the delivery folder. |
+| `assets/reel-starter/public/databro-avatar.jpg` | Avatar for the cover lockup. |
+| `assets/reel-starter/public/teal-scribble.png` | Teal scribble backdrop for the reel cover (brand asset, never redrawn). |
+| `assets/reel-starter/public/cta-chevrons.png` | CTA overlay: glitch chevrons. |
+| `assets/reel-starter/public/cta-avatar-glow.png` | CTA overlay: avatar glow ring. |
+| `assets/reel-starter/public/cta-grid.png` | CTA overlay: neon grid floor. |
+| `assets/reel-starter/public/brand-kit/logos/databro-avatar.jpg` | Avatar for the base canvas lockup. |
+| `assets/reel-starter/public/brand-kit/audio/sfx/callout-ding.wav` | SFX: callout chime. |
+| `assets/reel-starter/public/brand-kit/audio/sfx/keyboard-typing.wav` | SFX: typing. |
+| `assets/reel-starter/public/brand-kit/audio/sfx/mouse-click.wav` | SFX: click (gate opens, steps light up). |
+| `assets/reel-starter/public/brand-kit/audio/sfx/pop-up.wav` | SFX: pop on reveals. |
+| `assets/reel-starter/public/brand-kit/audio/sfx/progress-ticks.wav` | SFX: ticks while counters and grids fill. |
+| `assets/reel-starter/public/brand-kit/audio/sfx/whoosh-transition.wav` | SFX: scene transitions. |
 | `assets/databro-avatar.jpg` | Official circular warm cream illustrated avatar asset. |
 | `assets/databro.brand.starter.ts` | Isolated TypeScript brand tokens, color palette, and canvas presets. |
 | `assets/generate_databro_cloned_vo.starter.py` | Generating each scene voiceover and caption timings. |
+| `references/model-agnostic-operating-guide.md` | Open first when running in any agent or with any model: the operating contract, read order per task, the checks to run, fallbacks for missing capabilities, tips for smaller models, the handoff prompt. |
+| `references/reel-production-guide.md` | Building any 9:16 reel with the reel starter: stages and gates, one-time tool setup (venv, aligner, whisper, env vars), `script.json`, scene design at 9:16, visual review checklist, voiceover sync, render, verify, deliver, troubleshooting. |
+| `scripts/check_text.py` | `python <skill-dir>/scripts/check_text.py <paths>`: lint for em / en dashes and lo / lu / loe / gue, plus caption chunk length; run before every delivery (exit 1 on errors). |
 | `references/databro-brand-assets-checklist.md` | Actionable tracking checklist for all Databro brand kit assets. |
 | `references/databro-brand-guidelines.md` | Full brand guidelines, extracted color palette, and React Icons rules. |
 | `references/databro-ink-fill-style.md` | Open before designing anything visual: the Ink & Fill rule, color roles, cover options and rotation, inner-slide patterns, CTA end slide, reel covers, starter usage, gotchas, checklist. |
@@ -186,6 +246,7 @@ Paths are relative to this skill's base directory.
 
 ### 3. Always Build on `<DatabroBaseCanvas />`
 * Never place lockups or captions inside individual transitioning scenes.
+* For reels, start from `assets/reel-starter/`: its `src/Reel.tsx` already mounts the base canvas, voiceover clips, SFX and the CTA overlay, so a new reel only writes `src/data/script.json` and `src/post.tsx` (`references/reel-production-guide.md`).
 * Mount [`DatabroBaseCanvas.starter.tsx`](assets/DatabroBaseCanvas.starter.tsx) at Root level:
   - **Layer 0 (Canvas)**: Solid `#121212` matte charcoal background stays static (no gradients, no glow). Visual elements on the stage follow Ink & Fill (Rule 9).
   - **Layer 1 (Content Stage)**: Hosts `<TransitionSeries>` with CapCut transitions. Left-aligned content: `#BB86FC` question headline, white subline, clean visual.
@@ -211,7 +272,7 @@ Paths are relative to this skill's base directory.
 * Master audio calibration fundamental frequency $F_0 \approx 86\text{--}90$ Hz (warm baritone).
 * Edge-TTS: Voice `id-ID-ArdiNeural`, pitch `"-4Hz"`, rate `"-2%"`.
 * Buffer rules: Head Delay = 10-12 frames, Tail Delay = 12-14 frames, Outro Hold = 24 frames.
-* **Creator-recorded voiceover (default)**: speed the recording up **1.2x** (range 1.1x to 1.2x) with ffmpeg `atempo` so the pitch is unchanged; natural pace about 123 wpm becomes about 148 wpm. Captions follow the spoken words and are re-timed by forced alignment. Workflow and checks: `references/databro-content-and-voiceover-guide.md`, section 10.
+* **Creator-recorded voiceover (default)**: speed the recording up **1.2x** (range 1.1x to 1.2x) with ffmpeg `atempo` so the pitch is unchanged; natural pace about 123 wpm becomes about 148 wpm. Captions follow the spoken words and are re-timed by forced alignment. Workflow and checks: `references/databro-content-and-voiceover-guide.md`, section 10; the scripts that do it are in `assets/reel-starter/scripts/`, and the step-by-step procedure with tool setup is `references/reel-production-guide.md`.
 
 ### 8. Every Video Ships a Cover
 * For every Reels, TikTok, Shorts, feed video, or YouTube deliverable, also design and render a dedicated **cover image** (`cover.png`, same size as the video). Never rely on a frame grabbed from the video: mid-animation frames and burned-in captions look unfinished in the profile grid.
@@ -250,3 +311,6 @@ Paths are relative to this skill's base directory.
 * A recorded voiceover is sped up 1.2x (unless the user chose otherwise) with pitch kept, and captions are re-timed to it and checked on the final MP4.
 * A matching `cover.png` was rendered for the video (Ink & Fill `Cover` at the video's size, no captions, safe area checked in the 3:4 crop) and delivered next to the video.
 * The project type-checks (`npx tsc --noEmit`) and still images render accurately.
+* `python <skill-dir>/scripts/check_text.py` on the project `src/` and the delivery folder reports 0 errors.
+* Reels: review stills (`assets/reel-starter/scripts/stills.mjs`) were checked against `references/reel-production-guide.md` section 6, `verify_sync.py` printed PASS on the final MP4, and the delivery folder was written with `write_deliverables.py`.
+* The report to the user lists the checks that ran, their results, and anything not checked (for example images the agent could not view).

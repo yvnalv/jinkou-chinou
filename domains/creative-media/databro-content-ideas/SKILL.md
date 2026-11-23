@@ -2,7 +2,7 @@
 name: databro-content-ideas
 description: "Researches, validates, and drafts evidence-backed content ideas for Databro Studio (@databroid) across AI, data science, machine learning, Python, and statistics in casual Bahasa Indonesia ('bro' tone). Always asks upfront for the target topic and content format/platform before conducting deep factual research across papers, docs, news, and official sources. Writes every piece as a story (a 2 to 3 second hook, then natural flowing narration, never stiff fact lists) inside Databro's standard 8-part content arc (Title, Subtitle, Background Hook, Bridging Explanation, Real-World Case, Actionable Solution, Summary Insight, Closing CTA) with verified citations, adds an Ink & Fill cover plan (tag, lavender topic + cream title, subline, rotating scene or board option) to every carousel and video idea, describes visuals as filled ink illustrations, and syncs to workspace markdown and Notion content planner."
 metadata:
-  version: 0.7.0
+  version: 0.8.0
 ---
 
 # Databro Content Ideas : Evidence-Backed AI & Data Science Content Research
@@ -70,6 +70,19 @@ Databro melayani audiens yang membentang dari orang awam dengan nol latar belaka
 
 ---
 
+## Operating Contract (any model, any agent)
+
+This skill must give the same result in Claude Code, Google Antigravity, or any other agent, with any capable model. Read `references/model-agnostic-operating-guide.md` first and follow it literally:
+
+1. Read `SKILL.md` and the voice guide before writing; do not work from memory.
+2. Stop for the user at every gate: intake, research summary, drafted idea, design handoff.
+3. Build the idea from `assets/content-idea.starter.json`; set the cover option with `scripts/next_cover_type.py`.
+4. Validate with `scripts/format_content_idea.py` until `status` is `ok` and `styleWarnings` is `[]`, and paste the result.
+5. Every number has a primary source or is labeled as Databro's own test or an illustration.
+6. Report the sources, the checks that ran, and anything not verified.
+
+---
+
 ## Bundled Resources
 
 | Path | Purpose & When to Open |
@@ -81,6 +94,8 @@ Databro melayani audiens yang membentang dari orang awam dengan nol latar belaka
 | `scripts/format_content_idea.py` | Validates required fields, citations, zero em-dashes, the video cover plan, and the video `script` (hook of 9 words or fewer); reports `styleWarnings` for AI-ish writing, `recording_seconds` (natural pace, about 125 wpm) and `script_seconds` (the final reel, with the recording sped up 1.2x): `python <skill-dir>/scripts/format_content_idea.py --input <file.json> --output <file.md> --json`. |
 | `scripts/sync_notion_planner.py` | Compiles Notion block schema and properties for the Databro Content Planner database: `python <skill-dir>/scripts/sync_notion_planner.py --input <file.json> --dry-run`. |
 | `assets/content-idea.starter.json` | JSON schema starter showing the exact field layout and structure. |
+| `references/model-agnostic-operating-guide.md` | Open first when running in any agent or with any model: the contract, steps with commands and pass criteria, fallbacks for missing capabilities, tips for smaller models, the handoff prompt. |
+| `scripts/next_cover_type.py` | Picks the cover option for the next carousel or reel from the newest delivered `content-spec.json`: `python <skill-dir>/scripts/next_cover_type.py "<OneDrive>/03. Databro/Contents/Instagram"` (prints JSON with `next`). |
 
 ---
 
@@ -142,7 +157,7 @@ Draft the idea adhering strictly to Databro's proven 8-part content arc (`refere
 7. **Part 7 : Summary Pull-Quote**: One memorable, quotable takeaway pull-quote.
 8. **Part 8 : Closing Call-to-Action (CTA)**: Engagement hook tailored for the platform ("Save dulu buat nanti, jangan lupa share ke teman-teman kamu ya bro!").
 9. **Evidence & Sources**: Mandatory list of verified URLs or "Source: Evergreen fundamentals".
-10. **Cover (carousels and videos)**: Plan an Ink & Fill `cover` object: `coverType` (`scene` = Option A, an everyday object showing the topic's UI; `board` = Option B, the core idea drawn on a cream board; use the one the last delivered post did not use, read from its `content-spec.json`), `tag` (ALL CAPS category, e.g. `KONSEP DASAR`, `STUDI KASUS`), `topic` (the lavender first title line, the topic term), `titleLines` (1 or 2 cream lines that finish the promise, at most about 18 characters each), `subline` (cream sentence, at most 2 lines), `visual` (the scene or board, described as filled objects with ink edges, never outline diagrams), and for carousels `ctaHeadline` (the CTA end slide question, at most 2 lines). The cover is what the profile grid and feed preview show, so it must sell the post on its own. `scripts/format_content_idea.py` refuses a carousel or video idea without it. Describe every slide visual the same way (filled cream or brand-color shapes, icons inside shapes, filled pills), because `/databro-brand-motion` renders everything in its Ink & Fill style. When a slide needs a table or chart, name it from that skill's catalog: the table style by content (A Grid default, B Tile for a versus with a winner, C Paper as an object, D DataFrame for dataset rows, E Metric for scores, F Check matrix for features) or the chart type by the question (line, area, column, ranking, grouped, 100% segmented, donut, histogram, box plot, scatter, correlation heatmap, confusion matrix, distribution curve, ROC/PR, stat tiles), and say whether its numbers are real (with source) or illustrative.
+10. **Cover (carousels and videos)**: Plan an Ink & Fill `cover` object: `coverType` (`scene` = Option A, an everyday object showing the topic's UI; `board` = Option B, the core idea drawn on a cream board; use the one the last delivered post did not use: run `scripts/next_cover_type.py` and take its `next`), `tag` (ALL CAPS category, e.g. `KONSEP DASAR`, `STUDI KASUS`), `topic` (the lavender first title line, the topic term), `titleLines` (1 or 2 cream lines that finish the promise, at most about 18 characters each), `subline` (cream sentence, at most 2 lines), `visual` (the scene or board, described as filled objects with ink edges, never outline diagrams), and for carousels `ctaHeadline` (the CTA end slide question, at most 2 lines). The cover is what the profile grid and feed preview show, so it must sell the post on its own. `scripts/format_content_idea.py` refuses a carousel or video idea without it. Describe every slide visual the same way (filled cream or brand-color shapes, icons inside shapes, filled pills), because `/databro-brand-motion` renders everything in its Ink & Fill style. When a slide needs a table or chart, name it from that skill's catalog: the table style by content (A Grid default, B Tile for a versus with a winner, C Paper as an object, D DataFrame for dataset rows, E Metric for scores, F Check matrix for features) or the chart type by the question (line, area, column, ranking, grouped, 100% segmented, donut, histogram, box plot, scatter, correlation heatmap, confusion matrix, distribution curve, ROC/PR, stat tiles), and say whether its numbers are real (with source) or illustrative.
 11. **Script (video formats only)**: a `script` list of story beats, each `{beat, voiceover, visual}` with `beat` in `hook`, `setup`, `discovery`, `payoff`, `takeaway`, `cta`. The first beat is the hook (first sentence 9 words or fewer). Every beat gets one concrete visual idea for the animation. Aim for 45 to 90 seconds of final reel. The creator records at about 123 to 125 words per minute and the voice is sped up **1.2x** in the reel (range 1.1x to 1.2x), so the final pace is about 148 words per minute: roughly 110 to 220 spoken words.
 
 ---
@@ -235,3 +250,4 @@ A task run of `databro-content-ideas` is complete when:
 7. Carousel and video ideas include an Ink & Fill cover plan (coverType rotated, tag, topic, titleLines, subline, visual); video ideas also include a story-beat `script` with a hook of 9 words or fewer.
 8. Copy reads as a story with zero `styleWarnings` from the formatter.
 9. User was asked before proceeding to visual design generation.
+10. The cover option came from `scripts/next_cover_type.py`, and the report lists the sources, the formatter result, and anything not verified.

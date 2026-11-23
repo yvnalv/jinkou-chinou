@@ -2,7 +2,7 @@
 name: the-skillsmith
 description: Creates, extends, changes, reviews, and upgrades skills in the jinkou-chinou skill repository so that every skill follows SKILL_STANDARD.md. Use when working in this repository and the user wants a new skill, a new domain, a specialized skill inside a domain, a change or version bump to an existing skill, an audit of a skill against the standard, or to import an outside skill into the collection. Not for running the skills themselves.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # The Skillsmith
@@ -65,7 +65,7 @@ Always start by reading `SKILL_STANDARD.md` in full; it may have changed since t
    * For a specialized skill that extends a core skill: copy in the core rules it depends on. It must work alone.
 6. **Verify:** `python tools/skills.py catalog`, then `python tools/skills.py validate`. Fix every error, and fix or explain every warning.
 7. **Review** with `references/review-checklist.md`. Read each eval prompt against the description and workflow: would it trigger, and would it produce the expected behavior?
-8. **Install and hand over:** `python tools/skills.py install <name>` links it into `~/.claude/skills/`, so edits in the repository apply immediately and `/<name>` works in new sessions. For claude.ai, run `python tools/skills.py package <name>` and upload `dist/<name>.zip`.
+8. **Install and hand over:** `python tools/skills.py install <name>` links it into `~/.claude/skills/`, so edits in the repository apply immediately and `/<name>` works in new sessions. Add `--agent antigravity` for Google Antigravity (`~/.gemini/config/skills/`) or `--target DIR` for any other agent's skills folder. For claude.ai, run `python tools/skills.py package <name>` and upload `dist/<name>.zip`.
 9. **Report** the files created, the placement decisions, the validation result, what was actually tested, and any open questions.
 
 ### Mode B — Extend with a reference

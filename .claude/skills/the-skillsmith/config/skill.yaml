@@ -1,5 +1,5 @@
 name: the-skillsmith
-version: 0.1.0
+version: 0.2.0
 description: >
   Repo-local meta skill that creates, extends, changes, audits, and imports
   skills so the whole collection follows SKILL_STANDARD.md.

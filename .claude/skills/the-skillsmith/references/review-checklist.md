@@ -32,6 +32,7 @@ Quality checks that `tools/skills.py validate` cannot do. Use it before finishin
 - [ ] Only portable frontmatter keys (`name`, `description`, `metadata`, plus `license`, `allowed-tools`, `compatibility` when needed).
 - [ ] Scripts run without network access and with common dependencies, so they also work in the claude.ai sandbox; heavier dependencies are optional and degrade gracefully.
 - [ ] Commands use `python <skill-dir>/scripts/...` so they work wherever the skill is installed.
+- [ ] Model agnostic: any capable model in any agent (Claude Code, Antigravity, others) can follow it. Steps name files by relative path and give exact commands, checkable rules are backed by scripts, and nothing depends on one agent's tool names (subagents, slash-command internals, MCP tool ids) or on a specific model. When a step needs a capability some agents lack (viewing images, web search), say what to do without it.
 
 ## Scripts
 

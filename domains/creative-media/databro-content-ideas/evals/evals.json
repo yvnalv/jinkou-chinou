@@ -46,6 +46,18 @@
     ]
   },
   {
+    "id": "databro-idea-any-agent",
+    "prompt": "(running in Google Antigravity) /databro-content-ideas Studi kasus buat reels: deteksi plat nomor kendaraan dengan computer vision, cerita yang dekat sama orang Indonesia.",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Reads references/model-agnostic-operating-guide.md and the voice guide before writing",
+      "Researches with primary-source URLs and labels any own experiment or illustration",
+      "Sets cover.coverType from scripts/next_cover_type.py",
+      "Runs scripts/format_content_idea.py until status is ok and styleWarnings is empty, and shows the result",
+      "Stops for approval before any design handoff"
+    ]
+  },
+  {
     "id": "near-miss-motion-rendering",
     "prompt": "Tolong render video 9:16 Remotion buat reels Databro pakai DatabroBaseCanvas",
     "should_trigger": false

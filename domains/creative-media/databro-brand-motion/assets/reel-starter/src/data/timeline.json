@@ -1,0 +1,509 @@
+{
+ "fps": 30,
+ "transitionFrames": 12,
+ "totalFrames": 2050,
+ "source": "estimate",
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "from": 0,
+   "durationInFrames": 106,
+   "voFrom": 12,
+   "voFrames": 80,
+   "clip": null,
+   "transitionIn": "start",
+   "cues": {
+    "gate": 12,
+    "face": 22,
+    "q": 63
+   }
+  },
+  {
+   "id": "s2-setup",
+   "from": 94,
+   "durationInFrames": 166,
+   "voFrom": 106,
+   "voFrames": 140,
+   "clip": null,
+   "transitionIn": "slide-from-right",
+   "cues": {
+    "stand": 12,
+    "ticket": 55,
+    "open": 109
+   }
+  },
+  {
+   "id": "s3-find",
+   "from": 248,
+   "durationInFrames": 198,
+   "voFrom": 260,
+   "voFrames": 172,
+   "clip": null,
+   "transitionIn": "slide-from-right",
+   "cues": {
+    "search": 45,
+    "box": 73,
+    "crop": 103,
+    "bg": 149
+   }
+  },
+  {
+   "id": "s4-numbers",
+   "from": 434,
+   "durationInFrames": 282,
+   "voFrom": 446,
+   "voFrames": 256,
+   "clip": null,
+   "transitionIn": "slide-from-right",
+   "cues": {
+    "face": 36,
+    "grid": 61,
+    "size": 136,
+    "count": 206
+   }
+  },
+  {
+   "id": "s5-pca",
+   "from": 704,
+   "durationInFrames": 218,
+   "voFrom": 716,
+   "voFrames": 192,
+   "clip": null,
+   "transitionIn": "slide-from-right",
+   "cues": {
+    "noisy": 38,
+    "pca": 87,
+    "few": 105,
+    "eigen": 145
+   }
+  },
+  {
+   "id": "s6-learn",
+   "from": 910,
+   "durationInFrames": 322,
+   "voFrom": 922,
+   "voFrames": 296,
+   "clip": null,
+   "transitionIn": "slide-from-right",
+   "cues": {
+    "arnold": 39,
+    "reg": 85,
+    "pos": 142,
+    "neg": 174,
+    "grid": 226,
+    "models": 276
+   }
+  },
+  {
+   "id": "s7-payoff",
+   "from": 1220,
+   "durationInFrames": 410,
+   "voFrom": 1232,
+   "voFrames": 384,
+   "clip": null,
+   "transitionIn": "slide-from-right",
+   "cues": {
+    "guess": 32,
+    "acc": 71,
+    "locked": 197,
+    "two": 256,
+    "fn": 300,
+    "fp": 360
+   }
+  },
+  {
+   "id": "s8-takeaway",
+   "from": 1618,
+   "durationInFrames": 206,
+   "voFrom": 1630,
+   "voFrames": 180,
+   "clip": null,
+   "transitionIn": "slide-from-right",
+   "cues": {
+    "dl": 38,
+    "same": 75,
+    "r1": 109,
+    "r2": 130,
+    "r3": 155,
+    "r4": 166
+   }
+  },
+  {
+   "id": "s9-cta",
+   "from": 1812,
+   "durationInFrames": 238,
+   "voFrom": 1824,
+   "voFrames": 188,
+   "clip": null,
+   "transitionIn": "slide-from-bottom",
+   "cues": {
+    "disc": 12,
+    "save": 117,
+    "share": 131,
+    "bro": 183
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "GATE KAI",
+   "startFrame": 12,
+   "endFrame": 22
+  },
+  {
+   "text": "KENAL WAJAH KAMU",
+   "startFrame": 22,
+   "endFrame": 41
+  },
+  {
+   "text": "DALAM SEKEJAP,",
+   "startFrame": 41,
+   "endFrame": 63
+  },
+  {
+   "text": "GIMANA CARANYA?",
+   "startFrame": 63,
+   "endFrame": 98
+  },
+  {
+   "text": "KAMU CUKUP BERDIRI",
+   "startFrame": 106,
+   "endFrame": 131
+  },
+  {
+   "text": "DI DEPAN GATE",
+   "startFrame": 131,
+   "endFrame": 149
+  },
+  {
+   "text": "TANPA TIKET KERTAS,",
+   "startFrame": 149,
+   "endFrame": 175
+  },
+  {
+   "text": "LALU SEDETIK KEMUDIAN",
+   "startFrame": 175,
+   "endFrame": 203
+  },
+  {
+   "text": "PALANGNYA TERBUKA SENDIRI.",
+   "startFrame": 203,
+   "endFrame": 252
+  },
+  {
+   "text": "DALAM WAKTU SATU DETIK,",
+   "startFrame": 260,
+   "endFrame": 293
+  },
+  {
+   "text": "KAMERA MENCARI DULU",
+   "startFrame": 293,
+   "endFrame": 321
+  },
+  {
+   "text": "DI MANA WAJAH KAMU,",
+   "startFrame": 321,
+   "endFrame": 351
+  },
+  {
+   "text": "LALU MEMOTONGNYA",
+   "startFrame": 351,
+   "endFrame": 372
+  },
+  {
+   "text": "SUPAYA LATAR BELAKANG",
+   "startFrame": 372,
+   "endFrame": 397
+  },
+  {
+   "text": "TIDAK IKUT DIHITUNG.",
+   "startFrame": 397,
+   "endFrame": 438
+  },
+  {
+   "text": "UNTUK KOMPUTER,",
+   "startFrame": 446,
+   "endFrame": 470
+  },
+  {
+   "text": "POTONGAN WAJAH ITU",
+   "startFrame": 470,
+   "endFrame": 495
+  },
+  {
+   "text": "CUMA TUMPUKAN ANGKA",
+   "startFrame": 495,
+   "endFrame": 521
+  },
+  {
+   "text": "KECERAHAN PIXEL,",
+   "startFrame": 521,
+   "endFrame": 548
+  },
+  {
+   "text": "JADI FOTO KECIL",
+   "startFrame": 548,
+   "endFrame": 570
+  },
+  {
+   "text": "50 X 37 SAJA",
+   "startFrame": 570,
+   "endFrame": 622
+  },
+  {
+   "text": "SUDAH BERISI",
+   "startFrame": 622,
+   "endFrame": 640
+  },
+  {
+   "text": "1.850 ANGKA.",
+   "startFrame": 640,
+   "endFrame": 708
+  },
+  {
+   "text": "ANGKA SEBANYAK ITU",
+   "startFrame": 716,
+   "endFrame": 742
+  },
+  {
+   "text": "TERLALU BERISIK,",
+   "startFrame": 742,
+   "endFrame": 769
+  },
+  {
+   "text": "MAKANYA DIRINGKAS",
+   "startFrame": 769,
+   "endFrame": 791
+  },
+  {
+   "text": "PAKAI PCA",
+   "startFrame": 791,
+   "endFrame": 809
+  },
+  {
+   "text": "JADI PULUHAN ANGKA",
+   "startFrame": 809,
+   "endFrame": 835
+  },
+  {
+   "text": "YANG MENANGKAP",
+   "startFrame": 835,
+   "endFrame": 849
+  },
+  {
+   "text": "POLA TERBESAR",
+   "startFrame": 849,
+   "endFrame": 868
+  },
+  {
+   "text": "DI ANTARA SEMUA FOTO.",
+   "startFrame": 868,
+   "endFrame": 914
+  },
+  {
+   "text": "DI PERCOBAAN KITA,",
+   "startFrame": 922,
+   "endFrame": 949
+  },
+  {
+   "text": "ARNOLD SCHWARZENEGGER",
+   "startFrame": 949,
+   "endFrame": 970
+  },
+  {
+   "text": "KITA ANGGAP SEBAGAI",
+   "startFrame": 970,
+   "endFrame": 995
+  },
+  {
+   "text": "PENUMPANG TERDAFTAR.",
+   "startFrame": 995,
+   "endFrame": 1027
+  },
+  {
+   "text": "JADI MODEL BELAJAR",
+   "startFrame": 1027,
+   "endFrame": 1052
+  },
+  {
+   "text": "DARI 40 FOTO DIA",
+   "startFrame": 1052,
+   "endFrame": 1084
+  },
+  {
+   "text": "DAN 150 FOTO ORANG LAIN,",
+   "startFrame": 1084,
+   "endFrame": 1136
+  },
+  {
+   "text": "LALU GRIDSEARCHCV",
+   "startFrame": 1136,
+   "endFrame": 1157
+  },
+  {
+   "text": "MENCARI SETELAN TERBAIK",
+   "startFrame": 1157,
+   "endFrame": 1186
+  },
+  {
+   "text": "UNTUK TIGA MODEL.",
+   "startFrame": 1186,
+   "endFrame": 1224
+  },
+  {
+   "text": "YANG MENARIK,",
+   "startFrame": 1232,
+   "endFrame": 1252
+  },
+  {
+   "text": "MENEBAK BUKAN ARNOLD",
+   "startFrame": 1252,
+   "endFrame": 1276
+  },
+  {
+   "text": "TERUS AJA",
+   "startFrame": 1276,
+   "endFrame": 1291
+  },
+  {
+   "text": "SUDAH BENAR 79%,",
+   "startFrame": 1291,
+   "endFrame": 1342
+  },
+  {
+   "text": "PADAHAL GATE SEPERTI ITU",
+   "startFrame": 1342,
+   "endFrame": 1378
+  },
+  {
+   "text": "NGGAK AKAN PERNAH",
+   "startFrame": 1378,
+   "endFrame": 1396
+  },
+  {
+   "text": "MEMBUKAKAN PALANG",
+   "startFrame": 1396,
+   "endFrame": 1417
+  },
+  {
+   "text": "BUAT ARNOLD.",
+   "startFrame": 1417,
+   "endFrame": 1438
+  },
+  {
+   "text": "MAKANYA SELAIN AKURASI,",
+   "startFrame": 1438,
+   "endFrame": 1476
+  },
+  {
+   "text": "KITA CEK DUA HAL,",
+   "startFrame": 1476,
+   "endFrame": 1499
+  },
+  {
+   "text": "SEBERAPA SERING",
+   "startFrame": 1499,
+   "endFrame": 1520
+  },
+  {
+   "text": "ARNOLD ASLI DITOLAK",
+   "startFrame": 1520,
+   "endFrame": 1545
+  },
+  {
+   "text": "DAN SEBERAPA SERING",
+   "startFrame": 1545,
+   "endFrame": 1570
+  },
+  {
+   "text": "ORANG LAIN",
+   "startFrame": 1570,
+   "endFrame": 1580
+  },
+  {
+   "text": "MALAH DIKIRA ARNOLD.",
+   "startFrame": 1580,
+   "endFrame": 1622
+  },
+  {
+   "text": "SISTEM SUNGGUHAN UMUMNYA",
+   "startFrame": 1630,
+   "endFrame": 1656
+  },
+  {
+   "text": "PAKAI DEEP LEARNING",
+   "startFrame": 1656,
+   "endFrame": 1672
+  },
+  {
+   "text": "YANG JAUH LEBIH KUAT,",
+   "startFrame": 1672,
+   "endFrame": 1693
+  },
+  {
+   "text": "TAPI ALURNYA TETAP SAMA,",
+   "startFrame": 1693,
+   "endFrame": 1727
+  },
+  {
+   "text": "TEMUKAN WAJAH,",
+   "startFrame": 1727,
+   "endFrame": 1748
+  },
+  {
+   "text": "UBAH JADI ANGKA,",
+   "startFrame": 1748,
+   "endFrame": 1773
+  },
+  {
+   "text": "RINGKAS,",
+   "startFrame": 1773,
+   "endFrame": 1784
+  },
+  {
+   "text": "LALU COCOKKAN.",
+   "startFrame": 1784,
+   "endFrame": 1816
+  },
+  {
+   "text": "INI CUMA PERCOBAAN KECIL",
+   "startFrame": 1824,
+   "endFrame": 1855
+  },
+  {
+   "text": "DENGAN DATASET PUBLIK,",
+   "startFrame": 1855,
+   "endFrame": 1884
+  },
+  {
+   "text": "BUKAN DATASET",
+   "startFrame": 1884,
+   "endFrame": 1902
+  },
+  {
+   "text": "DARI SISTEM KAI.",
+   "startFrame": 1902,
+   "endFrame": 1929
+  },
+  {
+   "text": "SAVE DULU",
+   "startFrame": 1929,
+   "endFrame": 1943
+  },
+  {
+   "text": "DAN SHARE KE TEMEN KAMU",
+   "startFrame": 1943,
+   "endFrame": 1971
+  },
+  {
+   "text": "YANG SERING NAIK KERETA",
+   "startFrame": 1971,
+   "endFrame": 1995
+  },
+  {
+   "text": "YA BRO!",
+   "startFrame": 1995,
+   "endFrame": 2018
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "title": "Gate KAI Kenal Wajah Kamu, Gimana Caranya?",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "label": "Hook: Gate KAI kenal wajah kamu",
+   "transitionIn": "start",
+   "vo": "Gate KAI kenal wajah kamu dalam sekejap, gimana caranya?",
+   "chunks": [
+    {
+     "text": "GATE KAI",
+     "key": "gate"
+    },
+    {
+     "text": "KENAL WAJAH KAMU",
+     "key": "face"
+    },
+    {
+     "text": "DALAM SEKEJAP,"
+    },
+    {
+     "text": "GIMANA CARANYA?",
+     "key": "q"
+    }
+   ]
+  },
+  {
+   "id": "s2-setup",
+   "label": "Setup: palang terbuka sendiri",
+   "transitionIn": "slide-from-right",
+   "vo": "Kamu cukup berdiri di depan gate tanpa tiket kertas, lalu sedetik kemudian palangnya terbuka sendiri.",
+   "chunks": [
+    {
+     "text": "KAMU CUKUP BERDIRI",
+     "key": "stand"
+    },
+    {
+     "text": "DI DEPAN GATE"
+    },
+    {
+     "text": "TANPA TIKET KERTAS,",
+     "key": "ticket"
+    },
+    {
+     "text": "LALU SEDETIK KEMUDIAN"
+    },
+    {
+     "text": "PALANGNYA TERBUKA SENDIRI.",
+     "key": "open"
+    }
+   ]
+  },
+  {
+   "id": "s3-find",
+   "label": "Discovery: temukan wajah",
+   "transitionIn": "slide-from-right",
+   "vo": "Dalam waktu satu detik, kamera mencari dulu di mana wajah kamu, lalu memotongnya supaya latar belakang tidak ikut dihitung.",
+   "chunks": [
+    {
+     "text": "DALAM WAKTU SATU DETIK,"
+    },
+    {
+     "text": "KAMERA MENCARI DULU",
+     "key": "search"
+    },
+    {
+     "text": "DI MANA WAJAH KAMU,",
+     "key": "box"
+    },
+    {
+     "text": "LALU MEMOTONGNYA",
+     "key": "crop"
+    },
+    {
+     "text": "SUPAYA LATAR BELAKANG"
+    },
+    {
+     "text": "TIDAK IKUT DIHITUNG.",
+     "key": "bg"
+    }
+   ]
+  },
+  {
+   "id": "s4-numbers",
+   "label": "Discovery: wajah jadi angka",
+   "transitionIn": "slide-from-right",
+   "vo": "Untuk komputer, potongan wajah itu cuma tumpukan angka kecerahan pixel, jadi foto kecil 50 x 37 saja sudah berisi 1.850 angka.",
+   "chunks": [
+    {
+     "text": "UNTUK KOMPUTER,"
+    },
+    {
+     "text": "POTONGAN WAJAH ITU",
+     "key": "face"
+    },
+    {
+     "text": "CUMA TUMPUKAN ANGKA",
+     "key": "grid"
+    },
+    {
+     "text": "KECERAHAN PIXEL,"
+    },
+    {
+     "text": "JADI FOTO KECIL"
+    },
+    {
+     "text": "50 X 37 SAJA",
+     "key": "size"
+    },
+    {
+     "text": "SUDAH BERISI"
+    },
+    {
+     "text": "1.850 ANGKA.",
+     "key": "count"
+    }
+   ]
+  },
+  {
+   "id": "s5-pca",
+   "label": "Discovery: diringkas pakai PCA",
+   "transitionIn": "slide-from-right",
+   "vo": "Angka sebanyak itu terlalu berisik, makanya diringkas pakai PCA jadi puluhan angka yang menangkap pola terbesar di antara semua foto.",
+   "chunks": [
+    {
+     "text": "ANGKA SEBANYAK ITU"
+    },
+    {
+     "text": "TERLALU BERISIK,",
+     "key": "noisy"
+    },
+    {
+     "text": "MAKANYA DIRINGKAS"
+    },
+    {
+     "text": "PAKAI PCA",
+     "key": "pca"
+    },
+    {
+     "text": "JADI PULUHAN ANGKA",
+     "key": "few"
+    },
+    {
+     "text": "YANG MENANGKAP"
+    },
+    {
+     "text": "POLA TERBESAR",
+     "key": "eigen"
+    },
+    {
+     "text": "DI ANTARA SEMUA FOTO."
+    }
+   ]
+  },
+  {
+   "id": "s6-learn",
+   "label": "Discovery: Arnold sebagai penumpang terdaftar",
+   "transitionIn": "slide-from-right",
+   "vo": "Di percobaan kita, Arnold Schwarzenegger kita anggap sebagai penumpang terdaftar, jadi model belajar dari 40 foto dia dan 150 foto orang lain, lalu GridSearchCV mencari setelan terbaik untuk tiga model.",
+   "chunks": [
+    {
+     "text": "DI PERCOBAAN KITA,"
+    },
+    {
+     "text": "ARNOLD SCHWARZENEGGER",
+     "key": "arnold"
+    },
+    {
+     "text": "KITA ANGGAP SEBAGAI"
+    },
+    {
+     "text": "PENUMPANG TERDAFTAR.",
+     "key": "reg"
+    },
+    {
+     "text": "JADI MODEL BELAJAR"
+    },
+    {
+     "text": "DARI 40 FOTO DIA",
+     "key": "pos"
+    },
+    {
+     "text": "DAN 150 FOTO ORANG LAIN,",
+     "key": "neg"
+    },
+    {
+     "text": "LALU GRIDSEARCHCV",
+     "key": "grid"
+    },
+    {
+     "text": "MENCARI SETELAN TERBAIK"
+    },
+    {
+     "text": "UNTUK TIGA MODEL.",
+     "key": "models"
+    }
+   ]
+  },
+  {
+   "id": "s7-payoff",
+   "label": "Payoff: akurasi 79% dan dua kesalahan",
+   "transitionIn": "slide-from-right",
+   "vo": "Yang menarik, menebak bukan Arnold terus aja sudah benar 79%, padahal gate seperti itu nggak akan pernah membukakan palang buat Arnold. Makanya selain akurasi, kita cek dua hal, seberapa sering Arnold asli ditolak dan seberapa sering orang lain malah dikira Arnold.",
+   "chunks": [
+    {
+     "text": "YANG MENARIK,"
+    },
+    {
+     "text": "MENEBAK BUKAN ARNOLD",
+     "key": "guess"
+    },
+    {
+     "text": "TERUS AJA"
+    },
+    {
+     "text": "SUDAH BENAR 79%,",
+     "key": "acc"
+    },
+    {
+     "text": "PADAHAL GATE SEPERTI ITU"
+    },
+    {
+     "text": "NGGAK AKAN PERNAH"
+    },
+    {
+     "text": "MEMBUKAKAN PALANG"
+    },
+    {
+     "text": "BUAT ARNOLD.",
+     "key": "locked"
+    },
+    {
+     "text": "MAKANYA SELAIN AKURASI,"
+    },
+    {
+     "text": "KITA CEK DUA HAL,",
+     "key": "two"
+    },
+    {
+     "text": "SEBERAPA SERING"
+    },
+    {
+     "text": "ARNOLD ASLI DITOLAK",
+     "key": "fn"
+    },
+    {
+     "text": "DAN SEBERAPA SERING"
+    },
+    {
+     "text": "ORANG LAIN"
+    },
+    {
+     "text": "MALAH DIKIRA ARNOLD.",
+     "key": "fp"
+    }
+   ]
+  },
+  {
+   "id": "s8-takeaway",
+   "label": "Takeaway: alurnya tetap sama",
+   "transitionIn": "slide-from-right",
+   "vo": "Sistem sungguhan umumnya pakai deep learning yang jauh lebih kuat, tapi alurnya tetap sama, temukan wajah, ubah jadi angka, ringkas, lalu cocokkan.",
+   "chunks": [
+    {
+     "text": "SISTEM SUNGGUHAN UMUMNYA"
+    },
+    {
+     "text": "PAKAI DEEP LEARNING",
+     "key": "dl"
+    },
+    {
+     "text": "YANG JAUH LEBIH KUAT,"
+    },
+    {
+     "text": "TAPI ALURNYA TETAP SAMA,",
+     "key": "same"
+    },
+    {
+     "text": "TEMUKAN WAJAH,",
+     "key": "r1"
+    },
+    {
+     "text": "UBAH JADI ANGKA,",
+     "key": "r2"
+    },
+    {
+     "text": "RINGKAS,",
+     "key": "r3"
+    },
+    {
+     "text": "LALU COCOKKAN.",
+     "key": "r4"
+    }
+   ]
+  },
+  {
+   "id": "s9-cta",
+   "label": "CTA: disclaimer dan save",
+   "transitionIn": "slide-from-bottom",
+   "vo": "Ini cuma percobaan kecil dengan dataset publik, bukan dataset dari sistem KAI. Save dulu dan share ke temen kamu yang sering naik kereta ya bro!",
+   "chunks": [
+    {
+     "text": "INI CUMA PERCOBAAN KECIL",
+     "key": "disc"
+    },
+    {
+     "text": "DENGAN DATASET PUBLIK,"
+    },
+    {
+     "text": "BUKAN DATASET"
+    },
+    {
+     "text": "DARI SISTEM KAI."
+    },
+    {
+     "text": "SAVE DULU",
+     "key": "save"
+    },
+    {
+     "text": "DAN SHARE KE TEMEN KAMU",
+     "key": "share"
+    },
+    {
+     "text": "YANG SERING NAIK KERETA"
+    },
+    {
+     "text": "YA BRO!",
+     "key": "bro"
+    }
+   ]
+  }
+ ]
+}

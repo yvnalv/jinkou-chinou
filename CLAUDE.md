@@ -30,7 +30,7 @@ python tools/skills.py list
 python tools/skills.py validate [names...]
 python tools/skills.py new <domain>/<name> --type core|specialized [--extends X] [--with references,scripts,assets]
 python tools/skills.py catalog [--check]
-python tools/skills.py install <names...>|--all [--mode link|copy]    # into ~/.claude/skills
+python tools/skills.py install <names...>|--all [--mode link|copy] [--agent claude|antigravity] [--target DIR]
 python tools/skills.py package <names...>|--all                      # dist/<name>.zip for claude.ai
 ```
 

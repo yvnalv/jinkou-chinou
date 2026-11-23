@@ -8,7 +8,7 @@ Specialized brand motion skill for **Databro Studio (`@databroid`, "Belajar Data
 | --- | --- |
 | Domain | `creative-media` |
 | Type | `specialized` (`extends: the-motion-designer`) |
-| Version | `0.9.0` |
+| Version | `0.10.0` |
 | Owner | `@yvnalv` |
 | Tags | `databro`, `remotion`, `motion-graphics`, `brand-guidelines`, `tiktok`, `reels`, `data-science` |
 
@@ -33,7 +33,11 @@ databro-brand-motion/
 │   ├── databro-content-and-voiceover-guide.md       # Archetypes, hooks, voiceover pipeline, fixed CC & SFX choreography
 │   ├── databro-ink-fill-style.md                    # Ink & Fill standard: look, cover options + rotation, panel rule, inner slides, CTA, reel covers
 │   ├── databro-tables-and-charts.md                 # 6 table styles by content, 15 chart types by question, specs, color jobs
-│   └── databro-video-cover-spec.md                  # Cover for every video: Ink & Fill at 9:16, safe area, rotation, checklist
+│   ├── databro-video-cover-spec.md                  # Cover for every video: Ink & Fill at 9:16, safe area, rotation, checklist
+│   ├── model-agnostic-operating-guide.md            # Operating contract for any model/agent: read order, gates, checks, fallbacks, handoff prompt
+│   └── reel-production-guide.md                     # 9:16 reel end to end: tool setup, script.json, scene design, review, sync, render, verify, deliver
+├── scripts/
+│   └── check_text.py                                # Lint: em/en dashes, lo/lu/loe/gue, caption chunk length (exit 1 on errors)
 ├── assets/
 │   ├── brand-kit/                                   # Standardized brand asset storage folder
 │   │   ├── README.md                                # Inventory of where to drop every brand file
@@ -50,12 +54,21 @@ databro-brand-motion/
 │   ├── DatabroLogoLockup.starter.tsx                # Top-left avatar lockup + top-right @databro.id handle
 │   ├── DatabroCaptions.starter.tsx                  # Cardless 2-to-4 word ALL-CAPS white CC locked at Y=1480px
 │   ├── carousel-starter/                            # Remotion stills project: Ink & Fill kit, Cover (feed + reel), CtaSlide, reference post
+│   ├── reel-starter/                                # Remotion 9:16 reel project: reel kit, CTA card, example reel, voiceover sync + delivery scripts
 │   └── generate_databro_cloned_vo.starter.py        # Per-scene voiceover (cloned or Edge-TTS) + caption timings JSON
 └── evals/
     └── evals.json                                   # Trigger & non-trigger evaluation suite
 ```
 
 ## Changelog
+
+### 0.10.0 - 2026-11-23
+
+- **Model agnostic**: new Operating Contract in `SKILL.md` and `references/model-agnostic-operating-guide.md` (read order per task, stage gates, scripted checks with pass criteria, fallbacks when an agent cannot view images or run commands, tips for smaller models, a handoff prompt), so Claude, Gemini in Google Antigravity, or any other agent produce the same result.
+- **Reel starter** `assets/reel-starter/`: the tooling of "Gate KAI Kenal Wajah Kamu, Gimana Caranya?" made generic and bundled (it used to live only in old project folders). Generic `Reel.tsx` + `post.tsx` pattern, reel kit (`kit.tsx`: Pop, SceneTitle, Pill, Card, Arrow, FaceIllo, ScanBrackets, PixelGrid, Rail), the 9:16 CTA card from the brand assets, base canvas with an `overlay` slot, the approved example reel, and scripts: `prepare_takes.py`, `transcribe.py`, `sync_voiceover.py`, `build_timeline.py`, `verify_sync.py` (exit 0 only on PASS), `stills.mjs`, `write_deliverables.py`. Tool paths come from `--flags` or `DATABRO_WHISPER`, `DATABRO_WHISPER_MODEL`, `DATABRO_ALIGN_MODEL`; ffmpeg is found automatically.
+- `references/reel-production-guide.md`: stages and gates, one-time tool setup, `script.json` format, scene design at 9:16 (stage 900x1180, rail, people as geometric illustrations, real data), visual review checklist, sync, render, verify, deliver, troubleshooting.
+- `scripts/check_text.py`: deterministic lint for em / en dashes, banned pronouns, and caption chunk length.
+- Tested on 2026-11-23: a clean copy of the reel starter type-checks and renders the example cover byte-identical to the approved one; on the real recorded takes the pipeline reproduced the approved `alignment.json` byte for byte, `verify_sync.py` printed PASS (mean offset 0.010 s), and `write_deliverables.py` reproduced the delivered scene breakdown and SRT. Not tested: a fresh machine setup (venv, aligner download, whisper install) and a full render from the clean copy.
 
 ### 0.9.0 - 2026-11-22
 

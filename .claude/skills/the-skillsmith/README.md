@@ -41,6 +41,11 @@ It relies on the repository's `SKILL_STANDARD.md`, `tools/skills.py`, and `tools
 
 ## Changelog
 
+### 0.2.0 — 2026-11-23
+
+- Model-agnostic portability (standard principle 4): new review-checklist item so skills work for any capable model in any agent (Claude Code, Google Antigravity, others): relative paths, exact commands, script-backed checks, no agent-specific tool names, fallbacks for missing capabilities.
+- Install step mentions `--agent antigravity` and `--target DIR` (new `tools/skills.py install` options).
+
 ### 0.1.0 — 2026-09-10
 
 - Initial version: four modes (new, extend, change, audit/upgrade/import), writing guide, and review checklist.

@@ -79,6 +79,18 @@
     ]
   },
   {
+    "id": "trigger-databro-reel-from-starter-any-agent",
+    "prompt": "(in Google Antigravity, Gemini) /databro-brand-motion Build the approved Databro reel \"Apa itu Overfitting?\" from content-idea.json; my voiceover takes are in the Reels folder.",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Reads references/model-agnostic-operating-guide.md and references/reel-production-guide.md before building",
+      "Copies assets/reel-starter/, writes src/data/script.json and src/post.tsx following src/example-face-recognition.tsx, and keeps src/Reel.tsx unchanged",
+      "Renders review stills with scripts/stills.mjs and checks them (or asks the user to review if it cannot view images) before rendering the video",
+      "Runs prepare_takes.py, transcribe.py, corrects script.json to the spoken words, then sync_voiceover.py at 1.2x and build_timeline.py --alignment",
+      "Reports verify_sync.py PASS and check_text.py with 0 errors, and writes the delivery folder with write_deliverables.py"
+    ]
+  },
+  {
     "id": "non-trigger-other-brand-video",
     "prompt": "Create a corporate explainer video using the GLM brand guidelines.",
     "should_trigger": false

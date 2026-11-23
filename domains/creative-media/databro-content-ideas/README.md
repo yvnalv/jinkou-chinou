@@ -26,9 +26,11 @@ databro-content-ideas/
 │   ├── CONTENT_IDEA.template.md              # Standard 8-part markdown template
 │   ├── databro-content-categories.md         # 8 editorial categories and rotation guide
 │   ├── databro-voice-and-tone-guide.md       # Indonesian 'bro' tone, zero em-dash, and fact-checking
+│   ├── model-agnostic-operating-guide.md     # Contract, commands and pass criteria for any model or agent
 │   └── platform-format-specs.md              # Specs for Carousel, Video, Article, and Thread
 ├── scripts/
 │   ├── format_content_idea.py                # Schema and citation validator + Markdown compiler
+│   ├── next_cover_type.py                    # Cover rotation: next option from the newest content-spec.json
 │   └── sync_notion_planner.py                # Notion planner block schema compiler
 ├── assets/
 │   └── content-idea.starter.json             # Machine-readable starter data example
@@ -37,6 +39,12 @@ databro-content-ideas/
 ```
 
 ## Changelog
+
+### 0.8.0 - 2026-11-23
+
+- **Model agnostic**: new Operating Contract in `SKILL.md` and `references/model-agnostic-operating-guide.md` (steps with exact commands and pass criteria, fallbacks without web search, Python or Notion, tips for smaller models, a handoff prompt for other agents), so Claude, Gemini in Google Antigravity, or any other agent produce the same idea.
+- New `scripts/next_cover_type.py`: picks the cover option (scene or board) from the newest delivered `content-spec.json` under `Feed/` and `Reels/` instead of a manual lookup. Tested on the real content folder (latest: the Gate KAI reel, scene, so next: board), on an empty folder, and on a missing path.
+- Definition of Done adds the scripted cover choice and an honest report of sources and checks.
 
 ### 0.7.0 - 2026-11-22
 
