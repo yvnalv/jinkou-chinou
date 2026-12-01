@@ -1,5 +1,5 @@
 name: databro-brand-motion
-version: 0.10.0
+version: 0.11.0
 description: >
   Databro Studio (@databroid / @databro.id) brand motion skill extending the-motion-designer: DatabroBaseCanvas for Remotion across 9:16, 4:5, 1:1, and 16:9 with pixel-sampled colors (#121212 canvas, white text, #BB86FC lavender headlines, #03DAC6 teal, #C1FF72 lime), left-aligned slide layouts, the Ink & Fill illustration standard (filled shapes, ink edges, hand-made teal scribble backdrop), two rotating cover options for carousels and reels, a fixed asset-based CTA end slide, tested carousel and reel starters with recorded-voiceover sync and scripted checks, React Icons, persistent lockup and @databro.id, fixed Y=1480px captions, and a calibrated baritone voiceover generator with synced caption timings.
 domain: creative-media
@@ -9,5 +9,23 @@ requires:
   - python>=3.10
   - edge-tts
   - node>=18 (reel-starter, carousel-starter)
-  - torch, torchaudio, transformers, numpy (optional: reel voiceover sync, in a separate venv)
-tags: [databro, remotion, motion-graphics, brand-guidelines, tiktok, reels, data-science, cover]
+  - torch, torchaudio, transformers, numpy (optional: reel voiceover sync, denoise and SFX, in a separate venv)
+  - playwright 1.65.1 (npm, optional: walkthrough capture, installed in the project's capture/ folder only)
+tags: [databro, remotion, motion-graphics, brand-guidelines, tiktok, reels, data-science, cover, walkthrough, screen-capture, playwright]
+
+# --- Skill-specific policy (0.11.0) ---
+voiceover:
+  speed: 1.1                  # creator preference since 2026-12-01 (1.2 only when asked)
+  loudness_lufs: -14
+  denoise: true               # assets/reel-starter/scripts/denoise.py before sync
+delivery:
+  captioned_only: true        # no-caption render only when asked (--with-nocc)
+capture:
+  headed: true
+  ask_before_install: true
+  ask_before_each_session: true
+  default_session: signed-out
+  granted_session_requires: [creator-signs-in-by-hand, explicit-yes, --confirmed]
+covers:
+  reel_ground: one of [short-desk, ground-shadow-books, big-hero, desk-mat, dark-desk]  # never the full-length table on 9:16
+

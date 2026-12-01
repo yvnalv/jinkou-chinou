@@ -4,6 +4,8 @@ The end-to-end procedure for a Databro Reel / TikTok / Short built from `assets/
 
 **Contents:** 1. Stages and gates · 2. One-time tool setup · 3. Project setup · 4. script.json · 5. Scene design at 9:16 · 6. Visual review · 7. Voiceover sync · 8. Render, verify, deliver · 9. Troubleshooting
 
+Reels built from real screen captures (a site walked through in a browser, auto-zoom, highlights on the spoken words) add a capture stage between B and C: follow `references/walkthrough-capture-guide.md` for that stage and this guide for everything else.
+
 ---
 
 ## 1. Stages and gates
@@ -14,7 +16,7 @@ The end-to-end procedure for a Databro Reel / TikTok / Short built from `assets/
 | B. Build with an estimate timeline | `src/data/script.json`, `src/post.tsx`, review stills | every review still checked (section 6) |
 | C. Creator records the takes | one take per scene in the delivery folder's `voiceover/` | take count = scene count |
 | D. Sync | `public/vo/s<N>.wav`, `alignment.json`, aligned timeline | low-confidence words checked |
-| E. Render + verify | `out/reel.mp4`, `out/reel-nocc.mp4`, `out/cover.png` | `verify_sync.py` prints PASS |
+| E. Render + verify | `out/reel.mp4` (captioned; the creator does not need the no-caption render unless asked), `out/cover.png` | `verify_sync.py` prints PASS |
 | F. Deliver | delivery folder files | `check_text.py` 0 errors; status "Review" until the user approves |
 
 Never skip a gate, never render the final video before stage A is approved, and never report a check as passed without running it.
@@ -27,6 +29,8 @@ Never skip a gate, never render the final video before stage A is approved, and 
 | Python 3.10+ | `prepare_takes.py`, `transcribe.py`, `build_timeline.py`, `write_deliverables.py`, `check_text.py` | standard library only |
 | Alignment venv | `sync_voiceover.py`, `verify_sync.py` | `python -m venv .venv-align` then `.venv-align/Scripts/pip install torch torchaudio transformers numpy` (CPU builds are enough; tested with torch 2.8.0+cpu) |
 | MMS forced aligner weights | alignment | download the Hugging Face repo `MahmoudAshraf/mms-300m-1130-forced-aligner` into a folder, for example `.venv-align/Scripts/python -c "from huggingface_hub import snapshot_download; snapshot_download('MahmoudAshraf/mms-300m-1130-forced-aligner', local_dir='models/mms-fa')"`. The folder must hold `config.json`, `vocab.json` and the weights. (The torchaudio download host serves an expired certificate, so use this mirror.) |
+| numpy (the alignment venv has it) | `denoise.py`, `make_sfx.py` | already in the venv |
+| Playwright (npm, in `capture/` only) | walkthrough capture | see `references/walkthrough-capture-guide.md`; list what will be installed and wait for the creator's yes |
 | whisper.cpp + `ggml-small.bin` | transcription | any whisper.cpp build: the binary is `main`/`main.exe` in older builds and `whisper-cli` in newer ones. Remotion's `@remotion/install-whisper-cpp` package can install it and download the model; check its docs for the current API. |
 
 Then set three environment variables once (user level), so every agent and model uses the same tools without hunting for paths:
@@ -57,7 +61,7 @@ Run the alignment scripts with the venv's Python (`<venv>/Scripts/python.exe` on
 * `vo` is the words as spoken. Before recording it is the approved script; after recording it is the corrected transcript.
 * `chunks` are the captions: ALL CAPS, 2 to 4 words, cut at breath groups, together exactly the spoken words in order. Write numbers as shown on screen (`1.850 ANGKA`, `79%`); `indo_text.py` spells them for alignment. Add new read-aloud terms (acronyms, code names) to `_SAY` in `scripts/indo_text.py` (for example `"pca": "pi si ei"`).
 * A `key` on a chunk creates a cue: the frame where that chunk's first word is spoken. Scenes reveal their visuals on cues, so key every chunk that should trigger a reveal.
-* `python scripts/build_timeline.py` makes an estimate timeline (7.5 syllables per second); after sync, `--alignment src/data/alignment.json` replaces it with real timing. Scene length = 12-frame head + voice + 14-frame tail (+ 24-frame outro on the last scene); transitions overlap 12 frames.
+* `python scripts/build_timeline.py` makes an estimate timeline (6.9 syllables per second at the 1.1x default); after sync, `--alignment src/data/alignment.json` replaces it with real timing. Scene length = 12-frame head + voice + 14-frame tail (+ 24-frame outro on the last scene); transitions overlap 12 frames.
 
 ## 5. Scene design at 9:16
 
@@ -87,17 +91,19 @@ If your model or agent cannot view images, stop here and ask the user to review 
 ## 7. Voiceover sync
 
 1. `python scripts/prepare_takes.py "<delivery folder>/voiceover"`: orders takes by the number in the file name (gaps are fine), skips near-silent false starts, writes `vo/raw/` and `vo/takes.json`. The scene count must equal the take count; if not, ask the user which take belongs where and pass `--order`.
+1b. `<venv python> scripts/denoise.py`: removes steady background noise (fan, AC hum) by spectral gating before the speed-up and loudness boost, keeps the originals as `vo/raw/s<N>-48k.orig.wav`, and prints the noise floor before and after per take (typically 9 to 24 dB lower; takes with few pauses improve least). Always run it: the loudness boost would otherwise raise the hum too.
 2. `python scripts/transcribe.py`: whisper text per take. It mishears names and English terms; use it only to learn the words.
-3. Correct each scene's `vo` and `chunks` in `script.json` to the words actually spoken (keep the creator's wording even where it differs from the script; fix only mishearings).
-4. `<venv python> scripts/sync_voiceover.py` (speed 1.2x by default): prints per scene the take length, clip length, trimmed pauses, and low-confidence words. Low confidence on spelled-out numbers or acronyms is normal; on ordinary words it usually means the transcript does not match the audio, so recheck step 3.
+3. Correct each scene's `vo` and `chunks` in `script.json` to the words actually spoken (keep the creator's wording even where it differs from the script; fix only mishearings). When whisper and the script disagree on a small word (a dropped "bro" or "di", a year read in English or Indonesian), write the candidates to a JSON file and run `<venv python> scripts/score_variants.py variants.json`: the highest score is what was said.
+4. `<venv python> scripts/sync_voiceover.py` (speed **1.1x** and **-14 LUFS** by default, the creator's preference since 2026-12-01; pass `--speed 1.2` only when asked): prints per scene the take length, clip length, trimmed pauses, and low-confidence words. Low confidence on spelled-out numbers or acronyms is normal; on ordinary words it usually means the transcript does not match the audio, so recheck step 3.
 5. `python scripts/build_timeline.py --alignment src/data/alignment.json`, then review stills again (scene lengths changed).
 
 ## 8. Render, verify, deliver
 
-1. `npm run render`, `npm run render:nocc`, `npm run cover` (a few minutes each; run them in the background if the agent allows).
+1. `npm run render` and `npm run cover` (a few minutes each; run them in the background if the agent allows). Render the no-caption version (`npm run render:nocc`) only when the creator asks. Reels with capture clips are heavy: on a machine with about 3 GB free RAM render with `--concurrency=1 --offthreadvideo-cache-size-in-bytes=134217728` (about 5 minutes per 80 s reel). For an A/B test render each variant composition (`Reel`, `ReelB`) to its own file.
 2. `<venv python> scripts/verify_sync.py out/reel.mp4`: must print PASS (mean caption offset under 0.1 s, every caption within 0.25 s).
 3. Write the caption body (hook first line = cover question, story, data note, disclaimer, CTA) to a text file, then:
-   `python scripts/write_deliverables.py --dest "<OneDrive>\03. Databro\Contents\Instagram\Reels\[YYMMDD] <Judul>" --idea <content-idea.json> --caption <caption-body.txt> --slug databro-<topic> --cover-type scene|board --hashtags "..." --built-with "<model id>"`
+   `python scripts/write_deliverables.py --dest "<OneDrive>\03. Databro\Contents\Instagram\Reels\[YYMMDD] <Judul>" --idea <content-idea.json> --caption <caption-body.txt> --slug databro-<topic> --cover-type scene|board --hashtags "..." --built-with "<model id>" [--extra-video reel-B-flow=out/reel-B-flow.mp4] [--with-nocc]`
+   Captioned video only by default; `--extra-video` delivers an A/B variant next to it and lists it in `content-spec.json`; `--with-nocc` adds the no-caption render when it was asked for.
 4. `python <skill-dir>/scripts/check_text.py "<delivery folder>" src`: 0 errors. Warnings about long caption chunks are acceptable only if the chunk matches a breath group.
 5. Report to the user: delivery path, duration, what was checked (stills reviewed, PASS numbers, lint), and what was not.
 
@@ -111,3 +117,7 @@ If your model or agent cannot view images, stop here and ask the user to review 
 | Captions late or early by a word | The transcript in `script.json` does not match the audio; fix step 7.3 and re-sync. |
 | `npx` prints npm notices before typecheck | Harmless; check the exit code, not the output. |
 | Render shows the example, not your post | `src/post.tsx` still re-exports the example. |
+| `Compositor error: Output changed` on a capture clip | The clip is full-range `yuvj420p` (JPEG screencast frames). Rebuild it with `capture/assemble.mjs`, which converts to TV-range `yuv420p`. |
+| `Chrome ran out of memory` or `ERR_INSUFFICIENT_RESOURCES` during render | Lower the load: `--concurrency=1 --offthreadvideo-cache-size-in-bytes=134217728`. Disk space is rarely the cause. |
+| `not enough memory` in `score_variants.py` | Score one take per run. |
+| ffmpeg: `No option name near '30'` | Remotion's ffmpeg has no `fps` filter; use `-fps_mode cfr -r 30` (as `assemble.mjs` does). Its filters include `scale`, `format`, `atempo`, `loudnorm`, not `afftdn` (hence `denoise.py`). |

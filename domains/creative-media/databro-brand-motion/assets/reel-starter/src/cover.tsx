@@ -5,6 +5,8 @@
  *   topic    the topic term, lavender, first title line
  *   rest     1 or 2 cream title lines that finish the promise
  *   subline  cream sentence, at most 2 lines
+ *   title    optional custom lines replacing topic + rest: a short question such as
+ *            Siap jadi / AI Engineer / di 2027? with the topic term in lavender
  *   children the scene, in 1080x1350 scene-box coordinates (see scene.tsx)
  *
  * format "feed" renders 1080x1350; "reel" renders 1080x1920 with the same scene shifted
@@ -23,7 +25,9 @@ export const Cover: React.FC<{
   rest: string[];
   subline: React.ReactNode;
   children: React.ReactNode;
-}> = ({ format = 'feed', tag, topic, rest, subline, children }) => {
+  /** Optional custom title lines replacing topic + rest, e.g. a short question with one lavender line. */
+  title?: React.ReactNode;
+}> = ({ format = 'feed', tag, topic, rest, subline, children, title }) => {
   const reel = format === 'reel';
   return (
     <AbsoluteFill style={{ background: C.bg, overflow: 'hidden' }}>
@@ -47,12 +51,16 @@ export const Cover: React.FC<{
           {tag}
         </div>
         <div style={{ fontFamily: F.ui, fontWeight: 700, fontSize: 80, lineHeight: 1.04, letterSpacing: '-0.015em', marginTop: 22 }}>
-          <div style={{ color: C.lav }}>{topic}</div>
-          {rest.map((line) => (
-            <div key={line} style={{ color: CREAM }}>
-              {line}
-            </div>
-          ))}
+          {title ?? (
+            <>
+              <div style={{ color: C.lav }}>{topic}</div>
+              {rest.map((line) => (
+                <div key={line} style={{ color: CREAM }}>
+                  {line}
+                </div>
+              ))}
+            </>
+          )}
         </div>
         <div style={{ fontFamily: F.ui, fontWeight: 400, fontSize: 31, lineHeight: 1.3, color: CREAM, marginTop: 24 }}>{subline}</div>
       </div>

@@ -157,3 +157,107 @@ export const Sparkle: React.FC<{ x: number; y: number; size?: number }> = ({ x, 
     <LuSparkles size={size} color={C.lime} strokeWidth={2.6} />
   </div>
 );
+
+/* ------------------------------------------------------------------------------------------
+ * 9:16 grounds (2026-12-01). On reel covers the full-length InkTable becomes a flat purple slab
+ * down to the frame edge, so 9:16 covers use one of these grounds instead (feed covers keep
+ * InkTable). The scribble stays visible below. The five approved alternatives, first rendered for
+ * the "Siap jadi AI Engineer di 2027?" cover: 1 ShortDesk (lavender), 2 GroundShadow + BookStack,
+ * 3 GroundShadow + a bigger hero with cards popping out of the screen, 4 DeskMat, 5 ShortDesk dark.
+ * ------------------------------------------------------------------------------------------ */
+
+const LAV_DEEP = '#7E52C4';
+
+/** Hatch strokes in a band (desk tops, mats). Deterministic. */
+const Hatch: React.FC<{ x0: number; x1: number; y0: number; y1: number; color: string; n?: number; seed?: number }> = ({ x0, x1, y0, y1, color, n = 14, seed = 5 }) => {
+  const r = rng(seed);
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => {
+        const y = y0 + r() * (y1 - y0);
+        const x = x0 + r() * (x1 - x0 - 120);
+        const len = 50 + r() * 140;
+        return <line key={i} x1={x} y1={y} x2={x + len} y2={y + 2} stroke={color} strokeWidth={3} strokeLinecap="round" />;
+      })}
+    </>
+  );
+};
+
+/** Short desk in perspective: top surface (back edge `top`), front face, two legs. Lavender by default; pass charcoal colors for the dark variant. */
+export const ShortDesk: React.FC<{ top?: number; depth?: number; surface?: string; front?: string; hatch?: string }> = ({
+  top = 1150,
+  depth = 150,
+  surface = C.lav,
+  front = LAV_DEEP,
+  hatch = LAV_DARK,
+}) => {
+  const B = top + depth;
+  const dx = (depth * 85) / 202;
+  const xl = 175;
+  const xr = 905;
+  return (
+    <svg width={1080} height={B + 300} style={{ position: 'absolute', left: 0, top: 0, filter: 'url(#rough)' }}>
+      <rect x={xl - dx + 40} y={B + 30} width={34} height={230} fill={front} stroke={INK} strokeWidth={5} />
+      <rect x={xr + dx - 74} y={B + 30} width={34} height={230} fill={front} stroke={INK} strokeWidth={5} />
+      <path d={`M ${xl - dx} ${B} L ${xr + dx} ${B} L ${xr + dx} ${B + 38} L ${xl - dx} ${B + 38} Z`} fill={front} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+      <path d={`M ${xl - dx} ${B} L ${xl} ${top} L ${xr} ${top} L ${xr + dx} ${B} Z`} fill={surface} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+      <Hatch x0={xl} x1={xr} y0={top + 30} y1={B - 14} color={hatch} />
+    </svg>
+  );
+};
+
+/** Small mat under the hero only (back edge `top`). */
+export const DeskMat: React.FC<{ top?: number; color?: string }> = ({ top = 1120, color = C.lav }) => (
+  <svg width={1080} height={top + 200} style={{ position: 'absolute', left: 0, top: 0, filter: 'url(#rough)' }}>
+    <path d={`M 210 ${top} L 880 ${top} L 960 ${top + 130} L 130 ${top + 130} Z`} fill={color} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+    <path d={`M 130 ${top + 130} L 960 ${top + 130} L 960 ${top + 152} L 130 ${top + 152} Z`} fill={LAV_DEEP} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <Hatch x0={220} x1={880} y0={top + 30} y1={top + 118} color={LAV_DARK} n={10} seed={11} />
+  </svg>
+);
+
+/** Soft ink ground shadow so a hero can stand on the scribble without any table. */
+export const GroundShadow: React.FC<{ cx?: number; cy?: number; rx?: number; ry?: number }> = ({ cx = 520, cy = 1200, rx = 420, ry = 44 }) => (
+  <svg width={1080} height={cy + ry + 10} style={{ position: 'absolute', left: 0, top: 0 }}>
+    <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={INK} opacity={0.55} />
+  </svg>
+);
+
+/** Stack of three filled books (learning, resources). */
+export const BookStack: React.FC<{ left: number; top: number }> = ({ left, top }) => (
+  <svg width={260} height={190} style={{ position: 'absolute', left, top, filter: 'url(#roughSoft)' }}>
+    <rect x={20} y={120} width={220} height={52} rx={8} fill={C.lav} stroke={INK} strokeWidth={5} />
+    <rect x={34} y={128} width={192} height={10} fill={CREAM} />
+    <rect x={6} y={66} width={226} height={52} rx={8} fill={C.teal} stroke={INK} strokeWidth={5} />
+    <rect x={18} y={74} width={200} height={10} fill={CREAM} />
+    <rect x={30} y={12} width={200} height={52} rx={8} fill={CREAM} stroke={INK} strokeWidth={5} />
+    <rect x={44} y={22} width={60} height={12} rx={6} fill={C.lime} stroke={INK} strokeWidth={3} />
+  </svg>
+);
+
+/** Cream mug (supporting object). */
+export const Mug: React.FC<{ left: number; top: number }> = ({ left, top }) => (
+  <svg width={150} height={150} style={{ position: 'absolute', left, top, filter: 'url(#roughSoft)' }}>
+    <path d="M 104 46 C 142 46 142 104 104 104" fill="none" stroke={INK} strokeWidth={16} />
+    <path d="M 104 46 C 132 46 132 104 104 104" fill="none" stroke={CREAM} strokeWidth={7} />
+    <path d="M 14 22 L 112 22 L 102 138 L 24 138 Z" fill={CREAM} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    <rect x={34} y={60} width={58} height={14} rx={7} fill={C.teal} stroke={INK} strokeWidth={3} />
+  </svg>
+);
+
+/** Cream laptop hero with a dark screen; the wobble sits on the frame layer only, so screen text stays crisp. */
+export const InkLaptop: React.FC<{ width: number; children?: React.ReactNode; style?: React.CSSProperties }> = ({ width, children, style }) => {
+  const h = Math.round(width * 0.62);
+  return (
+    <div style={{ position: 'absolute', width, ...style }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width, height: h, background: CREAM, border: `6px solid ${INK}`, borderRadius: 26, boxSizing: 'border-box', filter: 'url(#roughSoft)' }} />
+      <div style={{ position: 'relative', width, height: h, padding: 16, boxSizing: 'border-box' }}>
+        <div style={{ width: '100%', height: '100%', background: '#161616', border: `4px solid ${INK}`, borderRadius: 14, boxSizing: 'border-box', padding: 18, overflow: 'hidden', fontFamily: F.ui }}>
+          {children}
+        </div>
+      </div>
+      <svg width={width + 80} height={44} style={{ position: 'absolute', left: -40, top: h - 4, filter: 'url(#roughSoft)' }}>
+        <path d={`M 40 2 L ${width + 40} 2 L ${width + 78} 40 L 2 40 Z`} fill="#D9D5CF" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      </svg>
+    </div>
+  );
+};

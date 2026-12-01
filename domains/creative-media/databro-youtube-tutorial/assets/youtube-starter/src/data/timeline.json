@@ -1,0 +1,148 @@
+{
+ "fps": 30,
+ "transitionFrames": 12,
+ "totalFrames": 598,
+ "source": "estimate",
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "from": 0,
+   "durationInFrames": 157,
+   "voFrom": 12,
+   "voFrames": 131,
+   "clip": null,
+   "transitionIn": "start",
+   "cues": {
+    "hook": 12,
+    "csv": 46,
+    "insight": 65,
+    "lab": 105
+   }
+  },
+  {
+   "id": "s2-chapter1",
+   "from": 145,
+   "durationInFrames": 113,
+   "voFrom": 157,
+   "voFrames": 87,
+   "clip": null,
+   "transitionIn": "slide-from-right",
+   "cues": {
+    "start": 12,
+    "nb": 35,
+    "pandas": 54
+   }
+  },
+  {
+   "id": "s3-code",
+   "from": 246,
+   "durationInFrames": 170,
+   "voFrom": 258,
+   "voFrames": 144,
+   "clip": null,
+   "transitionIn": "fade",
+   "cues": {
+    "read": 12,
+    "describe": 27,
+    "mean": 51,
+    "minmax": 93
+   }
+  },
+  {
+   "id": "s4-outro",
+   "from": 404,
+   "durationInFrames": 194,
+   "voFrom": 416,
+   "voFrames": 144,
+   "clip": null,
+   "transitionIn": "fade",
+   "cues": {
+    "try": 12,
+    "own": 31,
+    "sub": 71
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "BRO, HARI INI KITA UBAH",
+   "startFrame": 12,
+   "endFrame": 46
+  },
+  {
+   "text": "SATU FILE CSV",
+   "startFrame": 46,
+   "endFrame": 65
+  },
+  {
+   "text": "JADI INSIGHT PERTAMA KAMU,",
+   "startFrame": 65,
+   "endFrame": 105
+  },
+  {
+   "text": "LANGSUNG DI JUPYTERLAB.",
+   "startFrame": 105,
+   "endFrame": 149
+  },
+  {
+   "text": "KITA MULAI DARI",
+   "startFrame": 157,
+   "endFrame": 180
+  },
+  {
+   "text": "NOTEBOOK KOSONG",
+   "startFrame": 180,
+   "endFrame": 199
+  },
+  {
+   "text": "DAN SATU BARIS IMPOR PANDAS.",
+   "startFrame": 199,
+   "endFrame": 250
+  },
+  {
+   "text": "DENGAN READ_CSV",
+   "startFrame": 258,
+   "endFrame": 273
+  },
+  {
+   "text": "LALU DESCRIBE,",
+   "startFrame": 273,
+   "endFrame": 297
+  },
+  {
+   "text": "KAMU LANGSUNG LIHAT RATA-RATA,",
+   "startFrame": 297,
+   "endFrame": 339
+  },
+  {
+   "text": "NILAI TERKECIL, DAN NILAI TERBESAR",
+   "startFrame": 339,
+   "endFrame": 379
+  },
+  {
+   "text": "TIAP KOLOM.",
+   "startFrame": 379,
+   "endFrame": 408
+  },
+  {
+   "text": "COBA ULANGI",
+   "startFrame": 416,
+   "endFrame": 435
+  },
+  {
+   "text": "PAKAI DATA KAMU SENDIRI,",
+   "startFrame": 435,
+   "endFrame": 475
+  },
+  {
+   "text": "LALU SUBSCRIBE DATABRO",
+   "startFrame": 475,
+   "endFrame": 506
+  },
+  {
+   "text": "BUAT LANJUT KE VIDEO VISUALISASI.",
+   "startFrame": 506,
+   "endFrame": 566
+  }
+ ]
+}

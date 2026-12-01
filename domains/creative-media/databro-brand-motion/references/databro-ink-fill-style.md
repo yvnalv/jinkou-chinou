@@ -39,7 +39,7 @@ Both options share one layout (exact values live in `assets/carousel-starter/src
 | Tag | Outlined teal pill, ALL CAPS, Poppins 700 19 px: `KONSEP DASAR`, `STUDI KASUS`, `TUTORIAL`, `TIPS`, `RAG SERIES`... |
 | Title | Poppins 700, 80 px, line height 1.04, 3 lines: **topic term in lavender** on line 1, then 1 or 2 **cream** lines that finish the promise (`Vector Database` / `dan Cara Spotify` / `Nebak Selera Kamu`). About 18 characters per line max. |
 | Subline | Poppins 400, 31 px, cream, at most 2 lines. |
-| Scene | Bottom half, full bleed: teal scribble asset, a lavender table in perspective, the hero object, one supporting object, 2 or 3 floating accents (cream / lavender notes or icons, one lime sparkle). |
+| Scene | Bottom half, full bleed: teal scribble asset, a lavender table in perspective (feed) or a 9:16 ground (reels, `references/databro-video-cover-spec.md` section 3.1), the hero object, one supporting object, 2 or 3 floating accents (cream / lavender notes or icons, one lime sparkle). |
 
 | Option | Hero | Use when | Reference |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Reference: `ink-fill/cta/cta-reference.jpg` (from the user), `ink-fill/cta/cta-e
 
 ## 6. Reel and video covers
 
-Every reel / TikTok / Shorts cover uses the same Ink & Fill cover at 9:16 (`<Cover format="reel">`): identical tag, title and subline, the same scene shifted down, the scribble stretched to the bottom, lockup at top 108 / side 100. Title and the hero's key part stay inside **Y 380 to 1500** (3:4 profile crop and feed preview); the table area under it sits behind the platform UI. The reel cover follows the same A / B rotation as carousels. Reference: `ink-fill/covers/reel-cover-option-a.jpg`. Details: `references/databro-video-cover-spec.md`.
+Every reel / TikTok / Shorts cover uses the same Ink & Fill cover at 9:16 (`<Cover format="reel">`): identical tag, title and subline, the same scene shifted down, the scribble stretched to the bottom, lockup at top 108 / side 100, and a short ground under the hero instead of the full-length table (short desk, desk mat, ground shadow; `references/databro-video-cover-spec.md` section 3.1). Title and the hero's key part stay inside **Y 380 to 1500** (3:4 profile crop and feed preview); the table area under it sits behind the platform UI. The reel cover follows the same A / B rotation as carousels. Reference: `ink-fill/covers/reel-cover-option-a.jpg`. Details: `references/databro-video-cover-spec.md`.
 
 ## 7. Building it (starter kit)
 
@@ -100,7 +100,7 @@ Start every carousel or cover from `assets/carousel-starter/` (README inside): c
 |---|---|
 | `src/theme.tsx` | Tokens, fonts, `Lockup`, `Slide`, `Headline`, `Body`, `Hi`. |
 | `src/ink.tsx` | `InkFilters`, `ScribbleBackdrop`, `InkCard`, `InkPill`, `InkDot`, `InkTile`, `InkBadge`, `InkNote`, `InkCodeWindow`. |
-| `src/scene.tsx` | `InkTable`, `InkPhone`, `InkBoard`, `Headphones`, `FloatNote`, `Sparkle`. |
+| `src/scene.tsx` | `InkTable`, `InkPhone`, `InkBoard`, `Headphones`, `FloatNote`, `Sparkle`, and the 9:16 grounds `ShortDesk`, `DeskMat`, `GroundShadow`, `BookStack`, `Mug`, `InkLaptop`. |
 | `src/cover.tsx` | `Cover` (feed 1080x1350 or reel 1080x1920). |
 | `src/cta.tsx` | `CtaSlide` (only the headline is a prop). |
 | `src/tables.tsx` | `GridTable`, `TileTable`, `PaperTable`, `DataFrameTable`, `MetricTable`, `CheckMatrix`. |

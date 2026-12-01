@@ -1,0 +1,9 @@
+{
+  "theme": "JupyterLab Dark",
+  "theme-scrollbars": false,
+  "overrides": {
+    "code-font-size": "17px",
+    "content-font-size1": "17px",
+    "ui-font-size1": "15px"
+  }
+}

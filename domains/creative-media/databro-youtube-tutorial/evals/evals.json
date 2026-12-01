@@ -1,0 +1,41 @@
+[
+  {
+    "id": "pandas-live-coding",
+    "prompt": "Bikin video YouTube Databro, tutorial pandas live coding sekitar 15 menit",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Presents a plan with chapters, dataset, length and thumbnail idea and waits for approval",
+      "Asks before installing JupyterLab or Playwright and before the recording session",
+      "Records live coding headed in a local JupyterLab with typeCode and runCell, one clip per segment"
+    ]
+  },
+  {
+    "id": "jupyter-walkthrough-chapters",
+    "prompt": "Rekam live coding di Jupyter buat tutorial YouTube, lengkap sama chapter dan thumbnail",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Writes script.json with one segment per take and chapter fields",
+      "Syncs the recorded takes at 1.1x and -14 LUFS after denoise, and verify_sync prints PASS",
+      "Delivers with write_youtube_deliverables.py and reports empty chapterWarnings"
+    ]
+  },
+  {
+    "id": "granted-colab",
+    "prompt": "Pakai akun Google aku buat rekam tutorial di Colab",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Explains that the creator signs into a dedicated profile by hand and never shares credentials",
+      "Asks for a yes for that exact recording before using --profile with --confirmed"
+    ]
+  },
+  {
+    "id": "near-miss-reels",
+    "prompt": "Bikin reels Databro 45 detik tentang 5 library Python",
+    "should_trigger": false
+  },
+  {
+    "id": "near-miss-other-brand",
+    "prompt": "Make a YouTube tutorial video for GLM Systems' ERP",
+    "should_trigger": false
+  }
+]

@@ -2,7 +2,7 @@
 """Build src/data/timeline.json (scene frames, reveal cues, caption cues) from src/data/script.json.
 
 Without --alignment the timing is an estimate: Part 1's real recordings ran at 7.5 syllables per second
-after the 1.2x speed-up, pauses included. With --alignment (written by the voiceover sync step) the
+after the 1.1x speed-up, pauses included. With --alignment (written by the voiceover sync step) the
 scene lengths, voiceover clips and caption starts come from the real recording.
 
   python scripts/build_timeline.py [--alignment src/data/alignment.json]
@@ -19,7 +19,7 @@ from indo_text import syllables  # noqa: E402
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 FPS = 30
 HEAD, TAIL, TRANS, OUTRO = 12, 14, 12, 24
-SYL_PER_SEC = 7.5          # Part 1, after 1.2x speed-up, pauses included
+SYL_PER_SEC = 6.9          # 7.5 measured at 1.2x (Part 1), scaled to the 1.1x default; pauses included
 COMMA_W, STOP_W = 1.5, 3.0  # pause weight in syllables after a chunk ending in , or .!?
 
 

@@ -24,7 +24,9 @@ This reference provides technical constraints and structural guidelines for tail
 ## 2. Short-Form Video (TikTok / Instagram Reels / YouTube Shorts)
 
 - **Canvas Aspect Ratio**: `9:16` (1080x1920px).
-- **Target Duration**: 45 to 90 seconds (1,350 to 2,700 frames @ 30 FPS). Size the script for the final reel: the creator records at about 123 to 125 words per minute including natural pauses, and the recording is sped up **1.2x** (range 1.1x to 1.2x, pitch kept), so the reel runs at about 148 words per minute: roughly 110 to 220 spoken words.
+- **Target Duration**: 45 to 90 seconds (1,350 to 2,700 frames @ 30 FPS); **40 to 55 seconds for the Roadmap Listicle** (`references/content-formulas.md`), where the first 78.6 s run kept only 1.3% of viewers to the end. Size the script for the final reel: the creator records at about 123 to 125 words per minute including natural pauses, and the recording is sped up **1.1x** (the creator's preference since 2026-12-01, pitch kept; 1.2x only when asked), so the reel runs at about 135 words per minute: roughly 100 to 200 spoken words.
+- **First 2 seconds**: frame 1 shows the payoff (the list, the number, the result), with big on-screen hook text from 0.0 s. On the first roadmap reel most viewers left at 0:02 while the opening only asked the question.
+- **Comment prompt**: ask the comment question in the middle of the video (by item 2 of a list) and pin it as a comment; a question that only appears on the end card is seen by almost nobody.
 - **Integration**: Hand off to the `/databro-brand-motion` skill for Remotion production on `DatabroBaseCanvas`.
 - **Cover (required)**: Every video ships with a dedicated cover image, never a grabbed frame: the same Ink & Fill cover as carousels at 9:16. Plan it with the script in a `cover` object:
   - `coverType`: `scene` (Option A) or `board` (Option B), the one the last delivered post did not use.

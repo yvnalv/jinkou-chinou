@@ -1,7 +1,8 @@
 /**
  * Generic Databro reel: DatabroBaseCanvas (lockup, handle, captions at Y 1480, voiceover, SFX) around a
  * TransitionSeries of the post's scenes, with the CTA end card over the last scene. Do not edit per
- * post; everything topic-specific lives in src/post.tsx and src/data/.
+ * post; everything topic-specific lives in src/post.tsx and src/data/. `variant` selects the A/B treatment
+ * (src/variant.tsx): post scenes read it from context, sfx() receives it, and B uses zoom-through transitions.
  */
 import React from 'react';
 import { Easing, Sequence } from 'remotion';
@@ -12,23 +13,30 @@ import { DatabroBaseCanvas } from './brand/DatabroBaseCanvas';
 import { timeline } from './timeline';
 import { CtaCard } from './cta-reel';
 import { CTA_DISCLAIMER, CTA_HEADLINE, SCENES, sfx } from './post';
+import { Variant, VariantContext, zoomThrough } from './variant';
+import type { DatabroSoundCue } from './brand/databro.brand';
 
-const presentation = (kind: string) => {
+// sfx() may ignore the variant (older posts declare it with no parameter)
+const sfxFor = sfx as (variant?: Variant) => DatabroSoundCue[];
+
+const presentation = (kind: string, variant: Variant) => {
+  if (variant === 'B') return zoomThrough() as unknown as ReturnType<typeof fade>;
   if (kind === 'slide-from-right') return slide({ direction: 'from-right' });
   if (kind === 'slide-from-bottom') return slide({ direction: 'from-bottom' });
   return fade();
 };
 
-export const Reel: React.FC<{ withCaptions: boolean }> = ({ withCaptions }) => {
+export const Reel: React.FC<{ withCaptions: boolean; variant?: Variant }> = ({ withCaptions, variant = 'A' }) => {
   const T = timeline.transitionFrames;
   const last = timeline.scenes[timeline.scenes.length - 1];
   const voiceoverCues = timeline.scenes.filter((s) => s.clip).map((s) => ({ frame: s.voFrom, src: s.clip as string }));
   return (
+    <VariantContext.Provider value={variant}>
     <DatabroBaseCanvas
       aspectRatio="9:16"
       enableBgm={false}
       captions={withCaptions ? timeline.captions : []}
-      soundCues={sfx()}
+      soundCues={sfxFor(variant)}
       voiceoverCues={voiceoverCues}
       overlay={
         <Sequence from={last.from} durationInFrames={last.durationInFrames}>
@@ -44,7 +52,7 @@ export const Reel: React.FC<{ withCaptions: boolean }> = ({ withCaptions }) => {
             <React.Fragment key={s.id}>
               {i > 0 && (
                 <TransitionSeries.Transition
-                  presentation={presentation(s.transitionIn)}
+                  presentation={presentation(s.transitionIn, variant)}
                   timing={linearTiming({ durationInFrames: T, easing: Easing.inOut(Easing.cubic) })}
                 />
               )}
@@ -56,5 +64,6 @@ export const Reel: React.FC<{ withCaptions: boolean }> = ({ withCaptions }) => {
         })}
       </TransitionSeries>
     </DatabroBaseCanvas>
+    </VariantContext.Provider>
   );
 };

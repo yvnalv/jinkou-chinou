@@ -12,6 +12,7 @@ This skill runs the same way in Claude Code, Google Antigravity (Gemini), and an
 6. **Real data only.** Numbers come from cited sources or runs you executed; illustrative values are labeled "ilustrasi". No real people's photos, no AI-generated images.
 7. **Same folders, same files.** Deliver to the OneDrive structure with the same file set every time (`write_deliverables.py` for reels).
 8. **Be honest in the report.** List what you checked, what passed, and what you did not or could not check.
+9. **Ask before every capture or install.** Walkthrough recordings and live coding drive a real browser: list what will be installed and wait for a yes; ask before each recording session; record the creator's signed-in session only with their yes for that exact recording (`--confirmed`), and never type credentials (`references/walkthrough-capture-guide.md`).
 
 ## 2. Read order
 
@@ -20,6 +21,7 @@ This skill runs the same way in Claude Code, Google Antigravity (Gemini), and an
 | Carousel (4:5) | `SKILL.md` -> `references/databro-ink-fill-style.md` -> `references/databro-tables-and-charts.md` (only if a table or chart) -> `assets/carousel-starter/README.md` -> `assets/carousel-starter/src/example-vector-database.tsx` |
 | Reel / Short with voiceover | `SKILL.md` -> `references/reel-production-guide.md` -> `references/databro-ink-fill-style.md` -> `references/databro-content-and-voiceover-guide.md` (sections 2 and 10) -> `assets/reel-starter/README.md` -> `assets/reel-starter/src/example-face-recognition.tsx` |
 | Cover only | `SKILL.md` -> `references/databro-video-cover-spec.md` -> `references/databro-ink-fill-style.md` (sections 3 and 6) |
+| Walkthrough reel (real screen capture) | the reel row above, then `references/walkthrough-capture-guide.md` |
 
 ## 3. Checks (run them, paste the result)
 
@@ -31,6 +33,7 @@ This skill runs the same way in Claude Code, Google Antigravity (Gemini), and an
 | Caption sync (reels) | `<venv python> scripts/verify_sync.py out/reel.mp4` | prints PASS |
 | Cover rotation | read `coverType` in the newest `content-spec.json` under `OneDrive\03. Databro\Contents\Instagram\Feed\` and `Reels\` | the other option is used |
 | Delivery files | `write_deliverables.py` (reels) | prints `"dashViolations": []` |
+| Capture clips (walkthrough reels) | `ffprobe -show_entries stream=width,height,pix_fmt,color_range` on each `public/capture/*.mp4` | `1200x1360`, `yuv420p`, `tv` |
 
 ## 4. When the agent lacks a capability
 

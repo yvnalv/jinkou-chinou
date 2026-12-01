@@ -1,0 +1,34 @@
+name: databro-youtube-tutorial
+version: 0.1.0
+description: >
+  Databro 16:9 YouTube tutorials (8 to 30 min) built from headed live-coding captures in a local JupyterLab plus the creator's recorded voiceover.
+domain: creative-media
+type: specialized
+extends: the-motion-designer
+requires:
+  - python>=3.10
+  - node>=18 (youtube-starter)
+  - torch, torchaudio, transformers, numpy (voiceover sync and denoise, in a separate venv)
+  - playwright 1.65.1 (npm, in the project's capture/ folder only)
+  - jupyterlab 4 (in its own venv, installed only after the creator agrees)
+tags: [databro, youtube, tutorial, live-coding, jupyterlab, playwright, remotion, 16x9]
+
+# --- Skill-specific policy ---
+gates: [plan, script, environment-and-installs, every-recording-session, review-stills]
+length_minutes:
+  one_skill: [8, 15]
+  small_project: [15, 30]
+voiceover:
+  speed: 1.1
+  loudness_lufs: -14
+  denoise: true
+capture:
+  environment: local-jupyterlab
+  headed: true
+  geometry: 1280x720 at 1.5x (1920x1080 frames)
+  granted_session_requires: [creator-signs-in-by-hand, explicit-yes, --confirmed]
+youtube:
+  end_screen_seconds: 12
+  chapters: {first_at: "0:00", min_count: 3, min_seconds: 10}
+  thumbnail: 1280x720
+delivery_folder: "OneDrive/03. Databro/Contents/YouTube/[YYMMDD] <Judul>"

@@ -40,7 +40,9 @@ def spell_number(tok: str) -> str:
 # code identifiers read aloud as separate words
 _SAY = {"gridsearchcv": "grid search si vi", "pca": "pi si ei", "x": "kali", "dataset": "data set", "tunedthresholdclassifiercv": "tuned threshold classifier cv", "f1": "ef wan", "f2": "ef tu", "f1nya": "ef wan nya",
         "fbeta": "ef beta", "pr": "pi ar", "roc": "ar o si", "auc": "a yu si", "vs": "versus",
-        "precisionrecalldisplay": "precision recall display"}
+        "precisionrecalldisplay": "precision recall display",
+        # AI engineer repos reel
+        "ai": "ei ai", "llm": "el el em", "llms": "el el ems", "gpt": "ji pi ti", "github": "git hab", "linkedin": "linked in"}
 
 
 def spoken(text: str) -> str:

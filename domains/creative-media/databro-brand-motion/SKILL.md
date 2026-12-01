@@ -1,8 +1,8 @@
 ---
 name: databro-brand-motion
-description: "Databro Studio (@databroid / @databro.id) brand motion skill extending the-motion-designer. Applies Databro's visual identity to Remotion videos, 4:5 carousels, and covers: #121212 canvas, white body, #BB86FC lavender headlines, #03DAC6 teal and #C1FF72 lime accents, the Ink & Fill illustration standard for every visual (filled shapes with thick ink edges and a hand-drawn wobble, icons inside shapes, the hand-made teal scribble backdrop, never outline-only shapes), two rotating cover options (scene, board) for carousels and reels, a fixed asset-based CTA end slide, tested carousel and reel starters with recorded-voiceover sync, React Icons, the top-left Databro lockup and @databro.id, captions locked at Y=1480px, zero em-dashes, CapCut transitions, and a calibrated voiceover with synced captions. Every video ships a matching cover. Use when the user selects the Databro brand in the-motion-designer or invokes /databro-brand-motion. Never mix with GLM or other brands."
+description: "Databro Studio (@databroid / @databro.id) brand motion skill extending the-motion-designer. Applies Databro's identity to Remotion videos, 4:5 carousels, and covers: #121212 canvas, #BB86FC lavender headlines, #03DAC6 teal and #C1FF72 lime accents, the Ink & Fill standard (filled shapes, thick ink edges, hand-drawn wobble, icons inside shapes, the hand-made teal scribble backdrop), rotating cover options with 9:16 grounds, a fixed asset-based CTA, tested carousel and reel starters with recorded-voiceover sync (denoise, 1.1x, -14 LUFS), and walkthrough reels from real screen captures: headed Playwright recording of websites (signed out, or the creator's granted session only after asking), auto-zoom on clicks, highlights and callouts on the spoken words, A/B variants. React Icons, lockup and @databro.id, captions at Y=1480px, zero em-dashes. Every video ships a cover. Use when the user selects Databro in the-motion-designer or invokes /databro-brand-motion. Never mix with GLM or other brands."
 metadata:
-  version: 0.10.0
+  version: 0.11.0
 ---
 
 # Databro Brand Motion : `@databroid` Visual Identity and Base Content Canvas
@@ -30,6 +30,7 @@ This skill must give the same result in Claude Code, Google Antigravity, or any 
 4. Run every scripted check (`scripts/check_text.py`, typecheck, `verify_sync.py` for reels) and report the actual output.
 5. Open every rendered image; if your agent cannot view images, ask the user to review before continuing.
 6. Report what passed and what was not checked.
+7. Ask before every install and before every capture session; record the creator's signed-in session only with their yes for that recording (`references/walkthrough-capture-guide.md`, section 2).
 
 ---
 
@@ -56,7 +57,8 @@ Setiap video atau slide Databro dikonsumsi bersamaan oleh pemula dan engineer se
 
 * Generating TikTok, Instagram Reels, YouTube Shorts, `4:5` Feed, or `16:9` educational data science / AI motion videos for **Databro Studio (`@databroid`)**.
 * Designing Databro `4:5` carousels (covers, inner slides, CTA end slide) and reel / video covers in the **Ink & Fill** style.
-* Building a Databro reel with the creator's recorded voiceover from `assets/reel-starter/` (sync, render, verify, deliver).
+* Building a Databro reel with the creator's recorded voiceover from `assets/reel-starter/` (denoise, sync, render, verify, deliver).
+* Building a **walkthrough reel from real screen captures** (a search typed live, a repo or site opened, the camera zooming to the proof, highlights and callouts on the spoken words), including an A/B pair of reels from one voiceover: `references/walkthrough-capture-guide.md` and `assets/reel-starter/capture/`.
 * When the user selects **Databro** during Step 1 of `the-motion-designer`'s Pre-Generation Option Wizard or invokes `/databro-brand-motion`.
 
 Do not use it for: any non-Databro brand (such as GLM or neutral client projects), or generating designs without user request.
@@ -156,8 +158,8 @@ Paths are relative to this skill's base directory.
 | `assets/carousel-starter/src/Root.tsx` | Registers `Slide01`..`SlideNN` (1080x1350) and `ReelCover` (1080x1920). |
 | `assets/carousel-starter/src/theme.tsx` | Tokens, fonts, `Lockup`, `Slide`, `Headline`, `Body`, `Hi`. |
 | `assets/carousel-starter/src/ink.tsx` | Ink & Fill kit: wobble filters, scribble backdrop, `InkCard`, `InkPill`, `InkDot`, `InkTile`, `InkBadge`, `InkNote`, `InkCodeWindow`. |
-| `assets/carousel-starter/src/scene.tsx` | Cover scene pieces: `InkTable`, `InkPhone`, `InkBoard`, `Headphones`, `FloatNote`, `Sparkle`. |
-| `assets/carousel-starter/src/cover.tsx` | `Cover` template: tag, lavender topic, cream lines, subline, scene; `format` feed or reel. |
+| `assets/carousel-starter/src/scene.tsx` | Cover scene pieces: `InkTable`, `InkPhone`, `InkBoard`, `Headphones`, `FloatNote`, `Sparkle`, and the 9:16 grounds `ShortDesk`, `DeskMat`, `GroundShadow`, `BookStack`, `Mug` with the `InkLaptop` hero. |
+| `assets/carousel-starter/src/cover.tsx` | `Cover` template: tag, lavender topic, cream lines (or a custom `title`), subline, scene; `format` feed or reel. |
 | `assets/carousel-starter/src/cta.tsx` | `CtaSlide`: fixed CTA end slide, headline prop only. |
 | `assets/carousel-starter/src/tables.tsx` | Six table components (Grid, Tile, Paper, DataFrame, Metric, Check matrix). |
 | `assets/carousel-starter/src/charts.tsx` | Chart kit for fifteen chart types with post-scale specs, color jobs, `pearson()`, `rocAuc()`. |
@@ -174,9 +176,11 @@ Paths are relative to this skill's base directory.
 | `assets/reel-starter/tsconfig.json` | TypeScript config. |
 | `assets/reel-starter/remotion.config.ts` | JPEG frames, overwrite output. |
 | `assets/reel-starter/src/index.ts` | Entry point. |
-| `assets/reel-starter/src/Root.tsx` | Registers `Reel`, `ReelNoCC` (1080x1920) and the `ReelCover` still. |
+| `assets/reel-starter/src/Root.tsx` | Registers `Reel` (version A), `ReelNoCC`, `ReelB` (version B of an A/B test) at 1080x1920 and the `ReelCover` still. |
 | `assets/reel-starter/src/fonts.ts` | Caption and lockup fonts. |
-| `assets/reel-starter/src/Reel.tsx` | Generic reel: base canvas, TransitionSeries of the post's scenes, voiceover clips, SFX, CTA overlay. Not edited per post. |
+| `assets/reel-starter/src/Reel.tsx` | Generic reel: base canvas, TransitionSeries of the post's scenes, voiceover clips, SFX, CTA overlay; `variant` A/B (B uses zoom-through transitions). Not edited per post. |
+| `assets/reel-starter/src/variant.tsx` | `VariantContext`, `useVariant()` and the `zoomThrough()` transition for A/B versions of one reel. |
+| `assets/reel-starter/src/capture/CaptureView.tsx` | Real-capture player: `seg(f0, f1, t0, t1)` segments, auto-zoom from the event log, click rings, `MarkBox`, `frameAtClipTime()`; see `references/walkthrough-capture-guide.md` section 7. |
 | `assets/reel-starter/src/post.tsx` | The reel being built (`SCENES`, `sfx`, `CTA_HEADLINE`, `CTA_DISCLAIMER`, `PostCover`); re-exports the example until replaced. |
 | `assets/reel-starter/src/example-face-recognition.tsx` | Approved reference reel (Studi Kasus, 9 scenes, rail, topic illustration, SFX, Option A reel cover). Copy patterns from it. |
 | `assets/reel-starter/src/kit.tsx` | Reel kit: `Pop`, `SceneTitle`, `Lime`, `Pill`, `Card`, `Arrow`, `FaceIllo` (geometric person), `ScanBrackets`, `PixelGrid`, `Rail`, motion hooks. |
@@ -184,8 +188,8 @@ Paths are relative to this skill's base directory.
 | `assets/reel-starter/src/timeline.ts` | Timeline types and `cue(sceneId, key)` for reveals on spoken words. |
 | `assets/reel-starter/src/theme.tsx` | Same tokens, fonts and text components as the carousel starter. |
 | `assets/reel-starter/src/ink.tsx` | Same Ink & Fill kit as the carousel starter. |
-| `assets/reel-starter/src/scene.tsx` | Same cover scene pieces as the carousel starter. |
-| `assets/reel-starter/src/cover.tsx` | Same `Cover` template; reels use `format="reel"`. |
+| `assets/reel-starter/src/scene.tsx` | Same cover scene pieces as the carousel starter (including the 9:16 grounds). |
+| `assets/reel-starter/src/cover.tsx` | Same `Cover` template; reels use `format="reel"` and often a short custom `title`. |
 | `assets/reel-starter/src/brand/DatabroBaseCanvas.tsx` | Base canvas with the full-frame `overlay` slot used by the CTA card. |
 | `assets/reel-starter/src/brand/DatabroCaptions.tsx` | Captions locked at Y 1480. |
 | `assets/reel-starter/src/brand/DatabroLogoLockup.tsx` | Lockup top-left and `@databro.id` top-right. |
@@ -197,11 +201,21 @@ Paths are relative to this skill's base directory.
 | `assets/reel-starter/scripts/prepare_takes.py` | `python scripts/prepare_takes.py "<voiceover folder>"`: orders takes by file number, skips false starts, writes `vo/raw/` and `vo/takes.json`. |
 | `assets/reel-starter/scripts/transcribe.py` | `python scripts/transcribe.py`: whisper.cpp text per take (words only, never timing). |
 | `assets/reel-starter/scripts/indo_text.py` | Spoken spelling of numbers and terms for alignment (`_SAY` map). |
-| `assets/reel-starter/scripts/sync_voiceover.py` | `<venv python> scripts/sync_voiceover.py`: forced alignment, pause trim, 1.2x, -16 LUFS, `alignment.json`. |
+| `assets/reel-starter/scripts/denoise.py` | `<venv python> scripts/denoise.py`: removes steady fan / AC noise from the prepared takes (spectral gating), keeps originals, prints the noise floor before and after; run after `prepare_takes.py`. |
+| `assets/reel-starter/scripts/score_variants.py` | `<venv python> scripts/score_variants.py variants.json`: which wording was actually spoken in a take (forced-alignment score). |
+| `assets/reel-starter/scripts/sync_voiceover.py` | `<venv python> scripts/sync_voiceover.py`: forced alignment, pause trim, 1.1x (`--speed`), -14 LUFS (`--lufs`), `alignment.json`. |
 | `assets/reel-starter/scripts/build_timeline.py` | `python scripts/build_timeline.py [--alignment src/data/alignment.json]`: scene, cue and caption frames. |
 | `assets/reel-starter/scripts/verify_sync.py` | `<venv python> scripts/verify_sync.py out/reel.mp4`: caption offsets on the final MP4; exit 0 only on PASS. |
 | `assets/reel-starter/scripts/stills.mjs` | `node scripts/stills.mjs [frames]`: cover plus one review frame per scene into `out/review/`. |
-| `assets/reel-starter/scripts/write_deliverables.py` | Copies renders and writes `caption.txt`, `voiceover-script.md`, `reels-script.txt`, `content-spec.json`, `captions.srt` to the delivery folder. |
+| `assets/reel-starter/scripts/review.mjs` | `node scripts/review.mjs [A] [B]`: cover plus two review frames per scene for each A/B variant. |
+| `assets/reel-starter/scripts/make_sfx.py` | `<venv python> scripts/make_sfx.py`: regenerates the riser, impact and swish SFX (deterministic). |
+| `assets/reel-starter/scripts/write_deliverables.py` | Copies the captioned render (`--with-nocc` adds the no-caption one, `--extra-video NAME=out/file.mp4` an A/B variant) and writes `caption.txt`, `voiceover-script.md`, `reels-script.txt`, `content-spec.json`, `captions.srt` to the delivery folder. |
+| `assets/reel-starter/capture/package.json` | The capture kit's own npm project (Playwright 1.65.1 pinned); `npm install` here, never in a shared `node_modules`. |
+| `assets/reel-starter/capture/record.mjs` | `node record.mjs <scene ids>`: headed recording per scene (frames, `events.json`, MP4); `--headless` dry runs; `--login --profile <dir>` lets the creator sign in by hand; `--profile <dir> --confirmed` records the granted session. |
+| `assets/reel-starter/capture/director.mjs` | Cursor, typing, clicks, eased scrolls, text selection, marks and the event log; injects the Databro cursor and click ripple. |
+| `assets/reel-starter/capture/scenes.mjs` | Example scenes (GitHub search, open repo, stars, README marks, Code button) and helpers to copy per reel. |
+| `assets/reel-starter/capture/assemble.mjs` | `node assemble.mjs <ids>`: frames to a 30 fps CFR, TV-range `yuv420p` MP4 using each frame's timestamp. |
+| `assets/reel-starter/capture/sheet.mjs` | `node sheet.mjs <prefix> <png...>`: contact sheets (3 x 2) of review PNGs. |
 | `assets/reel-starter/public/databro-avatar.jpg` | Avatar for the cover lockup. |
 | `assets/reel-starter/public/teal-scribble.png` | Teal scribble backdrop for the reel cover (brand asset, never redrawn). |
 | `assets/reel-starter/public/cta-chevrons.png` | CTA overlay: glitch chevrons. |
@@ -214,18 +228,22 @@ Paths are relative to this skill's base directory.
 | `assets/reel-starter/public/brand-kit/audio/sfx/pop-up.wav` | SFX: pop on reveals. |
 | `assets/reel-starter/public/brand-kit/audio/sfx/progress-ticks.wav` | SFX: ticks while counters and grids fill. |
 | `assets/reel-starter/public/brand-kit/audio/sfx/whoosh-transition.wav` | SFX: scene transitions. |
+| `assets/reel-starter/public/sfx/riser.wav` | SFX: 1.5 s riser into the payoff word. |
+| `assets/reel-starter/public/sfx/impact.wav` | SFX: impact hit on the payoff word. |
+| `assets/reel-starter/public/sfx/swish.wav` | SFX: zoom moves and capture cuts. |
 | `assets/databro-avatar.jpg` | Official circular warm cream illustrated avatar asset. |
 | `assets/databro.brand.starter.ts` | Isolated TypeScript brand tokens, color palette, and canvas presets. |
 | `assets/generate_databro_cloned_vo.starter.py` | Generating each scene voiceover and caption timings. |
 | `references/model-agnostic-operating-guide.md` | Open first when running in any agent or with any model: the operating contract, read order per task, the checks to run, fallbacks for missing capabilities, tips for smaller models, the handoff prompt. |
+| `references/walkthrough-capture-guide.md` | Building a reel from real screen captures: when to use, consent and signed-out vs granted sessions, setup, recording geometry, writing scenes with the Director, recording, editing segments to the spoken cues, layouts A and B, SFX map, the roadmap listicle shape, checks and pitfalls. |
 | `references/reel-production-guide.md` | Building any 9:16 reel with the reel starter: stages and gates, one-time tool setup (venv, aligner, whisper, env vars), `script.json`, scene design at 9:16, visual review checklist, voiceover sync, render, verify, deliver, troubleshooting. |
 | `scripts/check_text.py` | `python <skill-dir>/scripts/check_text.py <paths>`: lint for em / en dashes and lo / lu / loe / gue, plus caption chunk length; run before every delivery (exit 1 on errors). |
 | `references/databro-brand-assets-checklist.md` | Actionable tracking checklist for all Databro brand kit assets. |
 | `references/databro-brand-guidelines.md` | Full brand guidelines, extracted color palette, and React Icons rules. |
 | `references/databro-ink-fill-style.md` | Open before designing anything visual: the Ink & Fill rule, color roles, cover options and rotation, inner-slide patterns, CTA end slide, reel covers, starter usage, gotchas, checklist. |
 | `references/databro-tables-and-charts.md` | Open before putting a table or chart on a slide: placement, 6 table styles by content, 15 chart types by question, specs, color jobs and the palette check, honest numbers, checklist. |
-| `references/databro-content-and-voiceover-guide.md` | Writing or reviewing any voiceover script, or syncing the creator's recorded voiceover: content archetypes, the storytelling script rules (2 to 3 second hook, story arc, spoken rhythm, AI-ish patterns), pacing, Closed Caption chunking at breath groups, and the recorded-voiceover speed (1.2x) and sync workflow. |
-| `references/databro-video-cover-spec.md` | Planning or rendering the cover of any Reels / TikTok / Shorts / YouTube video: Ink & Fill at 9:16, safe area, option rotation, checklist. |
+| `references/databro-content-and-voiceover-guide.md` | Writing or reviewing any voiceover script, or syncing the creator's recorded voiceover: content archetypes, the storytelling script rules (2 to 3 second hook, story arc, spoken rhythm, AI-ish patterns), pacing, Closed Caption chunking at breath groups, and the recorded-voiceover speed (1.1x), denoise and sync workflow. |
+| `references/databro-video-cover-spec.md` | Planning or rendering the cover of any Reels / TikTok / Shorts / YouTube video: Ink & Fill at 9:16, short question titles, the five 9:16 grounds, safe area, option rotation, checklist. |
 
 ---
 
@@ -239,7 +257,7 @@ Paths are relative to this skill's base directory.
 * Confirm which **Content Archetype** to build:
   - **1. Step-by-Step Technical Tutorial** (`code-walkthrough`, `60s`)
   - **2. Data Science / AI Concept Explainer** (`concept-theory`, `45s`)
-  - **3. Tool / Library Listicle** (`tool-listicle`, `45s`)
+  - **3. Tool / Library Listicle** (`tool-listicle`, `45s`; as a roadmap of resources with real captures, 40 to 55 s: `references/walkthrough-capture-guide.md` section 10)
   - **4. Product / Feature Launch Reel** (`launch-showcase`, `15s`)
   - **5. Career / Opinion Editorial** (`opinion-editorial`, `30s`)
 * Confirm duration, aspect ratio (`9:16`, `4:5`, `1:1`, `16:9`), and voiceover mode.
@@ -272,11 +290,12 @@ Paths are relative to this skill's base directory.
 * Master audio calibration fundamental frequency $F_0 \approx 86\text{--}90$ Hz (warm baritone).
 * Edge-TTS: Voice `id-ID-ArdiNeural`, pitch `"-4Hz"`, rate `"-2%"`.
 * Buffer rules: Head Delay = 10-12 frames, Tail Delay = 12-14 frames, Outro Hold = 24 frames.
-* **Creator-recorded voiceover (default)**: speed the recording up **1.2x** (range 1.1x to 1.2x) with ffmpeg `atempo` so the pitch is unchanged; natural pace about 123 wpm becomes about 148 wpm. Captions follow the spoken words and are re-timed by forced alignment. Workflow and checks: `references/databro-content-and-voiceover-guide.md`, section 10; the scripts that do it are in `assets/reel-starter/scripts/`, and the step-by-step procedure with tool setup is `references/reel-production-guide.md`.
+* **Creator-recorded voiceover (default)**: denoise the takes (`denoise.py`), then speed the recording up **1.1x** (the creator's preference since 2026-12-01; 1.2x only when asked) with ffmpeg `atempo` so the pitch is unchanged (natural pace about 123 wpm becomes about 135 wpm), and normalize to **-14 LUFS** so the voice is loud and clear. Captions follow the spoken words and are re-timed by forced alignment. Workflow and checks: `references/databro-content-and-voiceover-guide.md`, section 10; the scripts that do it are in `assets/reel-starter/scripts/`, and the step-by-step procedure with tool setup is `references/reel-production-guide.md`.
 
 ### 8. Every Video Ships a Cover
 * For every Reels, TikTok, Shorts, feed video, or YouTube deliverable, also design and render a dedicated **cover image** (`cover.png`, same size as the video). Never rely on a frame grabbed from the video: mid-animation frames and burned-in captions look unfinished in the profile grid.
 * Build it with the Ink & Fill `Cover` template (`assets/carousel-starter/src/cover.tsx`, `format="reel"`): lockup + `@databro.id`, **no captions**, outlined teal tag, lavender topic + cream title, subline, and an Option A scene or Option B board on the teal scribble asset, rotated with the previous post.
+* On `9:16`, stand the hero on one of the five 9:16 grounds (short desk, ground shadow, big hero, desk mat, dark desk), never the full-length table, and prefer a short question title (`references/databro-video-cover-spec.md` section 3.1).
 * On `9:16`, keep the title and the hero's key part inside **Y 380 to 1500** so the 3:4 profile-grid crop and the 4:5 feed preview stay readable. Check both the full frame and the 3:4 crop before delivering.
 * Render it as a still and deliver `cover.png` next to the video files with `coverType` in the content spec. Details and checklist: `references/databro-video-cover-spec.md`.
 
@@ -294,6 +313,11 @@ Paths are relative to this skill's base directory.
 ### 11. Fixed CTA End Slide
 * The last carousel slide is `CtaSlide` built from `cta-chevrons.png`, `cta-avatar-glow.png`, `cta-grid.png` (never redrawn), with the fixed engagement row. Only the headline changes: a topic question or share invitation, at most 2 lines.
 
+### 12. Real Screen Captures Need Consent
+* Walkthrough reels record a real browser. Ask before installing anything and before every recording session; record **headed** so the creator can watch.
+* Default to a fresh **signed-out** browser for public pages. Record the creator's signed-in session only in a dedicated profile they signed into by hand, and only after their yes for that recording (`record.mjs --profile <dir> --confirmed`). Never type credentials or click account actions unasked; crop out any account details that show.
+* Build capture scenes with `assets/reel-starter/capture/` and `src/capture/CaptureView.tsx`, and land every highlight on its spoken cue: `references/walkthrough-capture-guide.md`.
+
 ---
 
 ## Definition of Done
@@ -308,7 +332,9 @@ Paths are relative to this skill's base directory.
 * Every rendered slide or cover was opened and checked against `assets/brand-kit/references/ink-fill/` before delivery.
 * Zero em-dashes across all text.
 * The voiceover script reads as a story: hook within the first 2 to 3 seconds (9 words or fewer), flowing sentences, and caption chunks cut at breath groups.
-* A recorded voiceover is sped up 1.2x (unless the user chose otherwise) with pitch kept, and captions are re-timed to it and checked on the final MP4.
+* A recorded voiceover is denoised, sped up 1.1x (unless the user chose otherwise) with pitch kept, normalized to -14 LUFS, and captions are re-timed to it and checked on the final MP4.
+* The delivery holds the captioned video (no-caption render only when asked); A/B variants are delivered with `--extra-video`.
+* Walkthrough reels: installs and every recording session were approved by the creator; capture clips are 1200x1360 TV-range `yuv420p`; no account details are visible.
 * A matching `cover.png` was rendered for the video (Ink & Fill `Cover` at the video's size, no captions, safe area checked in the 3:4 crop) and delivered next to the video.
 * The project type-checks (`npx tsc --noEmit`) and still images render accurately.
 * `python <skill-dir>/scripts/check_text.py` on the project `src/` and the delivery folder reports 0 errors.

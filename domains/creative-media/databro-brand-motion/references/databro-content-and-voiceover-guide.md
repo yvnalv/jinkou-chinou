@@ -172,21 +172,22 @@ python <skill-dir>/assets/generate_databro_cloned_vo.starter.py --text-file vo/s
 
 Most Databro reels use the creator's own recorded voice instead of a cloned or TTS voice. The video is first built with captions timed to an estimate, then re-timed to the real recording.
 
-### Speed preference (default 1.2x)
-- **Speed the recorded voice up 1.2x** (accepted range 1.1x to 1.2x; use 1.2x unless the user asks otherwise). The creator's natural pace is about **123 words per minute including pauses** (measured on the "Apa itu AI Engineering?" reel, 2026-11-12); at 1.2x it becomes about **148 wpm**, a normal reels pace.
+### Speed preference (default 1.1x)
+- **Speed the recorded voice up 1.1x** (the creator's preference since 2026-12-01; reels until 2026-11-30 used 1.2x; use 1.2x only when asked). The creator's natural pace is about **123 words per minute including pauses** (measured on the "Apa itu AI Engineering?" reel, 2026-11-12); at 1.1x it becomes about **135 wpm**.
 - Use ffmpeg `atempo` so the **pitch stays the same** (verify: median F0 before and after should be within a few Hz; on "Gimana Token AI Dihitung?" it moved 96 -> 98 Hz).
-- Size scripts for the final video: about 148 spoken words per minute, so a 45 to 90 second reel holds about 110 to 220 words.
+- Size scripts for the final video: about 135 spoken words per minute, so a 45 to 90 second reel holds about 100 to 200 words (a 40 to 55 second roadmap listicle about 90 to 125).
 
 ### Sync workflow
+0. **Denoise first**: the creator's room has a steady fan hum. `scripts/denoise.py` removes it by spectral gating (noise profile from the quietest frames of each take, soft mask smoothed over time and frequency, about -20 dB on the noise, high-pass under 75 Hz) before anything else, because the loudness boost would raise the hum too. Remotion's ffmpeg has no `afftdn`, so this is numpy.
 1. **One take per scene** from the creator, saved in the reel's `voiceover/` folder. Near-silent takes (peak below about -40 dBFS) are false starts and are skipped.
 2. **Transcribe** each take only to learn what was actually said (whisper.cpp through `@remotion/install-whisper-cpp`, model `small`, language `id`). Its word timestamps are unreliable (pauses get swallowed), so never time captions from it.
 3. Write the **corrected transcript** per scene: fix mishearings by hand (Claude, Llama, LinkedIn, GPT-4o, prompt caching, Databro) and keep the creator's real wording where it differs from the script. Captions follow the spoken words.
 4. **Forced-align** the corrected transcript to each take with the MMS-300m forced aligner (`torchaudio.functional.forced_align`; weights from the Hugging Face mirror `MahmoudAshraf/mms-300m-1130-forced-aligner`, because the torchaudio download host serves an expired certificate). Spell digits the way they were spoken for alignment only ("3" -> "tiga", "2025" -> "dua ribu dua puluh lima").
-5. **Edit the audio**: trim silence before and after speech (0.10 s pre-roll, 0.25 s post-roll), shorten only pauses longer than 0.9 s to 0.6 s (cut in the middle of the silence with 15 ms fades), then `atempo=1.2` and `loudnorm=I=-16:TP=-1.5:LRA=11`. No BGM under the voice; keep SFX quiet (volume 0.2 to 0.4).
+5. **Edit the audio**: trim silence before and after speech (0.10 s pre-roll, 0.25 s post-roll), shorten only pauses longer than 0.9 s to 0.6 s (cut in the middle of the silence with 15 ms fades), then `atempo=1.1` and `loudnorm=I=-14:TP=-1.0:LRA=11` (loud and clear at the usual Reels/TikTok level; the first reel at -14 measured -14.75 LUFS integrated with peaks at -2.4 dBTP after mixing). No BGM under the voice; keep SFX quiet (volume 0.2 to 0.4).
 6. **Re-time**: word times map through the edit, then divide by the speed. Scene duration = head delay (12) + sped-up clip + tail delay (14), plus the 24-frame outro hold on the last scene. Captions start on the first word of each chunk.
 7. **Verify on the final MP4**: extract its audio and compare caption starts with voice onsets after pauses; aim for a mean offset under 0.1 s. Spot-check frames at the key spoken words to confirm reveals still land.
 
-The Remotion bundled ffmpeg has `atempo` and `loudnorm`, but not `highpass` or `volumedetect`; measure loudness and pauses from the decoded samples instead.
+The Remotion bundled ffmpeg has `atempo`, `loudnorm`, `scale` and `format`, but not `highpass`, `afftdn`, `fps` or `volumedetect`; measure loudness and pauses from the decoded samples, and denoise with `scripts/denoise.py`.
 
 ## 11. Prompt Examples for `/databro-brand-motion`
 

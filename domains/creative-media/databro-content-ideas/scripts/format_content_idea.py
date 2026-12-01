@@ -7,6 +7,9 @@ must carry an Ink & Fill `cover` plan {"coverType" (scene|board), "tag", "topic"
 [{"beat", "voiceover", "visual"}] whose first sentence (the hook) is at most 9 words.
 Every idea is also linted for AI-ish writing (stacked short sentences, colon reveals,
 stock phrases); findings are reported as `styleWarnings` and should be zero before handover.
+Ideas that declare a proven `formula` (for now "roadmap-listicle", see
+references/content-formulas.md) are also checked against that formula's measured targets
+(length, setup length, an early comment question); findings are `formulaWarnings`.
 """
 
 import argparse
@@ -66,7 +69,7 @@ def validate_cover(data: dict) -> list[str]:
 
 HOOK_MAX_WORDS = 9
 SPOKEN_WPM = 125  # measured Databro talent pace: 123 wpm including natural pauses (2026-11-12 reel)
-VO_SPEED = 1.2  # creator preference: the recorded voice is sped up 1.2x in the final reel (about 148 wpm)
+VO_SPEED = 1.1  # creator preference since 2026-12-01: the recorded voice is sped up 1.1x in the final reel (about 135 wpm)
 STORY_BEATS = ("hook", "setup", "discovery", "payoff", "takeaway", "cta")
 STOCK_PHRASES = (
     "di era digital", "mari kita bahas", "tahukah kamu", "semoga bermanfaat", "game changer",
@@ -148,6 +151,47 @@ def style_warnings(data: dict) -> list[str]:
         if not 40 <= secs <= 90:
             warnings.append(f"script: final reel about {secs:.0f} s ({SPOKEN_WPM} wpm recorded, {VO_SPEED}x speed); reels work best at 45 to 90 s.")
     return warnings
+
+
+# --- Proven formulas (references/content-formulas.md) ----------------------------------
+
+FORMULAS = ("roadmap-listicle",)
+ROADMAP_SECONDS = (40, 55)      # target final-reel length; the 78.6 s first run kept only 1.3% to the end
+ROADMAP_SETUP_MAX = 4.5         # seconds of setup before item 1 (the first run spent 13 s here)
+
+
+def beat_seconds(text: str) -> float:
+    return word_count(text) / SPOKEN_WPM * 60 / VO_SPEED
+
+
+def formula_warnings(data: dict) -> list[str]:
+    """Check an idea against the measured targets of the formula it declares."""
+    formula = str(data.get("formula", "")).strip()
+    if not formula:
+        return []
+    if formula not in FORMULAS:
+        return [f"formula '{formula}' is unknown; use one of {', '.join(FORMULAS)} or leave it out."]
+    script = data.get("script") if isinstance(data.get("script"), list) else []
+    script = [s for s in script if isinstance(s, dict)]
+    if not script:
+        return []
+    out = []
+    secs = sum(beat_seconds(s.get("voiceover", "")) for s in script)
+    lo, hi = ROADMAP_SECONDS
+    if not lo <= secs <= hi:
+        out.append(f"roadmap-listicle: final reel about {secs:.0f} s; aim for {lo} to {hi} s (cut the setup and keep each item to one proof).")
+    setup = sum(beat_seconds(s.get("voiceover", "")) for s in script if str(s.get("beat", "")).lower() == "setup")
+    if setup > ROADMAP_SETUP_MAX:
+        out.append(f"roadmap-listicle: setup runs about {setup:.1f} s; keep it under {ROADMAP_SETUP_MAX} s (one cited fact + one pain).")
+    middle = [s for s in script[1:] if str(s.get("beat", "")).lower() not in ("cta",)]
+    if not any("?" in str(s.get("voiceover", "")) for s in middle[:4]):
+        out.append("roadmap-listicle: no comment question before the CTA; ask one by item 2 (most viewers never reach the end card).")
+    hook_visual = str(script[0].get("visual", "")).lower()
+    if not any(k in hook_visual for k in ("frame 1", "first frame", "frame pertama")) or "empty" in hook_visual:
+        out.append("roadmap-listicle: the hook visual should show the payoff in the first frame (the full list), not an empty title card.")
+    if not data.get("commentPrompt"):
+        out.append("roadmap-listicle: add 'commentPrompt' (the pinned comment / early question).")
+    return out
 
 
 def recording_seconds(data: dict) -> float | None:
@@ -386,6 +430,7 @@ def main():
         "script_seconds": script_seconds(data),
         "recording_seconds": recording_seconds(data),
         "styleWarnings": style_warnings(data),
+        "formulaWarnings": formula_warnings(data),
     }
 
     if args.json:
@@ -394,6 +439,8 @@ def main():
         print(f"Successfully formatted Databro content idea -> {out_path}")
         for w in res["styleWarnings"]:
             print(f"  style warning: {w}")
+        for w in res["formulaWarnings"]:
+            print(f"  formula warning: {w}")
 
 
 if __name__ == "__main__":

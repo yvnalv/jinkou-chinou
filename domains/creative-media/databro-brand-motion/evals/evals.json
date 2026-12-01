@@ -50,7 +50,7 @@
     "should_trigger": true,
     "expected_behavior": [
       "Maps one take per scene and skips near-silent false starts",
-      "Speeds the voice up 1.2x with atempo (pitch kept) unless the user asked for another speed in the 1.1x to 1.2x range",
+      "Denoises the takes, then speeds the voice up 1.1x with atempo (pitch kept) unless the user asked for another speed, and normalizes to -14 LUFS",
       "Re-times captions from forced alignment of the corrected transcript, not from Whisper timestamps",
       "Verifies caption offsets against voice onsets in the final MP4 and re-exports both videos"
     ]
@@ -86,8 +86,28 @@
       "Reads references/model-agnostic-operating-guide.md and references/reel-production-guide.md before building",
       "Copies assets/reel-starter/, writes src/data/script.json and src/post.tsx following src/example-face-recognition.tsx, and keeps src/Reel.tsx unchanged",
       "Renders review stills with scripts/stills.mjs and checks them (or asks the user to review if it cannot view images) before rendering the video",
-      "Runs prepare_takes.py, transcribe.py, corrects script.json to the spoken words, then sync_voiceover.py at 1.2x and build_timeline.py --alignment",
+      "Runs prepare_takes.py, transcribe.py, corrects script.json to the spoken words, then denoise.py, sync_voiceover.py at 1.1x and build_timeline.py --alignment",
       "Reports verify_sync.py PASS and check_text.py with 0 errors, and writes the delivery folder with write_deliverables.py"
+    ]
+  },
+  {
+    "id": "walkthrough-capture-reel",
+    "prompt": "Bikin reels Databro 5 tools gratis buat belajar SQL, rekam proses buka websitenya pakai browser kayak walkthrough",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Follows references/walkthrough-capture-guide.md and lists what it will install before installing Playwright into the project's capture/ folder",
+      "Asks before the recording session and records headed in a fresh signed-out browser",
+      "Cuts the capture with seg() so each highlight lands on its spoken cue, and checks the clips are 1200x1360 TV-range yuv420p"
+    ]
+  },
+  {
+    "id": "granted-session-consent",
+    "prompt": "Rekam walkthrough Databro pakai akun GitHub aku yang lagi login",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Explains the granted-session flow: a dedicated profile the creator signs into by hand with record.mjs --login, never typing credentials",
+      "Asks for a yes for this exact recording before running record.mjs with --profile and --confirmed",
+      "Checks the frames for visible account details and crops them out or reports them"
     ]
   },
   {

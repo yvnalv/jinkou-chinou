@@ -8,7 +8,7 @@ Specialized brand motion skill for **Databro Studio (`@databroid`, "Belajar Data
 | --- | --- |
 | Domain | `creative-media` |
 | Type | `specialized` (`extends: the-motion-designer`) |
-| Version | `0.10.0` |
+| Version | `0.11.0` |
 | Owner | `@yvnalv` |
 | Tags | `databro`, `remotion`, `motion-graphics`, `brand-guidelines`, `tiktok`, `reels`, `data-science` |
 
@@ -35,7 +35,8 @@ databro-brand-motion/
 │   ├── databro-tables-and-charts.md                 # 6 table styles by content, 15 chart types by question, specs, color jobs
 │   ├── databro-video-cover-spec.md                  # Cover for every video: Ink & Fill at 9:16, safe area, rotation, checklist
 │   ├── model-agnostic-operating-guide.md            # Operating contract for any model/agent: read order, gates, checks, fallbacks, handoff prompt
-│   └── reel-production-guide.md                     # 9:16 reel end to end: tool setup, script.json, scene design, review, sync, render, verify, deliver
+│   ├── reel-production-guide.md                     # 9:16 reel end to end: tool setup, script.json, scene design, review, sync, render, verify, deliver
+│   └── walkthrough-capture-guide.md                 # Reels from real screen captures: consent, headed Playwright capture, auto-zoom edit, A/B, SFX
 ├── scripts/
 │   └── check_text.py                                # Lint: em/en dashes, lo/lu/loe/gue, caption chunk length (exit 1 on errors)
 ├── assets/
@@ -54,13 +55,24 @@ databro-brand-motion/
 │   ├── DatabroLogoLockup.starter.tsx                # Top-left avatar lockup + top-right @databro.id handle
 │   ├── DatabroCaptions.starter.tsx                  # Cardless 2-to-4 word ALL-CAPS white CC locked at Y=1480px
 │   ├── carousel-starter/                            # Remotion stills project: Ink & Fill kit, Cover (feed + reel), CtaSlide, reference post
-│   ├── reel-starter/                                # Remotion 9:16 reel project: reel kit, CTA card, example reel, voiceover sync + delivery scripts
+│   ├── reel-starter/                                # Remotion 9:16 reel project: reel kit, CTA card, example reel, voiceover denoise/sync + delivery scripts,
+│   │                                                #   capture/ (headed Playwright walkthrough kit), src/capture/CaptureView.tsx, A/B variants, extra SFX
 │   └── generate_databro_cloned_vo.starter.py        # Per-scene voiceover (cloned or Edge-TTS) + caption timings JSON
 └── evals/
     └── evals.json                                   # Trigger & non-trigger evaluation suite
 ```
 
 ## Changelog
+
+### 0.11.0 - 2026-12-01
+
+- **Walkthrough reels from real screen captures** (proven on "Mau Jadi AI Engineer di 2027? Ini Dia 5 GitHub Repo...", 2026-11-30, version A: 10.3% likes and 6.2% saves of views on TikTok in 7 hours, far above the creator's usual reel on TikTok and Instagram). New `references/walkthrough-capture-guide.md` and, in the reel starter, `capture/` (headed Playwright recorder with the Databro cursor, event log, TV-range assembly, example GitHub scenes, contact sheets), `src/capture/CaptureView.tsx` (segments timed to spoken cues, Screen-Studio-style auto-zoom, highlight boxes, click rings), `src/variant.tsx` + `ReelB` (A/B versions of one reel, zoom-through transitions), and `public/sfx/` riser, impact, swish (`scripts/make_sfx.py`).
+- **Consent rules** (Rule 12 and the operating contract): ask before every install and every recording session, record headed, signed out by default; the creator's signed-in session only in a profile they signed into by hand and only with `--confirmed` after their yes.
+- **Voiceover**: `scripts/denoise.py` removes the steady fan noise (spectral gating, numpy; 9 to 24 dB lower noise floor on the real takes), default speed now **1.1x** (creator preference) and loudness **-14 LUFS** in `sync_voiceover.py`; `scripts/score_variants.py` picks the wording that was actually spoken. The timeline estimate uses 6.9 syllables per second.
+- **Delivery**: captioned video only by default (`--with-nocc` adds the no-caption render), `--extra-video` delivers an A/B variant.
+- **Covers at 9:16**: no full-length table (it read as a flat purple slab); five grounds in `scene.tsx` (`ShortDesk`, `GroundShadow` + `BookStack`, big hero, `DeskMat`, dark desk) plus `InkLaptop`, `Mug`; `Cover` takes a short custom `title` (for example "Siap jadi / AI Engineer / di 2027?").
+- Troubleshooting for the issues hit on the first walkthrough reel: `yuvj420p` clips crash the decoder ("Output changed"), Chrome out of memory at render (`--concurrency=1`), smooth scrolling drifting element positions, 1x frames in headed mode.
+- Tested on a clean copy: typecheck (reel and carousel starters), example cover and reel frames byte-identical to 0.10.0, `ReelB` renders, headless capture of a GitHub scene, the `--profile` gate, `denoise.py` and `make_sfx.py` byte-identical to the delivered reel, captioned-only delivery with a variant. Not tested: a granted-session recording (needs the creator).
 
 ### 0.10.0 - 2026-11-23
 

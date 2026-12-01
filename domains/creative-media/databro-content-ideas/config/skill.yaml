@@ -1,5 +1,5 @@
 name: databro-content-ideas
-version: 0.8.0
+version: 0.9.0
 description: >
   Researches, validates, and structures evidence-backed Databro content ideas (carousels and short-form video scripts with an Ink & Fill cover plan, articles, threads) as stories with a 2 to 3 second hook, in casual Bahasa Indonesia with mandatory source citations and content planner sync.
 domain: creative-media
@@ -50,5 +50,13 @@ rules:
   no_unrequested_design_generation: true
   storytelling_voice: true          # hook of 9 words or fewer, flowing 10-22 word sentences, zero styleWarnings
   spoken_wpm: 125                   # measured talent pace incl. pauses, used to size scripts
-  voiceover_speed: 1.2              # creator preference: recorded voice sped up 1.2x (1.1x to 1.2x) in the final reel
+  voiceover_speed: 1.1              # creator preference since 2026-12-01: recorded voice sped up 1.1x (1.2x only when asked)
   video_cover_plan_required: true   # Reels / TikTok / Shorts / YouTube ideas need a `cover` object (headline, limeKeyword, hook, visual)
+
+formulas:
+  roadmap-listicle:                 # references/content-formulas.md; checked as formulaWarnings
+    final_seconds: [40, 55]
+    setup_max_seconds: 4.5
+    frame1_shows_payoff: true
+    comment_question_by_item: 2
+    evidence: "2026-11-30 AI engineer repos reel: 6.2% saves, 10.3% likes, 1.3% completion, drop at 0:02"

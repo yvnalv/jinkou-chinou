@@ -24,6 +24,7 @@ databro-content-ideas/
 │   └── skill.yaml                            # Manifest, policy, categories, and Notion mapping
 ├── references/
 │   ├── CONTENT_IDEA.template.md              # Standard 8-part markdown template
+│   ├── content-formulas.md                   # Proven formulas with measured results (Roadmap Listicle)
 │   ├── databro-content-categories.md         # 8 editorial categories and rotation guide
 │   ├── databro-voice-and-tone-guide.md       # Indonesian 'bro' tone, zero em-dash, and fact-checking
 │   ├── model-agnostic-operating-guide.md     # Contract, commands and pass criteria for any model or agent
@@ -39,6 +40,14 @@ databro-content-ideas/
 ```
 
 ## Changelog
+
+### 0.9.0 - 2026-12-01
+
+- New `references/content-formulas.md`: the **Roadmap Listicle** (`roadmap-listicle`), taken from a reel that performed far above the usual Databro reel on TikTok and Instagram ("5 GitHub Repo buat jadi AI Engineer", 2026-11-30: 10.3% likes, 6.2% saves, but 1.3% completion and most viewers gone at 0:02). Structure with beat timings, the fixes the data asked for (frame 1 shows the payoff, setup at most 4.5 s, 40 to 55 s total, comment question by item 2, series follow hook), idea JSON fields (`formula`, `commentPrompt`), and a worked example.
+- `scripts/format_content_idea.py`: new `formulaWarnings` for ideas that declare a `formula`. Tested: the original 78.6 s idea gets all five warnings; the worked example passes with `styleWarnings` and `formulaWarnings` both empty (about 51 s); an unknown formula is reported.
+- Voiceover speed default is now **1.1x** (creator preference): about 135 wpm in the final reel; `script_seconds`, the platform specs and `skill.yaml` use it.
+- Platform specs: first-2-seconds rule and mid-video comment prompt for short video.
+- Evals: new roadmap-listicle case.
 
 ### 0.8.0 - 2026-11-23
 

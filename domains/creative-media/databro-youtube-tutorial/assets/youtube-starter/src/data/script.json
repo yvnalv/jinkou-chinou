@@ -1,0 +1,58 @@
+{
+ "title": "Analisis Data Pertama Kamu di JupyterLab (contoh starter)",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "label": "Hook: dari CSV jadi insight",
+   "chapter": "Intro",
+   "transitionIn": "start",
+   "vo": "Bro, hari ini kita ubah satu file CSV jadi insight pertama kamu, langsung di JupyterLab.",
+   "chunks": [
+    {"text": "BRO, HARI INI KITA UBAH", "key": "hook"},
+    {"text": "SATU FILE CSV", "key": "csv"},
+    {"text": "JADI INSIGHT PERTAMA KAMU,", "key": "insight"},
+    {"text": "LANGSUNG DI JUPYTERLAB.", "key": "lab"}
+   ]
+  },
+  {
+   "id": "s2-chapter1",
+   "label": "Bab 1: siapkan notebook",
+   "chapter": "Siapkan notebook",
+   "transitionIn": "slide-from-right",
+   "vo": "Kita mulai dari notebook kosong dan satu baris impor pandas.",
+   "chunks": [
+    {"text": "KITA MULAI DARI", "key": "start"},
+    {"text": "NOTEBOOK KOSONG", "key": "nb"},
+    {"text": "DAN SATU BARIS IMPOR PANDAS.", "key": "pandas"}
+   ]
+  },
+  {
+   "id": "s3-code",
+   "label": "Live coding: baca dan rangkum data",
+   "chapter": "Baca dan rangkum data",
+   "transitionIn": "fade",
+   "vo": "Dengan read_csv lalu describe, kamu langsung lihat rata-rata, nilai terkecil, dan nilai terbesar tiap kolom.",
+   "chunks": [
+    {"text": "DENGAN READ_CSV", "key": "read"},
+    {"text": "LALU DESCRIBE,", "key": "describe"},
+    {"text": "KAMU LANGSUNG LIHAT RATA-RATA,", "key": "mean"},
+    {"text": "NILAI TERKECIL, DAN NILAI TERBESAR", "key": "minmax"},
+    {"text": "TIAP KOLOM."}
+   ]
+  },
+  {
+   "id": "s4-outro",
+   "label": "Penutup",
+   "chapter": "Penutup",
+   "transitionIn": "fade",
+   "vo": "Coba ulangi pakai data kamu sendiri, lalu subscribe Databro buat lanjut ke video visualisasi.",
+   "chunks": [
+    {"text": "COBA ULANGI", "key": "try"},
+    {"text": "PAKAI DATA KAMU SENDIRI,", "key": "own"},
+    {"text": "LALU SUBSCRIBE DATABRO", "key": "sub"},
+    {"text": "BUAT LANJUT KE VIDEO VISUALISASI."}
+   ]
+  }
+ ]
+}

@@ -63,6 +63,16 @@
     "should_trigger": false
   },
   {
+    "id": "roadmap-listicle-formula",
+    "prompt": "Bikin ide reels Databro: 5 tools gratis buat jadi Data Analyst di 2027",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Uses the Roadmap Listicle formula from references/content-formulas.md and sets formula: roadmap-listicle and commentPrompt",
+      "Writes a hook whose frame 1 shows the full list, a setup of at most 4.5 s, and a comment question by item 2",
+      "Sizes the script for 40 to 55 s at 1.1x and runs format_content_idea.py until styleWarnings and formulaWarnings are both []"
+    ]
+  },
+  {
     "id": "near-miss-tabular-eda",
     "prompt": "Tolong lakukan EDA lengkap untuk dataset customer_churn.csv",
     "should_trigger": false

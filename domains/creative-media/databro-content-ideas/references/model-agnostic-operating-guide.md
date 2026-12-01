@@ -7,7 +7,7 @@ This skill runs the same way in Claude Code, Google Antigravity (Gemini), and an
 1. **Read before acting.** Read `SKILL.md` fully, then `references/databro-voice-and-tone-guide.md` before writing any copy, and `references/platform-format-specs.md` for the chosen format.
 2. **Stop at every gate.** Ask the intake questions (Step 0) unless the user already answered them; present the research summary, then the drafted idea, and wait for approval before handing off to design. Never generate images or video.
 3. **Fill the starter, do not invent fields.** Build the idea from `assets/content-idea.starter.json` with the same keys.
-4. **Validate with the script, never by eye.** Run `scripts/format_content_idea.py` and rewrite until `status` is `ok` and `styleWarnings` is `[]`. Paste the result.
+4. **Validate with the script, never by eye.** Run `scripts/format_content_idea.py` and rewrite until `status` is `ok`, `styleWarnings` is `[]`, and (when the idea declares a `formula`) `formulaWarnings` is `[]`. Paste the result.
 5. **Facts need sources.** Every number, benchmark, and news item has a primary source URL in `evidenceSources`; your own experiments are described exactly (data, split, library version) and labeled as Databro's test; illustrations are labeled "ilustrasi".
 6. **Cover rotation by script.** Set `cover.coverType` to the `next` value from `scripts/next_cover_type.py`.
 7. **Be honest in the report.** List the sources used, the checks that ran, and anything you could not verify.
@@ -20,7 +20,7 @@ This skill runs the same way in Claude Code, Google Antigravity (Gemini), and an
 | Research | Search primary sources; record exact numbers and URLs | every claim has a URL or "Evergreen fundamentals" |
 | Cover option | `python <skill-dir>/scripts/next_cover_type.py "<OneDrive>/03. Databro/Contents/Instagram"` | use its `next` |
 | Draft | Copy `assets/content-idea.starter.json` to `outputs/content-idea-YYYY-MM-DD-<slug>.json` and fill every field | all 8 parts present |
-| Validate | `python <skill-dir>/scripts/format_content_idea.py --input <json> --output <md> --json` | `status: ok`, `styleWarnings: []`; for video `script_seconds` 45 to 90 |
+| Validate | `python <skill-dir>/scripts/format_content_idea.py --input <json> --output <md> --json` | `status: ok`, `styleWarnings: []`, `formulaWarnings: []`; for video `script_seconds` 45 to 90 (40 to 55 for `roadmap-listicle`) |
 | Review | Show the user the hook, the story beats or slides, the cover plan | user approves |
 | Planner (optional) | `python <skill-dir>/scripts/sync_notion_planner.py --input <json> --dry-run` | schema printed |
 | Handoff | Ask before design; design runs in `/databro-brand-motion` | user says go |

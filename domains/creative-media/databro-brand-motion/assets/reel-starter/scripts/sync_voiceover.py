@@ -3,11 +3,11 @@
 
 For each scene: forced-align the spoken words (MMS-300m CTC, torchaudio forced_align) on the raw take,
 trim silence (0.10 s pre-roll, 0.25 s post-roll), shorten pauses longer than 0.9 s to 0.6 s (cut in the
-middle with 15 ms fades), speed up with atempo (pitch kept), two-pass loudnorm to -16 LUFS (optional --gain on top, limited), and map the
+middle with 15 ms fades), speed up with atempo (pitch kept), two-pass loudnorm to --lufs (default -14 LUFS, the usual Reels/TikTok level; optional --gain on top, limited), and map the
 word times through the edit. Caption chunk starts are the first word of each chunk.
 
 Run with an interpreter that has torch, torchaudio, transformers and numpy (see the reel guide for setup):
-  <venv python> scripts/sync_voiceover.py [--model <mms-fa dir>] [--speed 1.2] [--gain 1.0]   (default $DATABRO_ALIGN_MODEL)
+  <venv python> scripts/sync_voiceover.py [--model <mms-fa dir>] [--speed 1.1] [--lufs -14] [--gain 1.0]   (default $DATABRO_ALIGN_MODEL)
 Reads  vo/raw/s<N>.wav (16 kHz) and vo/raw/s<N>-48k.wav, src/data/script.json
 Writes public/vo/s<N>.wav, src/data/alignment.json, vo/words.json
 """
@@ -109,8 +109,10 @@ def align(model, vocab, wav16, words):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--speed", type=float, default=1.2, help="voice speed-up, Databro default 1.2 (range 1.1 to 1.2)")
+    ap.add_argument("--speed", type=float, default=1.1, help="voice speed-up, Databro default 1.1 (creator preference since 2026-12-01; 1.2 only when asked)")
     ap.add_argument("--gain", type=float, default=1.0, help="linear volume after loudnorm (peaks limited at -1 dBFS)")
+    ap.add_argument("--lufs", type=float, default=-14.0, help="integrated loudness target (default -14, loud and clear for Reels/TikTok; -16 is quieter)")
+    ap.add_argument("--tp", type=float, default=-1.0, help="true-peak ceiling in dBTP (default -1.0)")
     ap.add_argument("--model", default=os.environ.get("DATABRO_ALIGN_MODEL"), help="folder of MahmoudAshraf/mms-300m-1130-forced-aligner (config.json, vocab.json, weights); default $DATABRO_ALIGN_MODEL")
     ap.add_argument("--ffmpeg", help="path to ffmpeg (default: Remotion's bundled ffmpeg, then PATH)")
     a = ap.parse_args()
@@ -173,9 +175,9 @@ def main():
         edited = os.path.join(tmp, f"s{i}-edit.wav")
         write_wav(edited, np.concatenate(parts), sr)
         chain = f"atempo={a.speed}"
-        stats = ff("-i", edited, "-af", f"{chain},loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-")
+        stats = ff("-i", edited, "-af", f"{chain},loudnorm=I={a.lufs}:TP={a.tp}:LRA=11:print_format=json", "-f", "null", "-")
         m = json.loads(stats[stats.rindex("{"): stats.rindex("}") + 1])
-        ln = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+        ln = (f"loudnorm=I={a.lufs}:TP={a.tp}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
               f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
         out = os.path.join(ROOT, f"public/vo/s{i}.wav")
         ff("-i", edited, "-af", f"{chain},{ln}", "-ar", "48000", "-ac", "1", out)
@@ -195,7 +197,7 @@ def main():
               f"{debug[sc['id']]['pausesTrimmedSeconds']:.2f}s, loudness in {m['input_i']} LUFS"
               + (f", low-confidence words: {low}" if low else ""))
 
-    json.dump({"speed": a.speed, "gain": a.gain, "scenes": alignment}, open(os.path.join(ROOT, "src/data/alignment.json"), "w", encoding="utf-8"), indent=1)
+    json.dump({"speed": a.speed, "gain": a.gain, "lufs": a.lufs, "scenes": alignment}, open(os.path.join(ROOT, "src/data/alignment.json"), "w", encoding="utf-8"), indent=1)
     json.dump(debug, open(os.path.join(ROOT, "vo/words.json"), "w", encoding="utf-8"), indent=1)
 
 
