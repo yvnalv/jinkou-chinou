@@ -28,8 +28,8 @@ Check centering on every review: draw a vertical line at x 540 over sampled fram
 
 ## 3. Timing: captions drive everything
 
-- `captions.json` (from `/yvnalvworks-content-ideas` `build_reel_package.py`) is the single timeline. Every beat starts at `at(cueId)` in `src/timing.ts`.
-- When the voiceover is recorded and the captions re-timed, `npm run sync` and re-render; the animation follows the voice.
+- `src/data/reel.json` (from `/yvnalvworks-content-ideas`) is the script. `npm run timeline` lays its scenes end to end and writes `src/data/captions.json` and `src/data/scenes.json`: an estimate before recording, the real voice after the sync (`references/voiceover-sync.md`).
+- Every beat starts at a caption cue (`at(cueId)`), a scene (`sceneStart(n)`, `voiceStart(n)`) or a spoken word (`wordAt(n, 'seventeen')`) in `src/timing.ts`. After the voice is synced, the next render follows it with no code changes.
 - Reels run as long as the story needs and stay under 3 minutes; the composition adds about 2 seconds of tail for the end card.
 
 ## 4. Story beat to visual
@@ -43,12 +43,15 @@ Check centering on every review: draw a vertical line at x 540 over sampled fram
 | Progress | A `Meter` that climbs as the story improves the system | "Evals passing 3/6 to 6/6" |
 | The lesson | A transformation, not a slide: nodes `morph` from rail to straight line to loop, an item travels back along the loop, a lime badge confirms | Failure rides the ring into Evals, "+1 new test" |
 | Next step + CTA | `EndCard` on the last cue: large avatar, handle, lime "Follow for more", domain | |
+| Proof on a real page | A walkthrough capture (`BrowserPanel` in A, `FlowWindow` in B) zooming to the proof, with a lime `MarkBox` and a pill on the spoken word (`references/walkthrough-capture-guide.md`) | Star count, lesson heading, tokenizer example on the course repo |
+| A path or list (Roadmap Listicle) | Frame 0 shows the whole path (`PathList`), then one step per scene with `HStepRail` (A) or `StepProgress` (B), the best step last with `payoffHit` | "Learn generative AI in 5 steps" (`src/example-walkthrough.tsx`) |
 
 ## 5. Motion rules
 
 - Springs for things that appear (`pop`, damping 12 to 16); eased 10 to 16 frame fades and slides for panels (`Panel`: slide 70px in from the right, 40px out to the left).
 - Stagger groups by 3 to 6 frames. Never animate more than two things at once on a single beat.
-- One hard transition style: the lime `Wipe`, used once at the turn (act change). Everything else crossfades.
+- One hard transition style: the lime `Wipe`, used once at the turn (act change). Everything else crossfades (A: `Panel` slide; B: `ZoomScene` zoom-through, through `SceneFrame` in `src/variant.tsx`).
+- Sound: the yvnalvworks SFX set in `src/sfx.tsx` (pop for tiles and pills, whoosh per scene change, ding on a highlight, click and typing from captures, riser plus impact on the payoff word). Always under the voice, never background music.
 - Hold each finished state for at least 1 second before the next beat replaces it.
 
 ## 6. Color and meaning
@@ -73,9 +76,9 @@ Sentence case, breath-group phrases of 3 to 9 words (max 48 characters, wrapping
 
 ## 9. Deliverables and QA
 
-1. Project lives in `D:\yvnalv\AI Skills\remotion-demos\<reel-name>\` (not OneDrive).
-2. `npm run typecheck`, then render both: `npm run render` (captions) and `npm run render:clean` (no captions, for CapCut).
+1. Project lives in `C:\yvnalv\yvnalvworks\remotion-demos\<reel-name>\` (not OneDrive).
+2. `npm run typecheck`, then render the captioned reel: `npm run render` (version A) and, for a walkthrough A/B test or when B fits the content, `npm run render:b`. Yovan only needs the captioned renders; `npm run render:clean` only when asked.
 3. **Render the cover.** Every reel ships with `reel-cover.png` (9:16, same lockup and headline as the feed cover): `python <skill-dir>/scripts/render_carousel.py <reel-folder>/cover-spec.json --out <reel-folder>`. See `references/cover-slide-spec.md`, section 6.
-4. Extract a frame from every scene (`npx remotion ffmpeg -ss <sec> -i <mp4> -frames:v 1 ...`) and check: grain background, centering on x 540, nothing in the right strip or header, captions readable, no overlaps.
-5. When the voiceover is recorded, sync it with `references/voiceover-sync.md` and re-render.
-6. Copy both MP4s into the reel's OneDrive folder next to the cover, script, guide, captions, and `reel.json`.
+4. `node scripts/review.mjs A [B]` renders two stills per scene (and `--frames` for mark moments). Open them and check: grain background, centering on x 540, nothing in the right strip or header, captions readable, no overlaps, highlights on target.
+5. When the voiceover is recorded, sync it with `references/voiceover-sync.md`, re-render, and run `verify_sync.py` (PASS).
+6. `python scripts/write_deliverables.py --dest <reel folder> --slug <topic> [--extra-video <topic>-b-flow=out/reel-b.mp4]` copies the captioned MP4s, aligned captions and final voice next to the cover, script, guide and `reel.json`.

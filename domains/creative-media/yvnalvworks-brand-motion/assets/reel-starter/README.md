@@ -1,61 +1,80 @@
 # yvnalvworks Reel Starter (Remotion)
 
-A ready-to-run 9:16 Remotion project that matches the published yvnalvworks reel style. Read `references/reels-motion-system.md` (in this skill) before building scenes.
+A ready-to-run 9:16 Remotion project in the yvnalvworks style. It covers story reels (animated beats keyed to the voice) and walkthrough reels (real screen captures with auto-zoom, versions A and B). Read `references/reels-motion-system.md` in this skill before building scenes, and `references/walkthrough-capture-guide.md` before a capture.
 
 ## Set up a new reel
 
-1. Copy this folder to `D:\yvnalv\AI Skills\remotion-demos\<reel-name>\` (never inside OneDrive: `node_modules` must not sync).
+1. Copy this folder to `C:\yvnalv\yvnalvworks\remotion-demos\<reel-name>\`. Never put it inside OneDrive: `node_modules` must not sync.
 2. Copy the brand assets into `public/`:
    - `assets/brand-kit/backgrounds/yvnalvworks-grain-bg.png`
    - `assets/brand-kit/logos/yovan-avatar-color.png`
-3. Copy the reel's `captions.json` (from `/yvnalvworks-content-ideas`, `build_reel_package.py`) into `src/data/captions.json`.
+3. Copy the reel's `reel.json` (from `/yvnalvworks-content-ideas`) to `src/data/reel.json`, then run `npm run timeline` to estimate the timing until the voice is recorded.
 4. `npm install`, then `npm run studio` to preview.
+5. Write `src/post.tsx`:
+   - story reel: start from `src/example-story.tsx`;
+   - walkthrough reel: start from `src/example-walkthrough.tsx`.
 
 ## Files
 
 | File | Role |
 |---|---|
 | `src/theme.ts` | Fonts (Poppins, JetBrains Mono), color tokens, centered layout constants |
-| `src/timing.ts` | `at(id)` / `until(id)` cue frames, `pop`, `ease`, `span`, `mix`, `rand` |
+| `src/timing.ts` | `at(id)` / `until(id)` cue frames; `sceneStart(n)`, `sceneEnd(n)`, `voiceStart(n)`, `wordAt(n, word)`; `pop`, `ease`, `span`, `mix`, `rand` |
+| `src/data/reel.json` | The script from content-ideas (scenes with `spoken`, `cues`, `beat`, `capture`) |
+| `src/data/captions.json`, `src/data/scenes.json` | Written by `scripts/build_timeline.py` (estimate, or the real voice) |
 | `src/components/Base.tsx` | Background, TopLockup, Captions, Wipe, AppTile, Tag |
 | `src/components/Patterns.tsx` | Panel, StepHeading, PhoneFrame, LineChart, Meter, StepRail, EndCard, morph |
-| `src/Reel.tsx` | Example reel (three scenes + end card); replace the scenes |
-| `src/Root.tsx` | Two compositions: `YvnalvworksReel` (captions) and `YvnalvworksReelClean` |
-| `src/voiceover.ts` | `VOICEOVER_FILE`: null (silent) or the aligned voiceover in `public/` |
-| `scripts/transcribe.mjs` | whisper.cpp (local) transcript + word times per WAV -> `<name>.words.json` |
-| `scripts/check_takes.py` | Before joining: MMS forced alignment of each take to its scene line; flags skipped words and cut-off endings, shows what MMS heard |
-| `scripts/align_voiceover.py` | Joins takes, speeds up, optional `--gain` (never clips), times captions from pauses + syllables -> `vo-out/` |
-| `scripts/align_mms.py` | Default: MMS forced alignment of the script words to the final audio -> captions |
-| `scripts/refine_captions.py` | Fallback: snaps cues to Whisper word times on the final audio |
-| `scripts/verify_captions.mjs` | After timing: no cue starts inside a pause, cues in order (`npm run verify`) |
+| `src/Reel.tsx` | Generic shell (background, scenes, end card, lockup, voice, SFX, captions); not edited per post |
+| `src/post.tsx` | The reel being built: `SCENES` and `sfx(variant)` |
+| `src/example-story.tsx` | Example story reel (98% model, factory camera): Panels, AppTiles, chart, meter, wipe |
+| `src/example-walkthrough.tsx` | Example Roadmap Listicle with real captures in versions A and B from one config |
+| `src/variant.tsx` | `VariantContext`, `useVariant()`, `SceneFrame` (A Panel slide / B zoom-through), `ZoomScene` |
+| `src/sfx.tsx` | The yvnalvworks SFX set, `SfxTrack`, `payoffHit(frame)` |
+| `src/capture/CaptureView.tsx` | Real-capture player: `seg()`, auto-zoom from the event log, click rings, `MarkBox`, `frameAtClipTime()` |
+| `src/capture/Walkthrough.tsx` | `BrowserPanel` (A), `FlowWindow` (B), `HStepRail`, `StepProgress`, `StepTitle`, `ProofPill`, `PillRow`, `CamPill`, `fit()`, `markWindow()` |
+| `src/data/capture/*.json` | Capture event logs (the two bundled ones belong to the example; their MP4s are recorded, not bundled) |
+| `src/Root.tsx` | `YvnalvworksReel` (A, captions), `YvnalvworksReelB` (B, captions), `YvnalvworksReelClean` (only when asked) |
+| `src/voiceover.ts` | `VOICEOVER_FILE`, written by `build_timeline.py` |
+| `capture/` | Headed Playwright recorder (separate `npm install`): `record.mjs`, `director.mjs` (yvnalvworks cursor), `scenes.mjs` (example), `assemble.mjs`, `sheet.mjs` |
+| `public/sfx/*.wav` | typing, click, pop, ding, whoosh, swish, riser, impact (from `scripts/make_sfx.py`) |
+| `scripts/prepare_takes.py` | Takes (any format, one per scene) -> `vo/raw/s<N>.wav` 16 kHz + 48 kHz; clears stale takes; checks the count |
+| `scripts/denoise.py` | Fan and AC noise removal (spectral gating, numpy) |
+| `scripts/transcribe.py` | whisper.cpp transcript per take (what was said; never for timing) |
+| `scripts/score_variants.py` | Which wording was actually said (MMS alignment score per variant) |
+| `scripts/check_takes.py` | Optional: cut-off endings and skipped words per take |
+| `scripts/en_text.py` | Written English to spoken words for the aligner (numbers, acronyms, `SAY`) |
+| `scripts/sync_voiceover.py` | Per take: forced alignment, pause trim, 1.1x, -14 LUFS -> `public/vo/s<N>.wav`, `src/data/alignment.json` |
+| `scripts/build_timeline.py` | Scenes end to end -> captions.json, scenes.json; with `--alignment` also `public/voiceover.wav` and `VOICEOVER_FILE` |
+| `scripts/verify_sync.py` | Caption sync on the rendered MP4 (PASS: mean under 0.1 s, max under 0.25 s) |
+| `scripts/review.mjs` | Review stills for A and B (two per scene, or `--frames`) |
+| `scripts/write_deliverables.py` | Copies the captioned MP4s, aligned captions and final voice to the OneDrive folder, updates `reel.json` |
+| `scripts/make_sfx.py`, `scripts/media.py` | SFX generator; shared ffmpeg and WAV helpers |
 
 ## Voiceover (after Yovan records)
 
 Full guide: `references/voiceover-sync.md` in this skill.
 
 ```text
-# <venv> = remotion-demos/.venv-omnivoice/Scripts/python.exe, <mms> = remotion-demos/models/mms-fa
-# 1. Which take is which scene (one take per scene; skip false starts)
-npm run transcribe -- vo/take1-16k.wav vo/take2-16k.wav ...   # 16 kHz mono WAV copies of the takes
-# 2. Is every word there, is any ending cut off, how were numbers said?
-"<venv>" scripts/check_takes.py --reel "<reel folder>/reel.json" --model "<mms>" --takes "<take scene 1>" "<take scene 2>" ...
-# 3. Join, speed up (and raise the volume only if asked)
-npm run align -- --reel "<reel folder>/reel.json" --takes "<take scene 1>" "<take scene 2>" ... --speed 1.2 [--gain 1.2] --out vo-out
-# 4. Time every caption to the spoken words (MMS forced alignment; see references/voiceover-sync.md)
-"<venv>" scripts/align_mms.py --reel "<reel folder>/reel.json" --audio vo/final-16k.wav --model "<mms>" --captions vo-out/captions.json
-#    Fallback without MMS: npm run transcribe -- vo/final-16k.wav && npm run refine -- --captions vo-out/captions.json --words vo/final-16k.words.json
-# 5. Verify: no caption may start inside a pause
-npm run verify -- vo-out/captions.json vo/final-16k.wav
+# <venv> = C:/yvnalv/yvnalvworks/remotion-demos/.venv-omnivoice/Scripts/python.exe
+# set YVNALVWORKS_ALIGN_MODEL=C:/yvnalv/yvnalvworks/remotion-demos/models/mms-fa (and the whisper paths)
+python scripts/prepare_takes.py "<reel folder>/voiceover" [--order ...]
+"<venv>" scripts/denoise.py
+python scripts/transcribe.py
+"<venv>" scripts/sync_voiceover.py                    # 1.1x, -14 LUFS
+npm run timeline:voice
+npm run typecheck && npm run render [&& npm run render:b]
+"<venv>" scripts/verify_sync.py out/reel-captions.mp4
+python scripts/write_deliverables.py --dest "<reel folder>" --slug <topic> [--extra-video <topic>-b-flow=out/reel-b.mp4]
 ```
-
-Then copy `vo-out/voiceover.wav` to `public/`, `vo-out/captions.json` to `src/data/`, set `VOICEOVER_FILE = 'voiceover.wav'` in `src/voiceover.ts`, and render.
 
 ## Render
 
 ```text
 npm run typecheck
-npm run render        # out/reel-captions.mp4
-npm run render:clean  # out/reel-clean.mp4
+npm run render          # out/reel-captions.mp4 (version A)
+npm run render:b        # out/reel-b.mp4 (version B)
+npm run render:lowmem   # same as render, with --concurrency=1 and a 128 MB OffthreadVideo cache (captures with ~3 GB free RAM)
+node scripts/review.mjs A B
 ```
 
-Copy both MP4s into the reel's OneDrive folder. After the voiceover is recorded and `captions.json` re-timed, run `REEL_DIR="<reel folder>" npm run sync` and render again; every beat follows the new timing.
+Render the cover separately with `scripts/render_carousel.py` and the reel's `cover-spec.json` (`reel-cover.png`).

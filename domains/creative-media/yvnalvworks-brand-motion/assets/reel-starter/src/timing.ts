@@ -1,11 +1,39 @@
 import { Easing, interpolate, spring } from 'remotion';
 import cues from './data/captions.json';
+import scenes from './data/scenes.json';
 
-// Every beat is keyed to a caption cue, so re-timing captions.json (after recording
-// the voiceover) re-syncs the whole animation on the next render.
+// Every beat is keyed to a caption cue or a spoken word, so re-syncing the voice
+// (scripts/sync_voiceover.py + build_timeline.py) re-times the whole animation on the next render.
 export const FPS = 30;
 export type Cue = { id: number; start: number; end: number; text: string };
 export const CUES = cues as Cue[];
+export type Word = { w: string; start: number; end: number };
+export type SceneTime = { id: string; name: string; beat: string; start: number; end: number; voStart: number; voEnd: number; clip: string | null; words: Word[] };
+export const SCENE_TIMES = scenes as SceneTime[];
+
+const scene = (n: number) => {
+  const s = SCENE_TIMES[n - 1];
+  if (!s) throw new Error(`scene ${n} is not in src/data/scenes.json (run scripts/build_timeline.py)`);
+  return s;
+};
+/** First frame of scene `n` (1-based, reel.json order). */
+export const sceneStart = (n: number) => Math.round(scene(n).start * FPS);
+/** Frame where scene `n` ends (the next scene starts here). */
+export const sceneEnd = (n: number) => Math.round(scene(n).end * FPS);
+/** Frame where the voice of scene `n` starts. */
+export const voiceStart = (n: number) => Math.round(scene(n).voStart * FPS);
+/**
+ * Frame where `word` (as spoken, lowercase letters, e.g. "seventeen" for "17") starts in scene `n`;
+ * `occurrence` picks the 2nd, 3rd... Falls back to the scene's voice start before the voice is synced.
+ */
+export const wordAt = (n: number, word: string, occurrence = 1) => {
+  const s = scene(n);
+  const hits = s.words.filter((w) => w.w === word.toLowerCase());
+  if (!s.words.length) return Math.round(s.voStart * FPS);
+  const hit = hits[occurrence - 1];
+  if (!hit) throw new Error(`scene ${n} has no spoken word "${word}" #${occurrence}; words: ${s.words.map((w) => w.w).join(' ')}`);
+  return Math.round(hit.start * FPS);
+};
 
 /** First frame of caption cue `id` (1-based). */
 export const at = (id: number) => Math.round(CUES[id - 1].start * FPS);

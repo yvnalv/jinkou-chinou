@@ -22,6 +22,7 @@ yvnalvworks-content-ideas/
 │   └── evals.json                           # Trigger and behavior eval test cases
 ├── references/
 │   ├── CONTENT_IDEA.template.md             # Markdown outline template
+│   ├── content-formulas.md                  # Proven formulas (Roadmap Listicle) and their checks
 │   ├── cover-headline-patterns.md           # Cover headline formulas from published covers
 │   ├── platform-format-specs.md             # Resolution and safe zone specifications
 │   ├── yvnalvworks-content-pillars.md       # Scope of 4 core engineering pillars
@@ -32,10 +33,18 @@ yvnalvworks-content-ideas/
 │   └── sync_notion_planner.py               # Notion properties + Markdown handoff file
 └── assets/
     ├── content-idea.starter.json            # Reference starter JSON payload
-    └── reel.starter.json                    # Reference reel.json for build_reel_package.py
+    ├── reel.starter.json                    # Reference story reel.json for build_reel_package.py
+    └── reel.roadmap.starter.json            # Reference Roadmap Listicle reel.json (walkthrough, version A)
 ```
 
 ## Changelog
+
+### 0.11.0 — 2026-12-01
+* Voice is now "a smart friend explaining over coffee": casual, easy English with plain words, contractions, jargon explained in under 10 words, and one or two bits of light native slang per reel (never text-speak, never Indonesian). The voice guide gains the coffee and newcomer tests, a plain-word swap table, and slang rules. `build_reel_package.py` warns on stiff words (utilize, leverage, furthermore, ...) and on scripts with no contractions.
+* New `references/content-formulas.md` with the **Roadmap Listicle** (`roadmap-listicle`): an ordered path of free resources, 40 to 55 s, payoff in frame 1, setup of 4.5 s or less, comment question by item 2, best item last. The evidence comes from the Databro reel of 2026-11-30 and is marked as a hypothesis for yvnalvworks. `build_reel_package.py` reports `formulaWarnings` and new `reel.json` fields: `formula`, `commentPrompt`, `scene.beat`, `scene.capture`, `video.variant` (`A` panel frame, `B` full flow, `both`).
+* New `assets/reel.roadmap.starter.json` (a free course ordered into five steps), passing with zero warnings.
+* The voice is sped up 1.1x in the reel (was 1.0 to 1.2): durations are now the final reel (`durationSeconds`) plus `recordingSeconds`; the teleprompter guide explains the one-take-per-scene, denoise and -14 LUFS sync done by `/yvnalvworks-brand-motion`.
+* Workflow: an angles gate after research, real pages opened for walkthrough proofs, and Notion through the connected Notion MCP first (Markdown handoff as the fallback).
 
 ### 0.10.0 — 2026-11-19
 * Short topic title cover (for example `[[RAG Workflow]] / End to End`) is the preferred cover for explainers, flows, and how-it-works posts. Covers may now be 2 to 4 lines and 2 to 10 words; `format_content_idea.py` accepts 2-line headlines.

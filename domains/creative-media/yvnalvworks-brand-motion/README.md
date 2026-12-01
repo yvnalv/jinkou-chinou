@@ -5,7 +5,9 @@ yvnalvworks (`@yvnalvworks` / `yvnalvworks.com`) specialized brand motion and vi
 ## When to use
 
 * Use when rendering 4:5 Instagram carousel covers and slides for yvnalvworks that match the published reference covers.
-* Use when producing 9:16 Remotion reels with animated, caption-timed storytelling visuals from `assets/reel-starter/`.
+* Use when producing 9:16 Remotion reels with animated, voice-timed storytelling visuals from `assets/reel-starter/`.
+* Use when building walkthrough reels from real screen captures (version A panel frame, version B full flow, or both for an A/B test).
+* Use when syncing Yovan's recorded takes (denoise, 1.1x, -14 LUFS, captions on the spoken words).
 * Use when creating Lucide-based technical architecture diagrams and poster typography slides.
 * Use when preparing social-media safe vertical motion graphics.
 * Invoke via slash command: `/yvnalvworks-brand-motion`.
@@ -23,7 +25,8 @@ yvnalvworks-brand-motion/
 ├── references/
 │   ├── cover-slide-spec.md                  # Measured cover layout, lockup, headline scale, checklist
 │   ├── reels-motion-system.md               # Reel layout, timing, beat-to-visual patterns, motion, QA
-│   ├── voiceover-sync.md                    # Recorded takes -> sped-up voice + aligned captions
+│   ├── voiceover-sync.md                    # Recorded takes -> denoised, 1.1x, -14 LUFS voice + aligned captions
+│   ├── walkthrough-capture-guide.md         # Real screen captures: consent, recording, auto-zoom, versions A and B
 │   ├── lucide-icon-spec.md                  # Lucide SVG standards and concept mappings
 │   ├── yvnalvworks-brand-assets-checklist.md# Brand kit asset checklist
 │   └── yvnalvworks-brand-guidelines.md      # Background, color tokens, typography, and rules
@@ -35,14 +38,22 @@ yvnalvworks-brand-motion/
     │   ├── package.json                     # Pinned Remotion + lucide-react
     │   ├── tsconfig.json
     │   ├── remotion.config.ts
-    │   ├── scripts/                         # transcribe.mjs, check_takes.py, align_voiceover.py, align_mms.py, refine_captions.py, verify_captions.mjs
+    │   ├── capture/                         # Headed Playwright recorder: record, director, scenes, assemble, sheet
+    │   ├── public/sfx/                      # yvnalvworks SFX set (typing, click, pop, ding, whoosh, swish, riser, impact)
+    │   ├── scripts/                         # prepare_takes, denoise, transcribe, score_variants, check_takes, en_text,
+    │   │                                    # sync_voiceover, build_timeline, verify_sync, review, write_deliverables, make_sfx, media
     │   └── src/
-    │       ├── index.ts, Root.tsx, Reel.tsx # Entry, two compositions, example reel
-    │       ├── theme.ts, timing.ts          # Tokens + centered layout, caption-keyed timing
-    │       ├── voiceover.ts                 # VOICEOVER_FILE switch
+    │       ├── index.ts, Root.tsx, Reel.tsx # Entry, compositions (A, B, clean), generic shell
+    │       ├── post.tsx                     # The reel being built (SCENES, sfx)
+    │       ├── example-story.tsx            # Example story reel
+    │       ├── example-walkthrough.tsx      # Example Roadmap Listicle with captures, versions A and B
+    │       ├── theme.ts, timing.ts          # Tokens + centered layout; cue, scene and word timing
+    │       ├── variant.tsx, sfx.tsx         # A/B context and scene frames; SFX track
+    │       ├── voiceover.ts                 # VOICEOVER_FILE (written by build_timeline.py)
+    │       ├── capture/                     # CaptureView (auto-zoom), Walkthrough (frames, rails, pills)
     │       ├── components/Base.tsx          # Background, lockup, captions, wipe, app tile, tag
     │       ├── components/Patterns.tsx      # Panel, heading, phone, chart, meter, rail, end card
-    │       └── data/captions.json           # Example captions
+    │       └── data/                        # reel.json, captions.json, scenes.json, capture/*.json
     ├── reference-covers/
     │   ├── cover-ref-listicle-ai-updates.jpg# Published listicle cover
     │   └── cover-ref-should-know-maf.jpg    # Published "Should Know About" cover
@@ -58,6 +69,31 @@ yvnalvworks-brand-motion/
 ```
 
 ## Changelog
+
+### 0.12.0 — 2026-12-01
+* Reels now follow the Databro production approach, with yvnalvworks assets and identity kept.
+* **Walkthrough captures:** the headed Playwright kit (`assets/reel-starter/capture/`) with a yvnalvworks cursor (Warm Ivory arrow, lime ripple), `CaptureView` auto-zoom, and new `src/capture/Walkthrough.tsx`:
+  * `BrowserPanel` with a monoline browser bar;
+  * `FlowWindow`, `HStepRail`, `StepProgress`, `StepTitle`;
+  * `ProofPill`, `CamPill`, `fit()`, `markWindow()`.
+
+  Highlights leave when the page next moves, so they never drift.
+* **Versions A and B:** version A (panel frame) and version B (full flow, zoom-through) come from one config through `src/variant.tsx`. Compositions are `YvnalvworksReel`, `YvnalvworksReelB`, and `YvnalvworksReelClean`.
+* **Starter restructure:** `Reel.tsx` is now a generic shell. Posts live in `src/post.tsx`, with `example-story.tsx` and the new `example-walkthrough.tsx` (tested with real captures in A and B).
+* **Voice pipeline (same as Databro):** `prepare_takes`, `denoise`, `transcribe`, `score_variants`, `sync_voiceover` (per-take forced alignment, pause trim, **1.1x**, **-14 LUFS**), `build_timeline`, `verify_sync`, with the new English speller `en_text.py`.
+  * `build_timeline.py` writes `captions.json`, the new `scenes.json` (scene and word times), and the joined `public/voiceover.wav`, and sets `VOICEOVER_FILE`.
+  * `timing.ts` gains `sceneStart`, `sceneEnd`, `voiceStart`, `wordAt`.
+  * Tested on the "How LLM Tokens Are Counted" takes: 31 captions, mean offset 0.010 s, max 0.029 s, PASS.
+  * The old single-file path (`align_voiceover.py`, `align_mms.py`, `refine_captions.py`, `verify_captions.mjs`, `transcribe.mjs`) is removed.
+* **Sound and delivery:**
+  * A yvnalvworks SFX set (`public/sfx/`, `scripts/make_sfx.py`) and `src/sfx.tsx` with `payoffHit()`.
+  * `scripts/review.mjs` for A/B review stills.
+  * `scripts/write_deliverables.py` delivers captioned renders only (clean on request) and updates `reel.json`.
+* **Fixes:**
+  * `prepare_takes.py` clears stale takes and checks the take count against the scenes.
+  * `transcribe.py` skips `.orig` copies.
+  * ffmpeg runs with `-nostdin` and one filter thread while torch is loaded (the bundled ffmpeg 7.1 crashed with "Assertion best_input >= 0").
+* Project root documented as `C:\yvnalv\yvnalvworks\remotion-demos\` (the D: path no longer exists).
 
 ### 0.11.0 — 2026-11-19
 * Covers may be 2 to 4 hand-broken lines, so a short topic title such as `[[RAG Workflow]] / End to End` renders as designed (`cover-slide-spec.md`, brand tokens).

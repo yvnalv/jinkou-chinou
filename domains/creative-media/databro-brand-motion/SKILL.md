@@ -2,7 +2,7 @@
 name: databro-brand-motion
 description: "Databro Studio (@databroid / @databro.id) brand motion skill extending the-motion-designer. Applies Databro's identity to Remotion videos, 4:5 carousels, and covers: #121212 canvas, #BB86FC lavender headlines, #03DAC6 teal and #C1FF72 lime accents, the Ink & Fill standard (filled shapes, thick ink edges, hand-drawn wobble, icons inside shapes, the hand-made teal scribble backdrop), rotating cover options with 9:16 grounds, a fixed asset-based CTA, tested carousel and reel starters with recorded-voiceover sync (denoise, 1.1x, -14 LUFS), and walkthrough reels from real screen captures: headed Playwright recording of websites (signed out, or the creator's granted session only after asking), auto-zoom on clicks, highlights and callouts on the spoken words, A/B variants. React Icons, lockup and @databro.id, captions at Y=1480px, zero em-dashes. Every video ships a cover. Use when the user selects Databro in the-motion-designer or invokes /databro-brand-motion. Never mix with GLM or other brands."
 metadata:
-  version: 0.11.0
+  version: 0.11.1
 ---
 
 # Databro Brand Motion : `@databroid` Visual Identity and Base Content Canvas

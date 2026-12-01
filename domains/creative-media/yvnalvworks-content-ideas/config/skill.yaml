@@ -1,12 +1,12 @@
 name: yvnalvworks-content-ideas
-version: 0.10.0
+version: 0.11.0
 description: >
   Researches, validates, and structures evidence-backed technical content ideas (carousels, reels video scripts, articles, engineering breakdowns) for yvnalvworks as friendly, easy-to-follow technical stories, with source citations and Notion content planner sync.
 domain: creative-media
 type: specialized
 requires:
   - python>=3.10
-tags: [yvnalvworks, content-ideas, ai-engineering, computer-vision, edge-ai, systems-architecture, carousels, notion-sync]
+tags: [yvnalvworks, content-ideas, ai-engineering, computer-vision, edge-ai, systems-architecture, carousels, notion-sync, roadmap-listicle, walkthrough]
 
 # --- Skill-specific policy ---
 
@@ -15,6 +15,7 @@ intake_gate:
     - topic_angle
     - platform_format
     - output_destination
+  angles_gate: true  # after research, offer 2 to 3 angles and draft the one the user picks
 
 story_beats:
   reference: references/yvnalvworks-voice-and-tone-guide.md
@@ -46,7 +47,9 @@ reels:
   input: reel.json
   visual_plan: one_animated_visual_per_beat
   duration_seconds: 30-179  # as long as the story needs, under 3 minutes
-  words_per_minute: 140
+  words_per_minute: 140  # recording pace
+  voice_speed: 1.1        # sped up in the reel, pitch kept
+  walkthrough_variants: [A, B, both]  # A panel frame (default for lists), B full flow
   closed_captions:
     case: sentence
     words_per_cue: 3-9
@@ -58,7 +61,18 @@ reels:
     seconds: 2-3
   style_lint: zero_warnings
 
+formulas:
+  reference: references/content-formulas.md
+  roadmap-listicle:
+    final_seconds: 40-55
+    setup_max_seconds: 4.5
+    comment_question_by_item: 2
+    payoff_in_first_frame: true
+    requires: [commentPrompt, scene.beat]
+  formula_warnings: zero
+
 notion_sync:
+  method: connected_notion_mcp_first  # markdown handoff when no Notion tool
   database_id: "5a915afd-b3c1-8274-836c-87fe398765ee"
   parent_page_id: "23715afd-b3c1-8005-a71d-d220cf1c636f"
   default_status: "Idea 💡"
@@ -78,6 +92,8 @@ rules:
   mandatory_evidence_sources: true
   language_english_only: true
   storytelling_voice: true
+  voice: smart_friend_over_coffee  # casual but smart; plain words, contractions, light native slang 1-2 per reel
+  no_text_speak: true
   no_fragment_stacks: true
   no_ai_voiceover_synthesis: true
   manual_voiceover_teleprompter_required: true

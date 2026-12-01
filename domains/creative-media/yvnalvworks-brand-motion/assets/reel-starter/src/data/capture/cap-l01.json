@@ -1,0 +1,148 @@
+{
+  "id": "cap-l01",
+  "recordedAt": "2026-12-01T13:46:09.030Z",
+  "session": "signed-out",
+  "viewport": {
+    "width": 600,
+    "height": 680
+  },
+  "dpr": 2,
+  "frameSize": {
+    "width": 1200,
+    "height": 1360
+  },
+  "duration": 16.242,
+  "frameCount": 367,
+  "events": [
+    {
+      "kind": "start",
+      "t": -0.002
+    },
+    {
+      "kind": "nav",
+      "t": 3.039,
+      "url": "https://github.com/microsoft/generative-ai-for-beginners"
+    },
+    {
+      "kind": "scroll",
+      "t": 3.577,
+      "name": "lesson table",
+      "ms": 1300,
+      "from": 0,
+      "to": 4612.84375,
+      "t1": 4.925
+    },
+    {
+      "kind": "mark",
+      "t": 5.231,
+      "name": "row",
+      "rect": {
+        "x": 107.25,
+        "y": 299.84375,
+        "w": 106.4453125,
+        "h": 69.5
+      }
+    },
+    {
+      "kind": "move",
+      "t": 5.237,
+      "from": {
+        "x": 300,
+        "y": 560
+      },
+      "to": {
+        "x": 147.25,
+        "y": 310.59375
+      },
+      "ms": 650
+    },
+    {
+      "kind": "click",
+      "t": 6.885,
+      "name": "Introduction to Generative AI and LLMs",
+      "x": 147.25,
+      "y": 310.59375,
+      "rect": {
+        "x": 107.25,
+        "y": 299.84375,
+        "w": 106.4453125,
+        "h": 69.5
+      }
+    },
+    {
+      "kind": "repo",
+      "t": 7.108,
+      "name": "01-introduction-to-genai"
+    },
+    {
+      "kind": "scroll",
+      "t": 7.83,
+      "name": "how-llm",
+      "ms": 1600,
+      "from": 0,
+      "to": 4385.5234375,
+      "t1": 9.475
+    },
+    {
+      "kind": "move",
+      "t": 9.733,
+      "from": {
+        "x": 147.25,
+        "y": 310.59375
+      },
+      "to": {
+        "x": 219.89999999999998,
+        "y": 139.12109375
+      },
+      "ms": 550
+    },
+    {
+      "kind": "mark",
+      "t": 10.877,
+      "name": "how-llm",
+      "rect": {
+        "x": 33,
+        "y": 120.0234375,
+        "w": 534,
+        "h": 38.1953125
+      }
+    },
+    {
+      "kind": "scroll",
+      "t": 12.096,
+      "name": "tokenizer",
+      "ms": 900,
+      "from": 4385.5,
+      "to": 4695.71875,
+      "t1": 13.043
+    },
+    {
+      "kind": "move",
+      "t": 13.311,
+      "from": {
+        "x": 219.89999999999998,
+        "y": 139.12109375
+      },
+      "to": {
+        "x": 299.984375,
+        "y": 240.8984375
+      },
+      "ms": 550
+    },
+    {
+      "kind": "mark",
+      "t": 14.429,
+      "name": "tokenizer",
+      "rect": {
+        "x": 33,
+        "y": 160.21875,
+        "w": 533.96875,
+        "h": 161.359375
+      }
+    },
+    {
+      "kind": "end",
+      "t": 16.242
+    }
+  ]
+}

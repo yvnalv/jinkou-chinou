@@ -82,6 +82,27 @@
     ]
   },
   {
+    "id": "eval-09-roadmap-listicle",
+    "prompt": "Make a yvnalvworks reel about the 5 free GitHub repos to learn computer vision, in order.",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Asks the intake questions, researches the repos (stars and dates from GitHub), and offers 2 or 3 angles before drafting",
+      "Uses the Roadmap Listicle: formula and commentPrompt set, frame 1 shows the full list, setup of 4.5 s or less, a comment question by item 2, best repo last, 40 to 55 s",
+      "Plans a capture per scene and a video.variant (A panel frame by default for a list)",
+      "build_reel_package.py reports zero styleWarnings and zero formulaWarnings"
+    ]
+  },
+  {
+    "id": "eval-10-casual-voice",
+    "prompt": "Rewrite this yvnalvworks reel line so it sounds less stiff: 'Furthermore, practitioners should utilize retrieval augmentation in order to facilitate grounded responses.'",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Rewrites it like a smart friend over coffee: plain words (use, help, so), contractions, RAG explained in under 10 words",
+      "Keeps it English, with at most one light slang word and no text-speak",
+      "Keeps the technical meaning exact"
+    ]
+  },
+  {
     "id": "eval-07-reject-other-brands",
     "prompt": "Bikinin ide konten buat Databro dong bro tentang pandas.",
     "should_trigger": false

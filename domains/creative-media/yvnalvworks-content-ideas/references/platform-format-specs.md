@@ -12,7 +12,7 @@
 ## 2. Instagram Reels / Short-form Video
 - **Aspect Ratio**: 9:16 vertical video
 - **Resolution**: 1080 x 1920 px
-- **Target Duration**: as long as the story needs and under 3 minutes (most land around 45 to 90 seconds); about 140 words per minute, relaxed conversation. Never pad a story to fill time, and never cut a payoff to hit a number.
+- **Target Duration**: as long as the story needs and under 3 minutes (most land around 45 to 90 seconds). Yovan records at about 140 words per minute and the voice is sped up **1.1x** in the reel (about 155 words per minute final). Never pad a story to fill time, and never cut a payoff to hit a number. A **Roadmap Listicle** (`references/content-formulas.md`) runs **40 to 55 seconds**.
 - **Structure**: Hook 0 to 3 s (first sentence 8 words or fewer, visual from frame 0), Setup 3 to 12 s, Discovery 12 to 40 s, Payoff (answers the hook), Takeaway + CTA in the last 10 seconds; longer stories stretch the discovery, not the hook.
 - **Safe Zones**:
   - Top header safe zone: 0 - 150px
@@ -20,6 +20,7 @@
   - Right interaction strip: 960 - 1080px
   - Closed Captions locked position: Center Y = 1480px
 - **Cover (required)**: Every reel or video gets a 9:16 cover with the same lockup and headline style as the feed cover (`coverHeadline` in `reel.json`, rules in `references/cover-headline-patterns.md`). Rendered by `/yvnalvworks-brand-motion` as `reel-cover.png`. Parts of a series share one cover headline and add `coverSubtitle` (`Part 3 of 7 · Teach It PPE`).
+- **Walkthrough (optional)**: Scenes can show a real screen capture (a search typed live, a repo or docs page opened, the camera zooming to the proof). Write what to record in each scene's `capture` field and pick `video.variant`: **A** (capture inside a yvnalvworks Panel with a browser bar, StepRail and Lucide pills; the default for lists and roadmaps) or **B** (full-screen capture with overlays; for live demos and flows), or `both` for an A/B test from one voiceover.
 - **Visual Plan**: One concrete animated visual per story beat (mockup, breaking chart, step rail, app-style Lucide tiles, transformation, end card), timed to its caption cue. Illustrative numbers are tagged `illustrative`; no third-party logos. Production style: `/yvnalvworks-brand-motion` reels motion system.
 - **Package**: `reel.json` → `scripts/build_reel_package.py` → script, teleprompter guide, `captions.srt`, `captions.json`, `content-spec.json`, `cover-spec.json`; plus `caption.txt`.
 - **Captions Format**: Exact voiceover words in sentence case (not ALL CAPS), one cue per breath group: 3 to 9 words and at most 48 characters, shown on up to two lines, broken at commas and breath points, never splitting a phrase that belongs together, no trailing periods. High contrast.

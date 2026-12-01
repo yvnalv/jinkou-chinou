@@ -1,0 +1,235 @@
+{
+  "title": "Learn Generative AI for Free: The Order That Actually Works",
+  "coverHeadline": "Learn\n[[Generative AI]]\nin 5 Steps",
+  "date": "2026-12-03",
+  "category": "AI Engineering",
+  "status": "Idea 💡",
+  "link": "https://www.yvnalvworks.com/projects",
+  "wpm": 140,
+  "voSpeed": 1.1,
+  "formula": "roadmap-listicle",
+  "commentPrompt": "Which prompting trick do you use the most? Tell me in the comments.",
+  "video": {
+    "variant": "A"
+  },
+  "story": "a free 21-lesson course says you can start anywhere; ordering it into five steps (understand, prompt, build, add your data, act) is what makes it stick",
+  "companion": "",
+  "scenes": [
+    {
+      "name": "Hook",
+      "beat": "hook",
+      "onscreen": "Generative AI in 5 steps",
+      "spoken": "Want to learn generative AI for free? Follow these five steps.",
+      "visual": "Frame 1 shows the full five-step path as a lime StepRail with lesson numbers (01, 04-05, 06-07, 08+15, 11+17) and big hook text from 0.0 s; the steps pulse one by one.",
+      "capture": "",
+      "emphasis": "*FIVE* steps",
+      "icons": [
+        "map",
+        "footprints"
+      ],
+      "cues": [
+        [
+          "Want to learn generative AI for free?",
+          true
+        ],
+        [
+          "Follow these five steps",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Setup",
+      "beat": "setup",
+      "onscreen": "21 free lessons",
+      "spoken": "Microsoft's free course has twenty-one lessons, but order matters.",
+      "visual": "Version A panel with the browser bar: the README zooms to the '21 Lessons' heading with a lime box; a star pill pops.",
+      "capture": "Open the repo README, mark the star count, then the '21 Lessons teaching everything' heading",
+      "emphasis": "the *ORDER* matters",
+      "icons": [
+        "book-open",
+        "star"
+      ],
+      "cues": [
+        [
+          "Microsoft's free course has twenty-one lessons,",
+          false
+        ],
+        [
+          "but order matters",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Step 1",
+      "beat": "discovery",
+      "onscreen": "1. Understand LLMs",
+      "spoken": "Start with lesson one, so you get how an LLM works, which is basically guessing the next token.",
+      "visual": "StepRail step 1 lights lime. Capture of lesson 01 with the tokenizer image boxed; beside it token tiles slide in and the next tile appears in lime.",
+      "capture": "README lesson table, click lesson 01, scroll to 'How do large language models work?', mark the tokenizer image",
+      "emphasis": "guessing the *NEXT* token",
+      "icons": [
+        "brain",
+        "puzzle"
+      ],
+      "cues": [
+        [
+          "Start with lesson one,",
+          false
+        ],
+        [
+          "so you get how an LLM works,",
+          false
+        ],
+        [
+          "which is basically guessing the next token",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Step 2",
+      "beat": "discovery",
+      "onscreen": "2. Prompting",
+      "spoken": "Then lessons four and five give you seven prompting tricks. Which one do you use the most?",
+      "visual": "StepRail step 2. Capture of lesson 05 'Techniques for prompting' list with a lime box; a lime pill asks the comment question.",
+      "capture": "Lesson table, click lesson 05, mark the techniques list",
+      "emphasis": "*SEVEN* prompting tricks",
+      "icons": [
+        "message-square",
+        "sparkles"
+      ],
+      "cues": [
+        [
+          "Then lessons four and five",
+          false
+        ],
+        [
+          "give you seven prompting tricks",
+          true
+        ],
+        [
+          "Which one do you use the most?",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Step 3",
+      "beat": "discovery",
+      "onscreen": "3. Your first app",
+      "spoken": "After that you build your first real app in lessons six and seven, from a recipe generator to a chatbot.",
+      "visual": "StepRail step 3. Capture of lesson 06 'A more practical use case' heading; Python and TypeScript pills pop.",
+      "capture": "Lesson table, click lesson 06, scroll to 'A more practical use case: a recipe generator'",
+      "emphasis": "your first *REAL* app",
+      "icons": [
+        "code",
+        "message-circle"
+      ],
+      "cues": [
+        [
+          "After that you build your first real app",
+          false
+        ],
+        [
+          "in lessons six and seven,",
+          false
+        ],
+        [
+          "from a recipe generator to a chatbot",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Step 4",
+      "beat": "discovery",
+      "onscreen": "4. Your own docs",
+      "spoken": "Next, hook the model up to your own docs with RAG, that's lessons eight and fifteen.",
+      "visual": "StepRail step 4. Capture of lesson 15 RAG heading and diagram; document tiles flow into a search tile into a lime answer bubble.",
+      "capture": "Lesson table, click lesson 15, mark the RAG heading and the RAG diagram",
+      "emphasis": "your *OWN* docs",
+      "icons": [
+        "file-text",
+        "search"
+      ],
+      "cues": [
+        [
+          "Next, hook the model up",
+          false
+        ],
+        [
+          "to your own docs with RAG,",
+          false
+        ],
+        [
+          "that's lessons eight and fifteen",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Step 5",
+      "beat": "payoff",
+      "onscreen": "5. Agents",
+      "spoken": "And the last step is the fun one, because in lessons eleven and seventeen your AI learns to act like an agent.",
+      "visual": "StepRail step 5 lights lime with riser and impact. Capture of lesson 17 'What Are AI Agents?' then the framework headings; a lime bot tile with a wrench pops.",
+      "capture": "Lesson table, click lesson 17, mark 'What Are AI Agents?', then the LangChain, AutoGen and Microsoft Agent Framework headings",
+      "emphasis": "the *FUN* one",
+      "icons": [
+        "bot",
+        "wrench"
+      ],
+      "cues": [
+        [
+          "And the last step is the fun one,",
+          false
+        ],
+        [
+          "because in lessons eleven and seventeen",
+          false
+        ],
+        [
+          "your AI learns to act like an agent",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "CTA",
+      "beat": "cta",
+      "onscreen": "One step a week",
+      "spoken": "One step a week is plenty, so save this and follow for the next roadmap.",
+      "visual": "EndCard with the avatar, the headline 'Which step are you on?', and the note 'Order is my recommendation, not the course's official order'.",
+      "capture": "",
+      "emphasis": "*ONE* step a week",
+      "icons": [
+        "bookmark",
+        "user-plus"
+      ],
+      "cues": [
+        [
+          "One step a week is plenty,",
+          false
+        ],
+        [
+          "so save this and follow",
+          false
+        ],
+        [
+          "for the next roadmap",
+          true
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/microsoft/generative-ai-for-beginners",
+    "https://github.com/microsoft/generative-ai-for-beginners/tree/main/01-introduction-to-genai",
+    "https://github.com/microsoft/generative-ai-for-beginners/tree/main/05-advanced-prompts",
+    "https://github.com/microsoft/generative-ai-for-beginners/tree/main/06-text-generation-apps",
+    "https://github.com/microsoft/generative-ai-for-beginners/tree/main/15-rag-and-vector-databases",
+    "https://github.com/microsoft/generative-ai-for-beginners/tree/main/17-ai-agents"
+  ]
+}

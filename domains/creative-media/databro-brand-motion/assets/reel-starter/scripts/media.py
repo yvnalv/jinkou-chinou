@@ -26,7 +26,7 @@ def find_ffmpeg(explicit=None):
 
 
 def run_ffmpeg(ffmpeg, *args):
-    r = subprocess.run([ffmpeg, "-hide_banner", "-y", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = subprocess.run([ffmpeg, "-nostdin", "-hide_banner", "-y", *args], stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise RuntimeError(r.stderr[-1500:])
     return r.stderr

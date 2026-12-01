@@ -36,7 +36,7 @@ def main():
         if not os.path.isfile(p):
             sys.exit(f"error: {what} not found at {p}")
     takes = sorted(glob.glob(os.path.join(a.raw, "s*.wav")), key=lambda p: int(re.findall(r"s(\d+)", os.path.basename(p))[0]))
-    takes = [t for t in takes if not t.endswith("-48k.wav")]
+    takes = [t for t in takes if re.fullmatch(r"s\d+\.wav", os.path.basename(t))]  # not -48k or .orig copies
     if not takes:
         sys.exit(f"error: no s<N>.wav in {a.raw}; run scripts/prepare_takes.py first")
     out = {}

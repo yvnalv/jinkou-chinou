@@ -1,0 +1,130 @@
+{
+  "id": "cap-readme",
+  "recordedAt": "2026-12-01T13:45:47.928Z",
+  "session": "signed-out",
+  "viewport": {
+    "width": 600,
+    "height": 680
+  },
+  "dpr": 2,
+  "frameSize": {
+    "width": 1200,
+    "height": 1360
+  },
+  "duration": 16.698,
+  "frameCount": 222,
+  "events": [
+    {
+      "kind": "start",
+      "t": -0.019
+    },
+    {
+      "kind": "nav",
+      "t": 3.915,
+      "url": "https://github.com/microsoft/generative-ai-for-beginners"
+    },
+    {
+      "kind": "scroll",
+      "t": 4.775,
+      "name": "stars",
+      "ms": 900,
+      "from": 0,
+      "to": 314.5,
+      "t1": 5.807
+    },
+    {
+      "kind": "move",
+      "t": 6.149,
+      "from": {
+        "x": 300,
+        "y": 560
+      },
+      "to": {
+        "x": 30.4234375,
+        "y": 310.5
+      },
+      "ms": 600
+    },
+    {
+      "kind": "mark",
+      "t": 7.607,
+      "name": "stars",
+      "rect": {
+        "x": 16,
+        "y": 300,
+        "w": 96.15625,
+        "h": 21
+      }
+    },
+    {
+      "kind": "scroll",
+      "t": 8.926,
+      "name": "lessons",
+      "ms": 1100,
+      "from": 314.5,
+      "to": 1466.375,
+      "t1": 10.067
+    },
+    {
+      "kind": "move",
+      "t": 10.326,
+      "from": {
+        "x": 30.4234375,
+        "y": 310.5
+      },
+      "to": {
+        "x": 224.7,
+        "y": 224.875
+      },
+      "ms": 550
+    },
+    {
+      "kind": "mark",
+      "t": 11.473,
+      "name": "lessons",
+      "rect": {
+        "x": 49,
+        "y": 199.875,
+        "w": 502,
+        "h": 50
+      }
+    },
+    {
+      "kind": "scroll",
+      "t": 12.792,
+      "name": "indonesian",
+      "ms": 900,
+      "from": 1466.5,
+      "to": 1780.375,
+      "t1": 13.734
+    },
+    {
+      "kind": "move",
+      "t": 13.998,
+      "from": {
+        "x": 224.7,
+        "y": 224.875
+      },
+      "to": {
+        "x": 173.953125,
+        "y": 310.625
+      },
+      "ms": 550
+    },
+    {
+      "kind": "mark",
+      "t": 15.091,
+      "name": "indonesian",
+      "rect": {
+        "x": 135.2578125,
+        "y": 299.875,
+        "w": 77.390625,
+        "h": 21.5
+      }
+    },
+    {
+      "kind": "end",
+      "t": 16.698
+    }
+  ]
+}

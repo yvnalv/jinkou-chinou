@@ -1,0 +1,10 @@
+{
+  "name": "yvnalvworks-reel-capture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headed Playwright walkthrough capture for yvnalvworks reels: screencast frames, event log, auto-zoom input (npm install here, separate from the Remotion project)",
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}

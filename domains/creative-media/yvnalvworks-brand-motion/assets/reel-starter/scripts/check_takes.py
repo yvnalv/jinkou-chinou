@@ -8,18 +8,19 @@ it answers the questions that matter before sync:
   - Was the end cut off?                     The last word ends within 0.15 s of the end of the file.
   - What was actually said?                  "heard" is MMS's own reading of the take, letters only, with no
                                               script to guide it. Read it for numbers ("onefortyone") and
-                                              swapped words, then add a SPOKEN entry in align_mms.py or flag
+                                              swapped words, then add a SAY entry in en_text.py or flag
                                               the wording change.
 
 Run with the remotion-demos/.venv-omnivoice interpreter (torch, torchaudio, transformers), from the reel project:
-  "<venv>/Scripts/python.exe" scripts/check_takes.py --reel <reel.json> --model <mms-fa dir> \
-      --takes "<take scene 1>.m4a" "<take scene 2>.m4a" ...
+  "<venv>/Scripts/python.exe" scripts/check_takes.py --reel src/data/reel.json --model <mms-fa dir> \
+      --takes vo/raw/s1.wav vo/raw/s2.wav ...   (or the original recordings, any format)
 Takes may be any audio format; they are decoded to 16 kHz mono with the bundled ffmpeg.
 Exit code 1 when a take looks cut off or has words that were probably not said.
 """
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import os
 import subprocess
@@ -33,12 +34,13 @@ import torchaudio.functional as F
 from transformers import Wav2Vec2ForCTC
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from align_mms import romanize  # noqa: E402  (same written-to-spoken rules as the caption alignment)
+from en_text import romanize  # noqa: E402  (same written-to-spoken rules as the caption alignment)
+from media import find_ffmpeg  # noqa: E402
 
 warnings.filterwarnings("ignore")
 SR = 16000
 HERE = Path(__file__).resolve().parent
-FFMPEG = HERE.parent / "node_modules" / "@remotion" / "compositor-win32-x64-msvc" / "ffmpeg.exe"
+FFMPEG = find_ffmpeg()  # Remotion's bundled ffmpeg, then PATH
 LOW = 0.3          # mean character score under this: the word was probably not said as written
 END_MARGIN = 0.15  # last word ending closer than this to the end of the file: probably cut off
 
@@ -46,8 +48,8 @@ END_MARGIN = 0.15  # last word ending closer than this to the end of the file: p
 def load(path: str) -> np.ndarray:
     """Decode any audio file to 16 kHz mono floats. The bundled ffmpeg has no raw s16le muxer, so it streams a
     WAV; when piped, ffmpeg cannot fill in the data size, so read everything after the 'data' chunk header."""
-    raw = subprocess.run([str(FFMPEG), "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", "-f", "wav", "-"],
-                         capture_output=True, check=True).stdout
+    raw = subprocess.run([str(FFMPEG), "-nostdin", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", "-f", "wav", "-"],
+                         stdin=subprocess.DEVNULL, capture_output=True, check=True).stdout
     data = raw[raw.index(b"data") + 8:]
     return np.frombuffer(data[: len(data) // 2 * 2], np.int16).astype(np.float32) / 32768
 
@@ -72,7 +74,7 @@ def main() -> int:
         x = load(take)
         n = len(x)
         xs = (x - x.mean()) / (x.std() + 1e-7)
-        words = sc["spoken"].split()
+        words = [w for w in sc["spoken"].split() if romanize(w)]  # skip pure punctuation
         roman = [romanize(w) for w in words]
         with torch.inference_mode():
             lp = torch.log_softmax(model(torch.from_numpy(xs).unsqueeze(0).to(device)).logits.float(), -1)
@@ -93,6 +95,8 @@ def main() -> int:
         low = [f"{w} ({c:.2f})" for w, _, _, c in out if c < LOW]
         cut = dur - out[-1][2] < END_MARGIN
         bad |= cut or bool(low)
+        del lp, ali, scr, spans, xs  # free each take before the next one (the machine may have little RAM)
+        gc.collect()
         report.append({
             "scene": sc["name"], "take": os.path.basename(take), "seconds": round(dur, 2),
             "speechStarts": round(out[0][1], 2), "lastWordEnds": round(out[-1][2], 2), "cutOff": cut,

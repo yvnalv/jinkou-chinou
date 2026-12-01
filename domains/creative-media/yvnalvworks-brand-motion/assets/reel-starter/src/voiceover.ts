@@ -1,3 +1,3 @@
-// Set to the file name in public/ once the recorded voiceover is aligned (scripts/align_voiceover.py).
-// While null, the reel renders silent with estimated caption timings.
-export const VOICEOVER_FILE: string | null = null; // e.g. 'voiceover.wav'
+// Written by scripts/build_timeline.py: 'voiceover.wav' once the takes are synced (--alignment), null while
+// the timing is an estimate (the reel renders silent).
+export const VOICEOVER_FILE: string | null = null;

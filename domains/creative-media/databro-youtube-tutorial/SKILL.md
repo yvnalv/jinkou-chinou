@@ -2,7 +2,7 @@
 name: databro-youtube-tutorial
 description: Builds Databro Studio (@databro.id) YouTube tutorials at 16:9, 8 to 30 minutes long, from live-coding captures of a local JupyterLab driven by headed Playwright (code typed like a person, cells run for real, outputs zoomed and annotated) plus the creator's recorded voiceover synced at 1.1x and -14 LUFS, in the Databro Ink & Fill frame with a chapter rail, chapter cards, burned-in captions, a 12 second end screen, a 1280x720 thumbnail, and a delivery folder with YouTube chapters in the description. Always asks before installing anything and before every recording session; never types credentials. Use for a Databro YouTube video, a long-form tutorial, live coding, a Jupyter or Python walkthrough, or a coding screencast for YouTube. Not for Reels, TikTok, Shorts or carousels (use databro-brand-motion) and not for other brands.
 metadata:
-  version: 0.1.0
+  version: 0.1.1
 ---
 
 # Databro YouTube Tutorial

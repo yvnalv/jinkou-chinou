@@ -58,11 +58,15 @@ def write_wav(path, x, sr):
         w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-def ff(*args):
-    r = subprocess.run([FFMPEG or find_ffmpeg(), "-hide_banner", "-y", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if r.returncode != 0:
-        raise RuntimeError(r.stderr[-1500:])
-    return r.stderr
+def ff(*args, tries=3):
+    """Run ffmpeg. One filter thread: with torch loaded in this process, the bundled ffmpeg 7.1 sometimes trips
+    "Assertion best_input >= 0" in its threaded filter graph (2026-12-01); retry any crash that still happens."""
+    for attempt in range(tries):
+        r = subprocess.run([FFMPEG or find_ffmpeg(), "-nostdin", "-hide_banner", "-filter_threads", "1", "-y", *args], stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode == 0:
+            return r.stderr
+        if "Assertion" not in r.stderr or attempt == tries - 1:
+            raise RuntimeError(r.stderr[-1500:])
 
 
 def limit(x, sr, ceiling=0.891, look=0.005, release=0.08):

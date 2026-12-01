@@ -1,0 +1,46 @@
+[
+ {
+  "id": "s1",
+  "name": "Hook",
+  "beat": "hook",
+  "start": 0.0,
+  "end": 3.517,
+  "voStart": 0.1,
+  "voEnd": 3.217,
+  "clip": null,
+  "words": []
+ },
+ {
+  "id": "s2",
+  "name": "Setup",
+  "beat": "setup",
+  "start": 3.517,
+  "end": 13.757,
+  "voStart": 3.717,
+  "voEnd": 13.457,
+  "clip": null,
+  "words": []
+ },
+ {
+  "id": "s3",
+  "name": "Discovery",
+  "beat": "discovery",
+  "start": 13.757,
+  "end": 26.725,
+  "voStart": 13.957,
+  "voEnd": 26.425,
+  "clip": null,
+  "words": []
+ },
+ {
+  "id": "s4",
+  "name": "Payoff and takeaway",
+  "beat": "payoff",
+  "start": 26.725,
+  "end": 38.824,
+  "voStart": 26.925,
+  "voEnd": 38.524,
+  "clip": null,
+  "words": []
+ }
+]

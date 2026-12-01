@@ -18,7 +18,8 @@ PARENT_PAGE_ID = "23715afd-b3c1-8005-a71d-d220cf1c636f"
 
 def build_notion_properties(data: dict) -> dict:
     platform = data.get("platform", "Instagram")
-    post_type = data.get("postType", "Post")
+    # a reel.json (scenes, no postType) is a reel
+    post_type = data.get("postType", "Reels" if data.get("scenes") else "Post")
 
     prefix = "(Post)"
     if "Reels" in post_type or "Video" in platform:
@@ -31,7 +32,7 @@ def build_notion_properties(data: dict) -> dict:
     page_title = f"{prefix} {data['title']}"
 
     # Category mapping
-    pillar = data.get("pillar", "AI Engineering")
+    pillar = data.get("pillar") or data.get("category", "AI Engineering")
     cat = "Education"
     if "Vision" in pillar:
         cat = "Study Case"

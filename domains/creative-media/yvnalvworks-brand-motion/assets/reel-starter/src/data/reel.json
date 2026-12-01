@@ -1,0 +1,147 @@
+{
+  "title": "Why Your Edge Model Fails After Deployment",
+  "coverHeadline": "Why Your\n[[Edge Model]]\nFails in\nProduction",
+  "date": "2026-11-12",
+  "category": "Computer Vision",
+  "status": "Idea 💡",
+  "link": "https://www.yvnalvworks.com/projects",
+  "wpm": 140,
+  "voSpeed": 1.1,
+  "story": "a 98% model misses half the defects on a real factory camera; following the frames from lab to line shows why, and the fix is in the data",
+  "companion": "",
+  "video": {
+    "variant": "A"
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "beat": "hook",
+      "onscreen": "98% in the lab, half missed",
+      "spoken": "Your ninety-eight percent model missed half the defects.",
+      "visual": "Frame 0: a lime accuracy chart already at 98% snaps red and drops, with missed-defect markers popping on a camera frame.",
+      "emphasis": "missed *HALF* the defects",
+      "icons": [
+        "camera",
+        "triangle-alert"
+      ],
+      "cues": [
+        [
+          "Your ninety-eight percent model missed",
+          false
+        ],
+        [
+          "half the defects",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Setup",
+      "beat": "setup",
+      "onscreen": "Perfect in the lab",
+      "spoken": "In the lab it looked perfect, so you shipped it to the factory camera, and a week later the defect reports started piling up again.",
+      "visual": "The hero camera frame travels from a laptop tile to the factory camera tile; a stack of defect reports grows beside it.",
+      "emphasis": "started *PILING UP* again",
+      "icons": [
+        "laptop",
+        "camera",
+        "file-warning"
+      ],
+      "cues": [
+        [
+          "In the lab it looked perfect,",
+          false
+        ],
+        [
+          "so you shipped it to the factory camera,",
+          false
+        ],
+        [
+          "and a week later the defect reports",
+          false
+        ],
+        [
+          "started piling up again",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Discovery",
+      "beat": "discovery",
+      "onscreen": "The lab never saw the glare",
+      "spoken": "The lab photos were clean and evenly lit, but the factory has glare from the windows, dust on the lens, and a camera that shakes a little every time the belt moves.",
+      "visual": "Same camera frame: glare, dust, and shake effects land on it one by one as each is named.",
+      "emphasis": "a camera that *SHAKES*",
+      "icons": [
+        "sun",
+        "wind",
+        "vibrate"
+      ],
+      "cues": [
+        [
+          "The lab photos were clean and evenly lit,",
+          false
+        ],
+        [
+          "but the factory has glare from the windows,",
+          false
+        ],
+        [
+          "dust on the lens, and a camera",
+          false
+        ],
+        [
+          "that shakes a little",
+          false
+        ],
+        [
+          "every time the belt moves",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Payoff and takeaway",
+      "beat": "payoff",
+      "onscreen": "Test the slice, not the average",
+      "spoken": "So before you swap architectures, collect a few hundred frames from that real camera and test on those first, because that's where your accuracy actually lives. Follow for more.",
+      "visual": "Frames stream from the camera into a test set card; a per-slice meter for the glare slice climbs. Avatar end card.",
+      "emphasis": "that *REAL* camera",
+      "icons": [
+        "camera",
+        "flask-conical",
+        "user-plus"
+      ],
+      "cues": [
+        [
+          "So before you swap architectures,",
+          false
+        ],
+        [
+          "collect a few hundred frames",
+          false
+        ],
+        [
+          "from that real camera and test on those first,",
+          false
+        ],
+        [
+          "because that's where your",
+          false
+        ],
+        [
+          "accuracy actually lives",
+          true
+        ],
+        [
+          "Follow for more",
+          true
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    "Replace with verified sources, one per claim, with links."
+  ]
+}

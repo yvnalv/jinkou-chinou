@@ -44,6 +44,9 @@ def main():
         sys.exit(f"error: no audio takes in {a.takes_dir}")
     ffmpeg = find_ffmpeg(a.ffmpeg)
     os.makedirs(a.out, exist_ok=True)
+    for old in os.listdir(a.out):  # stale takes (and denoise.py's .orig copies) from an earlier run would be reused
+        if re.fullmatch(r"s\d+(-48k)?(\.orig)?\.wav", old):
+            os.remove(os.path.join(a.out, old))
     tmp = os.path.join(a.out, "_probe.wav")
     scenes, skipped = [], []
     for f in files:

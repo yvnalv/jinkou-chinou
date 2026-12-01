@@ -4,7 +4,7 @@
 1. Who is talking
 2. The hook (first 2 to 3 seconds)
 3. Story structure (reels and carousels)
-4. Sentence rhythm
+4. Sentence rhythm and plain words
 5. AI-ish patterns to avoid
 6. Honesty in stories
 7. Still non-negotiable
@@ -13,13 +13,18 @@
 
 ## 1. Who is talking
 
-Yovan, an AI and Computer Vision systems engineer, telling a friend who builds software about something that surprised him. Warm, curious, a little playful, honest about trade-offs, technically exact. It should sound like a person talking over coffee, never like a narrator reading facts or a model summarizing a document.
+**A smart friend explaining something over coffee.** Yovan is an AI and Computer Vision systems engineer, and he's telling a friend about something that surprised him. That friend might be a junior developer or someone who just got curious about AI. He's warm, curious, a little playful, honest about trade-offs, and technically exact. **Casual but smart**: the words are easy, the facts are right.
 
-The test: read the script out loud. If it sounds like a list of facts with transitions glued between them, it is not a story yet.
+It should never sound like a narrator reading facts, a lecturer, or a model summarizing a document.
+
+Three tests:
+1. **Out loud.** Read the script out loud. If it sounds like a list of facts with transitions glued between them, it isn't a story yet.
+2. **The coffee test.** Would you say this sentence, word for word, to a friend across a table? If you'd never say "utilize" or "furthermore" there, don't say it here.
+3. **The newcomer test.** Could someone who started coding six months ago follow every sentence? Every term they might not know gets explained in under 10 words the first time ("RAG, which means the model reads your docs before it answers").
 
 ## 2. The hook (first 2 to 3 seconds)
 
-The first sentence decides whether anyone watches the rest. It is spoken in **2 to 3 seconds: 8 words or fewer** (about 3 seconds at the usual 1.2x delivery), and the visual says the same thing **from the first frame** (a big number, a broken screen, a surprising result; no slow fade-in, no logo, no greeting).
+The first sentence decides whether anyone watches the rest. It is spoken in **2 to 3 seconds: 8 words or fewer** (about 3 seconds at the usual 1.1x delivery), and the visual says the same thing **from the first frame** (a big number, a broken screen, a surprising result; no slow fade-in, no logo, no greeting).
 
 A hook does one of these:
 
@@ -53,14 +58,33 @@ Timings shown are for a 60-second reel. Longer reels (up to 3 minutes) stretch t
 
 Slide 1 is the hook (the cover headline plus a hook line in the caption). Slides then follow setup, discovery, payoff, takeaway; every slide ends with a reason to swipe.
 
-## 4. Sentence rhythm
+## 4. Sentence rhythm and plain words
 
 - **Spoken, flowing sentences.** Most sentences run 12 to 22 words and carry a cause or a consequence: "because", "so", "which is why", "and that's when", "turns out".
 - **One short punch per part, at most.** A short sentence is a drumbeat; three in a row is a robot. Never stack sentences under 7 words.
 - **Tell it as events.** "When you hit send, a tokenizer quietly chops your text into pieces" beats "A tokenizer splits text into tokens."
 - **Concrete over abstract.** Real words (hello, strawberry), real numbers (6 words, 3,000 tokens), real objects (the usage page, the chat window).
 - **Talk to "you".** Contractions everywhere (it's, you're, don't). Jargon gets a plain-words explanation the first time.
-- **Questions only when the story needs one.** One question to turn the story is great; a question every line is a quiz.
+- **Questions only when the story needs one.** One question to turn the story is great; a question every line is a quiz. The exception is the comment question in a Roadmap Listicle: ask it by item 2 (`references/content-formulas.md`).
+- **Plain words first.** Pick the word you'd say, not the word you'd write. `build_reel_package.py` flags the usual offenders:
+
+  | Instead of | Say |
+  |---|---|
+  | utilize, leverage | use |
+  | facilitate | help |
+  | furthermore, moreover, additionally | and, also |
+  | therefore, thus, hence | so |
+  | robust, seamless, comprehensive | solid, smooth, full |
+  | approximately, numerous | about, lots of |
+  | in order to | to |
+
+- **Contractions are the default.** A script with no "it's", "you're" or "don't" sounds read, not spoken, so the builder warns about it.
+- **Light slang, sometimes.** A little native English slang makes it sound like a person: *kinda, gonna, pretty much, basically, legit, lowkey, honestly, no joke, the fun part, here's the cool bit*. Rules:
+  - **One or two per reel at most.** It's seasoning, not the meal.
+  - **Never inside a technical claim** ("the model's lowkey accurate" hides the number; say the number).
+  - **Never text-speak** (ngl, tbh, fr, imo) and nothing that will sound dated in a year.
+  - **Never Indonesian.** yvnalvworks stays English for its audience.
+  - **The captions follow what's spoken**, so "gonna" shows up as "gonna".
 
 ## 5. AI-ish patterns to avoid
 
@@ -81,7 +105,7 @@ First-person anecdotes ("Last week I...") must be **true**. Ask Yovan for a real
 
 ## 7. Still non-negotiable
 
-1. **English only.** No Indonesian and no slang abbreviations. Friendly does not mean sloppy.
+1. **English only.** No Indonesian and no text-speak abbreviations (ngl, tbh). Light spoken slang is fine in small doses (section 4). Casual doesn't mean sloppy.
 2. **Technically correct, with sources.** Simplify the words, never the facts.
 3. **No hype** and none of the patterns in section 5.
 4. **No em-dashes or en-dashes** (`—`, `–`). Use commas, colons, parentheses, or a new sentence.
@@ -91,7 +115,8 @@ First-person anecdotes ("Last week I...") must be **true**. Ask Yovan for a real
 
 ### Spoken scripts (reels)
 - Write for the ear. If you run out of breath, split at a natural pause, not into fragments.
-- About 140 words per minute: 60 seconds is about 140 words, 90 seconds about 210, and the hard ceiling is 3 minutes (about 420 words). Keep it as short as the story allows.
+- Yovan records at about 140 words per minute and the reel speeds the voice up 1.1x (pitch kept), so the final reel runs at about 155 words per minute. A 60 second reel is about 150 words, a 90 second reel about 230, and the hard ceiling is 3 minutes (about 460 words). Keep it as short as the story allows; a Roadmap Listicle is 40 to 55 seconds.
+- One take per scene, so the sync can place each take on its own scene and you can re-record a single line.
 - Mark the hook as its own first sentence in scene 1.
 
 ### On-screen closed captions

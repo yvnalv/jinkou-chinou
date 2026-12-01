@@ -1,5 +1,5 @@
 name: databro-youtube-tutorial
-version: 0.1.0
+version: 0.1.1
 description: >
   Databro 16:9 YouTube tutorials (8 to 30 min) built from headed live-coding captures in a local JupyterLab plus the creator's recorded voiceover.
 domain: creative-media

@@ -37,6 +37,13 @@ databro-youtube-tutorial/
 
 ## Changelog
 
+### 0.1.1 - 2026-12-01
+
+* Voice sync fixes, found while porting the pipeline to yvnalvworks:
+  * `prepare_takes.py` now clears old `s*.wav` and `.orig` files first. A re-prepare after `denoise.py` used to reuse the old `.orig` copy, which is the wrong take.
+  * `transcribe.py` skips the `.orig` copies.
+  * `sync_voiceover.py` runs ffmpeg with `-nostdin` and one filter thread, and retries a crash. The bundled ffmpeg 7.1 failed intermittently with "Assertion best_input >= 0" while torch was loaded.
+
 ### 0.1.0 - 2026-12-01
 
 - Initial version, built from the Databro reel tooling (brand-motion 0.11.0) for long-form YouTube: 16:9 starter with chapter rail, chapter cards, capture frame, side notes, 12 s end screen and 1280x720 thumbnail; local JupyterLab launcher with recording settings; Jupyter live-coding helpers (typing with insertText so indentation and brackets stay exact, run and wait, output marks); delivery script with YouTube chapters and chapter checks; the same voiceover pipeline (denoise, 1.1x, -14 LUFS).

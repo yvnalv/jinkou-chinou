@@ -64,6 +64,13 @@ databro-brand-motion/
 
 ## Changelog
 
+### 0.11.1 - 2026-12-01
+
+* Voice sync fixes, found while porting the pipeline to yvnalvworks:
+  * `prepare_takes.py` now clears old `s*.wav` and `.orig` files first. A re-prepare after `denoise.py` used to reuse the old `.orig` copy, which is the wrong take.
+  * `transcribe.py` skips the `.orig` copies.
+  * `sync_voiceover.py` runs ffmpeg with `-nostdin` and one filter thread, and retries a crash. The bundled ffmpeg 7.1 failed intermittently with "Assertion best_input >= 0" while torch was loaded.
+
 ### 0.11.0 - 2026-12-01
 
 - **Walkthrough reels from real screen captures** (proven on "Mau Jadi AI Engineer di 2027? Ini Dia 5 GitHub Repo...", 2026-11-30, version A: 10.3% likes and 6.2% saves of views on TikTok in 7 hours, far above the creator's usual reel on TikTok and Instagram). New `references/walkthrough-capture-guide.md` and, in the reel starter, `capture/` (headed Playwright recorder with the Databro cursor, event log, TV-range assembly, example GitHub scenes, contact sheets), `src/capture/CaptureView.tsx` (segments timed to spoken cues, Screen-Studio-style auto-zoom, highlight boxes, click rings), `src/variant.tsx` + `ReelB` (A/B versions of one reel, zoom-through transitions), and `public/sfx/` riser, impact, swish (`scripts/make_sfx.py`).
